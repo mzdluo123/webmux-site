@@ -121,7 +121,15 @@ export default function remarkWebmuxDocs() {
     const sourcePath = file.data?.astro?.frontmatter?.sourcePath;
     if (!sourcePath) return;
     manifest ??= loadManifest();
+    // The page title supplies h1. Preserve sibling and parent relationships when
+    // the upstream Markdown skips a level.
+    const headingLevels = [];
     walk(tree, (node) => {
+      if (node.type === "heading") {
+        while (headingLevels.length && headingLevels.at(-1) >= node.depth) headingLevels.pop();
+        headingLevels.push(node.depth);
+        node.depth = Math.min(6, headingLevels.length + 1);
+      }
       if (
         (node.type === "link" || node.type === "image" || node.type === "definition") &&
         node.url

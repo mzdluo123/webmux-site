@@ -35,7 +35,7 @@
   >
     <IconMenu2 class="size-5" aria-hidden="true" />
   </Sheet.Trigger>
-  <Sheet.Content side="right" class="w-72">
+  <Sheet.Content side="right" class="w-72 overflow-y-auto overscroll-contain">
     <Sheet.Header>
       <Sheet.Title>{title}</Sheet.Title>
     </Sheet.Header>

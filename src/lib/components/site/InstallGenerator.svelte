@@ -183,6 +183,8 @@
           {:else if windowsTray}
             <a class="link font-mono text-sm" href={windowsTray.url}>{windowsTray.name}</a>
             {c.windows.s2tray}
+          {:else}
+            <a class="link" href={`${links.windows}#downloads`}>{c.windows.s2fallback}</a>{c.end}
           {/if}
         </p>
       </li>
