@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.19.1",
-  "commit": "42287a1ac2a993467ae79bdb9152b0d2b8283e04",
-  "latestRelease": "v0.19.1",
+  "ref": "v0.20.0",
+  "commit": "a1c8370aaad24bac8a06f4053d1bbd80502bb6e4",
+  "latestRelease": "v0.20.0",
   "fallbackToMain": false,
   "docs": [
     {
@@ -99,7 +99,7 @@
       "source": "docs/deployment/remote-access.md",
       "url": "/docs/deployment/remote-access/",
       "titleAnchor": "远程访问与-https",
-      "sha256": "1296fa341b0785e4d764f1c54312b4e819893376ad7d14d603bd0be83fd35814"
+      "sha256": "6781de672adde29413fb9294bff9835b6d1bde22597d7d8f172e6901a69049ee"
     },
     {
       "source": "docs/deployment/services.md",
@@ -207,7 +207,7 @@
       "source": "docs/persistence.md",
       "url": "/docs/persistence/",
       "titleAnchor": "配置与持久化清单",
-      "sha256": "c5ae8b93a44096741b39186f390283601aa9c432f6378dd45c4c2bc4b5fdda82"
+      "sha256": "38e3b8162a284f2177ea8348c199223a966f6394a60076ee2e665cef66ebec74"
     },
     {
       "source": "docs/protocol.md",
@@ -249,7 +249,7 @@
       "source": "docs/protocol/http-forward.md",
       "url": "/docs/protocol/http-forward/",
       "titleAnchor": "http-api端口转发",
-      "sha256": "e109cf4cf3dd0b8a8849488601613ab85bc68b9533d0c9b428fab73c04511e98"
+      "sha256": "49262e27f9b7c565690bb0e80b377464ad913b9a0254fcefd9d266672fa8cc8f"
     },
     {
       "source": "docs/protocol/http-git-workbench.md",
@@ -417,7 +417,7 @@
       "source": "docs/usage/port-forwarding.md",
       "url": "/docs/usage/port-forwarding/",
       "titleAnchor": "端口转发预览",
-      "sha256": "f193ea1a2993b22e685f9fd36cbf38f6cb85e595a4461eb0b5efce04b0ab3bea"
+      "sha256": "18d57856881156d4d1c7b8a52d2ecaedd7e4c0372fd498b4309da1a2f1227d1e"
     },
     {
       "source": "docs/usage/sessions.md",
@@ -429,7 +429,7 @@
       "source": "docs/usage/shell-control.md",
       "url": "/docs/usage/shell-control/",
       "titleAnchor": "用脚本和-agent-控制-webmux",
-      "sha256": "00f2a3c8b81de8d85e1da437c60bde4f0195f4d57b18b1886452b4f1bd7b3e7f"
+      "sha256": "43912989f7bc85fa61492853f5c9810c2db9355d9022dc63df5645408677d74c"
     },
     {
       "source": "docs/usage/shell-directory.md",
@@ -465,7 +465,7 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "e365ef05ef085c1ab132513dd5bfaaea3fb194446192dcdb033cd303519c5652"
+      "sha256": "9f93c5dd46171d5f32ec65133b517ee83ac8d4955070e0afe4d98bef3d45624a"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
@@ -477,7 +477,7 @@
       "source": "docs/user-stories/access-and-sessions/workspace.md",
       "url": "/docs/user-stories/access-and-sessions/workspace/",
       "titleAnchor": "会话总览搜索与提醒",
-      "sha256": "13f4f4d2f1bbc1a5737859c541115fe0e44157439867313e5761e2fa4e47ad72"
+      "sha256": "134c589754b46326cb2c69d8cfef8310f5d6220456f11bd797fb43d907a6032f"
     },
     {
       "source": "docs/user-stories/clients-network-tray.md",
@@ -531,13 +531,13 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/core.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/core/",
       "titleAnchor": "git-工作台基础闭环与账本us-j19us-j23",
-      "sha256": "521d45ff75aa2c01dd8ba46becd856cf1f1dcc056403acea8954a50111a666f4"
+      "sha256": "af3106044ff4348b75da3a06be3784499fdc5c3eb87facbe731c803d8f334367"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/lifecycle.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/lifecycle/",
       "titleAnchor": "仓库登记工作树生命周期与分支维护us-j01us-j18us-j29",
-      "sha256": "40276243ab3b7008cebaaa35e858308633e171a64db22c6ffb3721fdd97a8d11"
+      "sha256": "a7c10ece221b0f94067a76af8e7b0596017fb76a0039ef8a35b80d5ff4e49bae"
     },
     {
       "source": "docs/user-stories/coverage.md",
@@ -573,7 +573,7 @@
       "source": "docs/user-stories/hybrid-sessions/quick-start.md",
       "url": "/docs/user-stories/hybrid-sessions/quick-start/",
       "titleAnchor": "快速开始聊天",
-      "sha256": "2cf6752e8909cbcca02d054e7a71febf7d8c89033c572c6804c0122772fb6951"
+      "sha256": "06a52188a38636af6b1978f1520512548b3027e9a82cbb0634b2ccc10dcaba26"
     },
     {
       "source": "docs/user-stories/operations-and-tooling.md",
@@ -597,13 +597,13 @@
       "source": "docs/user-stories/port-forwarding.md",
       "url": "/docs/user-stories/port-forwarding/",
       "titleAnchor": "端口转发预览",
-      "sha256": "55d0ba38045e0d6f0188bc7388b9688c66c3036ccc9270ded503c9de6e140d68"
+      "sha256": "f4aa49757505f1a2ebd830c59e1910e4a36219cf5243f018793a49fe4b60f1b1"
     },
     {
       "source": "docs/user-stories/shell-control.md",
       "url": "/docs/user-stories/shell-control/",
       "titleAnchor": "脚本与-agent-控制",
-      "sha256": "03b85df54b2b33ac1b91289edba1f69469e91d9a040dab27d8b838d16bf88498"
+      "sha256": "dc3b7c63b7ded5b7d90796b439f56818849e8bf248eaab7e687d5f193921b737"
     },
     {
       "source": "docs/user-stories/terminal-headset-tv.md",
