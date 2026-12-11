@@ -85,7 +85,7 @@ sourcePath: "docs/user-stories/access-and-sessions/workspace.md"
   - 侧栏会话行和桌面窄栏收到「出错停止」后立即显示红色状态灯；普通等待仍为琥珀色。侧栏保留的会话以非零退出码结束时也显示红灯。
   - 使用网站时（首页、快速开始页或任意会话页），默认在页面右上角弹出新的关注提醒（Toast），无需浏览器通知授权或 HTTPS：
     - 弹窗展示状态徽章、会话标题与操作说明，点击直达对应会话 `/s/<ID>`，也可单独关闭、悬停暂停或超时自动收起；
-    - 同一会话关注升级时替换前一条，关注解除或会话移除时自动消失；设置页“通知推送”卡片可按当前设备开关该弹窗提醒；
+    - 同一会话关注升级时替换前一条，关注解除或会话移除时自动消失；设置页“通知推送”卡片可按当前设备开关该弹窗提醒，并可独立配置页面提示音（US-C20）；
   - 用户输入、agent 报告重新开始或空闲、提示符作废或退出时清除，重复报告不在处理后再次提醒；
   - 只解析状态与种类，不保存正文；
   - 脚本可经 `webmux notify`（来源 `cli`，见 US-S13）发出提醒，附带的消息只在内存中，作为弹窗的说明行。
@@ -131,7 +131,7 @@ sourcePath: "docs/user-stories/access-and-sessions/workspace.md"
   - 后台推送与订阅接口需 `notifications`；未选择时不注册推送订阅或启动推送后台工作，不显示推送设置，核心状态与终端输入输出照常可用；
   - 设置页“通知推送”卡片提供默认开启的本机“页面内右上角弹窗提醒”开关（打开网页时无需授权或 HTTPS 即可提醒），并按设备开启或关闭后台推送，开启后台推送时只请求一次浏览器通知授权，显示服务端订阅数，并可从任一设备向全部设备发送测试通知；
   - 手机会话页的站内提醒显示在工作区和窗格标题栏下方。提醒停留期间仍可打开终端菜单；
-  - 仅安全上下文与支持的来源（已授权的 HTTPS 入口，含 Tailscale Serve/Funnel，或本机回环）提供开关，否则给出 HTTPS 入口、Quick Tunnel、iOS 主屏幕、浏览器能力、权限或服务端配置等可执行提示；
+  - 仅安全上下文与支持的来源（已授权的 HTTPS 入口，含 Tailscale Serve/Funnel，或本机回环）提供开关，否则给出 HTTPS 入口、Quick Tunnel、iOS 主屏幕、浏览器能力、权限或服务端配置等可执行提示；非安全上下文提示同时说明页内弹窗与提示音在当前地址仍可用；
   - 推送标题为会话标题，`include_title = false` 或标题为空时为 WebMux，正文以与会话列表一致的短标签开头并给出下一步；
   - `webmux notify` 带消息时正文改为该消息（US-S13），同样只在 `include_title = true` 时发送；
   - 等待浏览器授权时即时显示提示，长说明可在卡内滚动，测试通知按钮保留位置。权限请求结束后，原开关可继续接收键盘焦点；
@@ -192,7 +192,7 @@ sourcePath: "docs/user-stories/access-and-sessions/workspace.md"
   验收要点：
   - `workspace` 未选择时使用直接会话导航，不读取仓库树；`chat` 未选择时不加载已归档聊天，置顶与核心会话切换仍可用；
   - 队列模式的侧栏按项目分组，只显示当前筛选下有会话的项目。会话行在项目标题下缩进，组内置顶在前，其余按创建时间倒序。每条会话只出现一次，标题下显示分支图标和分支名。直接会话显示目录。
-  - 「按会话 → 全部」把重启前活跃的待恢复会话归入所属项目或「直接会话」，与运行中的会话一起排序并标注「打开时恢复」。打开行才启动 Agent；待恢复会话不计入「待处理」，手动归档不会出现在侧栏的项目列表。
+  - 「按会话 → 全部」把重启前活跃的待恢复会话归入所属项目或「直接会话」，与运行中的会话一起排序并标注「打开时恢复」。打开行才启动 Agent，行尾「⋯」菜单提供「恢复会话」「归档会话」「删除记录」；待恢复会话不计入「待处理」，手动归档不会出现在侧栏的项目列表。
   - 「按会话」侧栏首次加载时显示骨架屏，等会话、项目和启用的归档数据首次返回后一起显示分组，不先把项目会话列为「直接会话」；后台刷新不替换现有分组。
   - 「全部」和「待处理」在同一行切换侧栏与工作台主区。仓库树在「按分支」布局中查看，历史归档在工作台主页面和「按分支」导航树的「已不可用工作区」中查看。
   - 「待处理」与「全部」等宽排列且固定可选，有匹配时以等宽数字即时显示数量，无匹配时居中显示名称。切入时展开有待处理项的项目，切回「全部」时恢复原折叠状态。聚焦的项目或会话因状态更新离开列表时，焦点回到「待处理」。会话操作菜单若已打开，会话行留到菜单关闭，再离开列表。
@@ -240,6 +240,24 @@ sourcePath: "docs/user-stories/access-and-sessions/workspace.md"
   - 在应用外壳中，结果随实时会话列表更新。点击结果或用方向键与 Enter 打开会话，已在当前分屏中的会话直接激活对应窗格。
   - Esc 或关闭按钮取消并恢复焦点。输入法组合、其他已打开的弹窗和菜单期间不触发快捷键。搜索按键不发给终端，Shell 保留 `Ctrl+K`。
   - 结果区使用受视口高度约束的独立滚动区域，异步结果与空状态保持同一空间。关闭时恢复原输入及选区。
+- **US-C19 会话已读与未读状态**：作为同时跟进多个终端与聊天任务的使用者，我希望看到哪些会话有尚未查看的进展，并能手动标记已读或未读，以便跨设备有序处理。
+  验收要点：
+  - 会话的已读/未读状态由服务端维护，随 `/ws/sessions` 与终端状态帧实时同步到所有设备，会话移除时自动清理；
+  - 后台会话触发或更新关注信号（终端 `OSC 7501` / Warp 事件 / 通知 / BEL / `webmux notify`、聊天权限或表单请求）、聊天回合结束或进程自然退出时，服务端自动将该会话标为未读；显式关闭会话不会标为未读；
+  - 打开或切入未读会话的可见窗格、从后台标签页切回该会话、在终端输入或发送聊天消息/回复请求时自动标为已读；
+  - 在侧栏会话行（按会话、按分支、置顶）的「⋯」菜单、首页队列行与会话卡片的「⋯」菜单以及会话页顶栏菜单中提供「标记为未读 / 标记为已读」（调用 `PUT /api/sessions/{id}/unread`），支持对运行中与已退出的活动会话切换；
+  - 对当前正查看的会话手动标记为未读时保持未读，直到离开再重新进入、发送输入或再次标为已读；
+  - 未读会话在侧栏行与窄栏显示蓝色圆点与加粗标题，在首页队列行与会话卡片显示蓝色「未读」徽章，在按分支树父节点提示未读计数，并在侧栏「按会话」筛选、首页状态筛选与核心会话首页提供「未读」筛选入口及实时计数；
+  - `PUT /api/sessions/{id}/unread` 遵循统一认证与 Origin 校验，缺少 `unread` 字段返回 400，未知会话返回 404。
+- **US-C20 页面提示音与自定义音频**：作为在多窗口工作或经 HTTP 远程访问的使用者，我希望会话出现新的介入提醒时页面能发出清晰提示音并支持自定义音频，以便不依赖 HTTPS 推送也能及时响应。
+  验收要点：
+  - 页面提示音随 `notifications` 内置功能加载，在打开的页面中通过浏览器 Web Audio 直接播放，独立于页内弹窗开关，经非回环 HTTP 访问同样可用，且不影响系统或 Web Push 通知声音；
+  - 触发沿用页内弹窗的 `(kind, since)` 去重规则：首次快照只建立基线、重复上报与已退出/清除会话不发声、重连快照的新关注与暂缓到期唤醒可触发提示音；
+  - 关注分为紧急提醒（`question`、`permission`、`error`，默认内置音色「叮咚」）与普通提醒（`done`、`notify`、`bell`，默认静音），提供四种由浏览器实时合成且不超过 2 秒的内置音色（叮咚、单响、急促、轻柔，零网络请求）、0–100% 音量滑块（默认 70%，0% 不发声）及每组即时试听；
+  - 支持在本设备上传一个自定义音频（仅保存在浏览器本地 IndexedDB，不上传服务端、不跨设备同步）：
+    - 校验非空、不超过 1 MiB、浏览器可解码且时长不超过 10 秒，失败时提示具体原因并保持原音频与设置不变；
+    - 删除后原使用自定义音频的分组自动回退为默认内置音色；存储失效或解码失败时自动回退为默认内置音色并在设置页提示重新上传；
+  - 同一页面 1 秒内的多条新关注合并为一次播放并优先紧急组；同一浏览器多标签页按主机作用域通过 `localStorage` 与 `BroadcastChannel` 去重，且未完成交互解锁的标签页不抢占去重键；页面未交互前静默跳过且不补播；提示音偏好保存在当前设备的跨主机偏好作用域中，损坏时按项回退默认值。
 
 依据：
 
@@ -261,6 +279,12 @@ sourcePath: "docs/user-stories/access-and-sessions/workspace.md"
 - [指示端到端用例](../../../web/test/e2e/browser-chrome.spec.ts)、[推送与设置卡片](../../../web/src/platform/push.ts)、[推送卡片](../../../web/src/components/settings/PushSettings.svelte)
 - 弹窗与待处理收件箱：[弹窗组件](../../../web/src/components/notifications/AttentionToasts.svelte)、[待处理收件箱](../../../web/src/components/notifications/AttentionInbox.svelte)、[状态跟踪](../../../web/src/domains/notifications/attention-toast.svelte.ts)；
   [纯函数](../../../web/src/domains/notifications/attention-toast.ts)、[浏览器用例](../../../web/test/browser/AttentionToasts.test.ts)。
+- 页面提示音与自定义音频：
+  - 基础设施：[音频播放](../../../web/src/platform/audio-playback.ts)、[本地音频存储](../../../web/src/platform/attention-sound-store.ts)；
+  - 领域与界面：[规则纯函数](../../../web/src/domains/notifications/attention-sound.ts)、[运行时状态](../../../web/src/domains/notifications/attention-sound.svelte.ts)、[设置组件](../../../web/src/components/settings/AttentionSoundSettings.svelte)；
+  - 测试：[单元测试](../../../web/test/attention-sound.test.ts)、[音频浏览器用例](../../../web/test/browser/AttentionSound.test.ts)、[设置浏览器用例](../../../web/test/browser/AttentionSoundSettings.test.ts)。
 - [推送负载](../../../internal/push/alert.go)
 - [修改标题对话框](../../../web/src/components/sessions/RenameSessionDialog.svelte)、[标题浏览器用例](../../../web/test/browser/RenameSessionDialog.test.ts)、[重命名实现](../../../internal/session/manager.go)
+- [未读状态域](../../../web/src/domains/sessions/session-unread.svelte.ts)、[自动已读钩子](../../../web/src/hooks/sessions/active-session-read.svelte.ts)、[未读菜单项](../../../web/src/components/sessions/SessionUnreadMenuItem.svelte)
+- [服务端未读实现](../../../internal/session/manager_updates.go)、[未读接口](../../../internal/api/sessionmeta.go)、[未读测试](../../../internal/session/unread_test.go)
 - [Service Worker](../../../web/public/sw.js)、[推送设置用例](../../../web/test/browser/PushSettings.test.ts)、[推送端到端用例](../../../web/test/e2e/push.spec.ts)。

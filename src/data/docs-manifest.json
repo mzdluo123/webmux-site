@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.20.0",
-  "commit": "a1c8370aaad24bac8a06f4053d1bbd80502bb6e4",
-  "latestRelease": "v0.20.0",
+  "ref": "v0.21.0",
+  "commit": "669b0551640c00684602b46442efa3ca8ce20e09",
+  "latestRelease": "v0.21.0",
   "fallbackToMain": false,
   "docs": [
     {
@@ -27,13 +27,13 @@
       "source": "docs/architecture.md",
       "url": "/docs/architecture/",
       "titleAnchor": "架构设计",
-      "sha256": "99ac9ae3db6edb776ef16d10a9a6333b21f8bd3c1d20949c689aa248d6e49368"
+      "sha256": "73c6ce03594bc9bb2eaffaf83852640367abae9264e23c8d2d3350192c834914"
     },
     {
       "source": "docs/architecture/layers.md",
       "url": "/docs/architecture/layers/",
       "titleAnchor": "架构分层与线上契约",
-      "sha256": "11561efbeea44b180ba172adce0ca89d005cd8c5fef06055c520de2bad3c7c6b"
+      "sha256": "b8323b86e643586313353148940ed2a6c067d4afa10f61d6aa3f8ab210cdcc92"
     },
     {
       "source": "docs/binary-size.md",
@@ -75,7 +75,7 @@
       "source": "docs/deployment/configuration.md",
       "url": "/docs/deployment/configuration/",
       "titleAnchor": "配置",
-      "sha256": "fe0af02ba43e07f64756acef4b6d1c2bedf33333268a73dea957ede5e3ca59dc"
+      "sha256": "f8a765b57096a6c470deadf74f190ce131256ad29bb5576cdcc9f3fb2d5d2868"
     },
     {
       "source": "docs/deployment/install-and-upgrade.md",
@@ -93,7 +93,7 @@
       "source": "docs/deployment/pwa-and-push.md",
       "url": "/docs/deployment/pwa-and-push/",
       "titleAnchor": "安装为应用与手机推送",
-      "sha256": "4f877abe8a9813a782fa729e1469bd10bdc365dc734a1fd18f0b8fe6b56fd707"
+      "sha256": "fb634586fa9b4790a7c9d704de9d02516f84f2d719444fe0cba5ed9fa173b63d"
     },
     {
       "source": "docs/deployment/remote-access.md",
@@ -105,7 +105,7 @@
       "source": "docs/deployment/services.md",
       "url": "/docs/deployment/services/",
       "titleAnchor": "服务管理与平台差异",
-      "sha256": "89ca0d476173dad1dd3e5ab45ce25a622074e0321355980e6adda2b9f4dcd987"
+      "sha256": "4f91690765d93671e6ef30079a0ac6a86605030c1d9882db72b640841aea1e75"
     },
     {
       "source": "docs/deployment/updates.md",
@@ -129,13 +129,13 @@
       "source": "docs/faq.md",
       "url": "/docs/faq/",
       "titleAnchor": "常见问题与获取帮助",
-      "sha256": "47200549fd167cbfa079471fb831a990e3c5115b040eb00013794c416b2abe52"
+      "sha256": "0e8661e626318afdcd466c28f08e12c019f536c305692ff849889fc6f41568da"
     },
     {
       "source": "docs/frontend-architecture.md",
       "url": "/docs/frontend-architecture/",
       "titleAnchor": "frontend-architecture-guard",
-      "sha256": "5b9f612c519a50de66eabf87b52320cec1dccab440d2d39638da9b510dd4bb89"
+      "sha256": "0addd0bf5e838f63ef0e6bb1319485da8e07c8696bf6c44c2cc7280e8a3d43a9"
     },
     {
       "source": "docs/frontend-style.md",
@@ -159,7 +159,7 @@
       "source": "docs/hybrid-sessions/agents.md",
       "url": "/docs/hybrid-sessions/agents/",
       "titleAnchor": "混合会话支持的-agent-与连接器",
-      "sha256": "c9c31c319a34dea523724e3df5bd56767dfdb02cbee419528987b32246fa0e2b"
+      "sha256": "1994d493df2a985fd818425896c09e61b9d49e4db064bf270fc469adcc78de26"
     },
     {
       "source": "docs/hybrid-sessions/handoff.md",
@@ -189,7 +189,7 @@
       "source": "docs/overview.md",
       "url": "/docs/overview/",
       "titleAnchor": "项目介绍",
-      "sha256": "d6b665c7d756491ed5b3d81a8de4a427f5f9da29a599b1d4bab9e85f84c0f99b"
+      "sha256": "f197e1fcb031a0985a0bafca39c30523ef3522a995a7b4f79059f455bf5a9b05"
     },
     {
       "source": "docs/page-performance.md",
@@ -207,7 +207,7 @@
       "source": "docs/persistence.md",
       "url": "/docs/persistence/",
       "titleAnchor": "配置与持久化清单",
-      "sha256": "38e3b8162a284f2177ea8348c199223a966f6394a60076ee2e665cef66ebec74"
+      "sha256": "b2778848959db5143d8d9f21d19972d68c93251166ede87d79b0a41c1a8ffcbc"
     },
     {
       "source": "docs/protocol.md",
@@ -267,7 +267,7 @@
       "source": "docs/protocol/http-hybrid.md",
       "url": "/docs/protocol/http-hybrid/",
       "titleAnchor": "http-与-websocket聊天视图与混合会话",
-      "sha256": "872a50e47c140699e5be8045022bc7a0ac63f2ab68609e0c70e3d3a650b0ee90"
+      "sha256": "bf7878e605ac1ceb1fbe1ddd233027987d3c59c4e79ef8a54bf02c926dad0535"
     },
     {
       "source": "docs/protocol/http-projects.md",
@@ -375,13 +375,13 @@
       "source": "docs/usage/attention.md",
       "url": "/docs/usage/attention/",
       "titleAnchor": "需要你介入的提醒",
-      "sha256": "f49145dfce4883cb7955a904a7d7ea0ac4aba9d3628484f05ffe639a46f21531"
+      "sha256": "80a272281a8c83c100b27e7cd6b4cbd76b7389591de19df29c57f5936bd46603"
     },
     {
       "source": "docs/usage/chat.md",
       "url": "/docs/usage/chat/",
       "titleAnchor": "快速开始与聊天视图",
-      "sha256": "ea1e53b87de861643c6a6b244ce109f228ff39df7dd10369449e89e18335acbc"
+      "sha256": "8cdf26dcd07f922d3a966527407ce4ca5da130ba8d4eacdfd92679eccd5ea685"
     },
     {
       "source": "docs/usage/code.md",
@@ -423,7 +423,7 @@
       "source": "docs/usage/sessions.md",
       "url": "/docs/usage/sessions/",
       "titleAnchor": "会话与工作台",
-      "sha256": "3be916dd9ab3afecdbcef734f844814c4d7cbf3957e795df590110732e42a587"
+      "sha256": "0ed340318b78eafebc5b4d3dda0c8262d66ce0b05436e840539a3fe1ef3bbc20"
     },
     {
       "source": "docs/usage/shell-control.md",
@@ -453,7 +453,7 @@
       "source": "docs/user-stories.md",
       "url": "/docs/user-stories/",
       "titleAnchor": "webmux-user-stories",
-      "sha256": "4fd71e7aca302ffba9e20c37d2298323867ea0c6c6e2c4245a02430c5eaa3700"
+      "sha256": "b91ed3c595ab6e581a6df50335b2f120336b5d71f19f1bf2c4528040170f3549"
     },
     {
       "source": "docs/user-stories/access-and-sessions.md",
@@ -465,7 +465,7 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "9f93c5dd46171d5f32ec65133b517ee83ac8d4955070e0afe4d98bef3d45624a"
+      "sha256": "2bd586aecf922c181d354012d62b1c68787697e7251c4149d119cd787dc564a9"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
@@ -477,7 +477,7 @@
       "source": "docs/user-stories/access-and-sessions/workspace.md",
       "url": "/docs/user-stories/access-and-sessions/workspace/",
       "titleAnchor": "会话总览搜索与提醒",
-      "sha256": "134c589754b46326cb2c69d8cfef8310f5d6220456f11bd797fb43d907a6032f"
+      "sha256": "4ca8ea5afe00d7460a3aed493af9c8e5c4ae1beef269478afe869522dacd4af6"
     },
     {
       "source": "docs/user-stories/clients-network-tray.md",
@@ -489,7 +489,7 @@
       "source": "docs/user-stories/clients-network-tray/native-cli.md",
       "url": "/docs/user-stories/clients-network-tray/native-cli/",
       "titleAnchor": "原生客户端cli-与本机控制面",
-      "sha256": "1b0cec5cc76288de2d63169cd05838d22a488eeff79d2cba48ce42460b4264c4"
+      "sha256": "ef5e4d7a9c6b4614a6000523812448f545f234547478b86bbe46588381b717e2"
     },
     {
       "source": "docs/user-stories/clients-network-tray/public-access.md",
@@ -501,13 +501,13 @@
       "source": "docs/user-stories/clients-network-tray/windows-tray.md",
       "url": "/docs/user-stories/clients-network-tray/windows-tray/",
       "titleAnchor": "windowswsl-托盘管理",
-      "sha256": "a39bac570ef945987dd87657433b8d177730e929b5dad0efda17f2031623ff36"
+      "sha256": "e934828ff588b7436b4132b406bab1f0f147a446721b86a34e03fb645e8d4e71"
     },
     {
       "source": "docs/user-stories/code-and-worktrees.md",
       "url": "/docs/user-stories/code-and-worktrees/",
       "titleAnchor": "代码工作区与工作树",
-      "sha256": "1fc6a794738892a40df374306374ab905ed3af2667c91747dc9692ddcc60ede0"
+      "sha256": "efa9c51aa0fdd9fdf71b300022e348dc941fd191cc087d55bc8d9ee39b4823bd"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees.md",
@@ -525,7 +525,7 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced/",
       "titleAnchor": "任务基线协同冲突解决与日常高级操作us-j24us-j28",
-      "sha256": "83bf389b4430e438b33580fec55af418aa93afd48c0959e128e577a42e10876f"
+      "sha256": "71b17e195e409fa805a324c305d639d03afce67b6b5c4c27440d7385d8d01174"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/core.md",
@@ -537,13 +537,19 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/lifecycle.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/lifecycle/",
       "titleAnchor": "仓库登记工作树生命周期与分支维护us-j01us-j18us-j29",
-      "sha256": "a7c10ece221b0f94067a76af8e7b0596017fb76a0039ef8a35b80d5ff4e49bae"
+      "sha256": "e8eac1d89741e6be2583caf7fc59e065cedb6ace3dc92fb6105bd1638d59444b"
     },
     {
       "source": "docs/user-stories/coverage.md",
       "url": "/docs/user-stories/coverage/",
       "titleAnchor": "功能覆盖核对与后续维护",
-      "sha256": "a1c9711c2fd0cd70808d7310a29632164cb04e7864933b523c927259b4858ef1"
+      "sha256": "7034529d8ff8e9d1e030298275492dcc0cc9ec0ccbf14838e70d0278383ebe1a"
+    },
+    {
+      "source": "docs/user-stories/coverage/operations-and-clients.md",
+      "url": "/docs/user-stories/coverage/operations-and-clients/",
+      "titleAnchor": "功能覆盖索引运维工具与外部客户端kr-组",
+      "sha256": "e9919fcc92c124f68488b809e64cf78f60fb4edcf1f4c6fad2acc39dd0c52a56"
     },
     {
       "source": "docs/user-stories/hybrid-sessions.md",
@@ -555,25 +561,25 @@
       "source": "docs/user-stories/hybrid-sessions/composition-and-handoff.md",
       "url": "/docs/user-stories/hybrid-sessions/composition-and-handoff/",
       "titleAnchor": "编写历史与交接",
-      "sha256": "72eedc87601cf343f3e9fae658fba8f474739a8c88e20162b39ac348a2d68e76"
+      "sha256": "2ce002e7c65c5d74ee0199da9a89fe22f17cab779b7778d6d24d5e31f144e7a7"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/lifecycle-and-commands.md",
       "url": "/docs/user-stories/hybrid-sessions/lifecycle-and-commands/",
       "titleAnchor": "命令生命周期与附件",
-      "sha256": "f05eb958c96e0b843780a260aa3182fd8e96d27acbb12e7e8ef835513bd5c0de"
+      "sha256": "6c8ee34a9b7123f5df268805f1cbd41aad284104f40ce502530a1a0b7cfff56b"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/mode-and-timeline.md",
       "url": "/docs/user-stories/hybrid-sessions/mode-and-timeline/",
       "titleAnchor": "模式与时间线",
-      "sha256": "7291f539a9c88dbcd1e7269d9bc476c1776a37824fd71cb1ffb0a5b58f4872b9"
+      "sha256": "3add172d2913e16b378941486715bd5f563fa1718f58344ee74157bb621b16b2"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/quick-start.md",
       "url": "/docs/user-stories/hybrid-sessions/quick-start/",
       "titleAnchor": "快速开始聊天",
-      "sha256": "06a52188a38636af6b1978f1520512548b3027e9a82cbb0634b2ccc10dcaba26"
+      "sha256": "3ae933434eb4fe1b547d2ac1c791b9fcdf3cc8b9983dcb69537118d9fd692540"
     },
     {
       "source": "docs/user-stories/operations-and-tooling.md",
@@ -585,7 +591,7 @@
       "source": "docs/user-stories/operations-and-tooling/operations.md",
       "url": "/docs/user-stories/operations-and-tooling/operations/",
       "titleAnchor": "配置运行与服务管理",
-      "sha256": "3b92b11f45969c03cf06bc1e42ec6320a85cc69f85d27ee5739de4cc96ccc25e"
+      "sha256": "5a9dd08e6bf310147a5075b7fb698d55d54b6029ce5b08265e91b73a8de24633"
     },
     {
       "source": "docs/user-stories/operations-and-tooling/tooling.md",
@@ -633,7 +639,7 @@
       "source": "docs/user-stories/terminal.md",
       "url": "/docs/user-stories/terminal/",
       "titleAnchor": "终端输入与移动端",
-      "sha256": "fa7b4bc892bdd56bf25ed58cb7c1a4602deb6e954b2d394714eee418fb9312af"
+      "sha256": "1864414fbb22b90c21fb01fe3476d654885ea0a051db2434bf58af6acc2a7d4c"
     },
     {
       "source": "docs/user-stories/terminal/drafts.md",
@@ -807,6 +813,10 @@
     },
     {
       "source": "docs/user-stories/verification-log-2026-11-19.md",
+      "reason": "rule"
+    },
+    {
+      "source": "docs/user-stories/verification-log-2026-11-29.md",
       "reason": "rule"
     },
     {
@@ -1033,6 +1043,7 @@
     "cmd/webmux/access.go": "blob",
     "cmd/webmux/authcmd.go": "blob",
     "cmd/webmux/commands.go": "blob",
+    "cmd/webmux/config_host.go": "blob",
     "cmd/webmux/configcmd.go": "blob",
     "cmd/webmux/configview.go": "blob",
     "cmd/webmux/configview_test.go": "blob",
@@ -1079,6 +1090,7 @@
     "docs/user-stories/verification-log-2026-11-18-install-signature.md": "blob",
     "docs/user-stories/verification-log-2026-11-18.md": "blob",
     "docs/user-stories/verification-log-2026-11-19.md": "blob",
+    "docs/user-stories/verification-log-2026-11-29.md": "blob",
     "docs/user-stories/verification-log-2026-11-archived-history.md": "blob",
     "docs/user-stories/verification-log-2026-11-git-workbench.md": "blob",
     "docs/user-stories/verification-log-2026-11-handoff.md": "blob",
@@ -1195,6 +1207,7 @@
     "internal/codeview/task_diff_test.go": "blob",
     "internal/config/config.go": "blob",
     "internal/config/features.go": "blob",
+    "internal/config/hosts.go": "blob",
     "internal/config/view.go": "blob",
     "internal/contract": "tree",
     "internal/contract/capabilities.go": "blob",
@@ -1258,6 +1271,9 @@
     "internal/historyimport": "tree",
     "internal/historyimport/scope.go": "blob",
     "internal/historyprojection/service.go": "blob",
+    "internal/hostproxy/aggregator.go": "blob",
+    "internal/hostproxy/forward.go": "blob",
+    "internal/hostproxy/proxy.go": "blob",
     "internal/hub/hub.go": "blob",
     "internal/hub/hub_bench_test.go": "blob",
     "internal/hub/list.go": "blob",
@@ -1290,6 +1306,9 @@
     "internal/p2psettings/store.go": "blob",
     "internal/procpeek/listen_darwin.go": "blob",
     "internal/procpeek/listen_linux.go": "blob",
+    "internal/ptycore": "tree",
+    "internal/ptyd": "tree",
+    "internal/ptyproto": "tree",
     "internal/push/alert.go": "blob",
     "internal/runtime": "tree",
     "internal/service": "tree",
@@ -1301,6 +1320,7 @@
     "internal/session/manager.go": "blob",
     "internal/session/manager_attention.go": "blob",
     "internal/session/manager_process.go": "blob",
+    "internal/session/manager_updates.go": "blob",
     "internal/session/osc.go": "blob",
     "internal/session/process_facts.go": "blob",
     "internal/session/relations.go": "blob",
@@ -1309,6 +1329,7 @@
     "internal/session/run_command.go": "blob",
     "internal/session/session.go": "blob",
     "internal/session/status.go": "blob",
+    "internal/session/unread_test.go": "blob",
     "internal/sessioncreate/service.go": "blob",
     "internal/sessioncreate/types.go": "blob",
     "internal/settings/service.go": "blob",
@@ -1439,7 +1460,8 @@
     "internal/workspace/workbench_draft.go": "blob",
     "internal/workspace/workbench_reviews.go": "blob",
     "internal/workspace/workbench_reviews_scan.go": "blob",
-    "internal/worktreefs/write.go": "blob",
+    "internal/worktreefs/write_unix.go": "blob",
+    "internal/worktreefs/write_windows.go": "blob",
     "internal/wslclient": "tree",
     "openspec/changes/archive/2026-10-29-govern-config-state/proposal.md": "blob",
     "openspec/specs/access-link/spec.md": "blob",
@@ -1613,9 +1635,11 @@
     "web/src/components/sessions/QuickStartComposer.svelte": "blob",
     "web/src/components/sessions/RenameSessionDialog.svelte": "blob",
     "web/src/components/sessions/SessionRow.svelte": "blob",
+    "web/src/components/sessions/SessionUnreadMenuItem.svelte": "blob",
     "web/src/components/sessions/SessionViewControls.svelte": "blob",
     "web/src/components/settings/AgentToolRow.svelte": "blob",
     "web/src/components/settings/AgentToolsToolbar.svelte": "blob",
+    "web/src/components/settings/AttentionSoundSettings.svelte": "blob",
     "web/src/components/settings/InstallSettings.svelte": "blob",
     "web/src/components/settings/LaunchConfigDialog.svelte": "blob",
     "web/src/components/settings/LaunchConfigIcon.svelte": "blob",
@@ -1645,6 +1669,7 @@
     "web/src/components/shell/AppShell.svelte": "blob",
     "web/src/components/shell/AppSidebar.svelte": "blob",
     "web/src/components/shell/Brand.svelte": "blob",
+    "web/src/components/shell/HostSwitcher.svelte": "blob",
     "web/src/components/shell/SessionSwitcher.svelte": "blob",
     "web/src/components/shell/SidebarFooter.svelte": "blob",
     "web/src/components/shell/SidebarRepositoryMenu.svelte": "blob",
@@ -1738,6 +1763,8 @@
     "web/src/domains/code/code-reference.ts": "blob",
     "web/src/domains/code/markdown-link.ts": "blob",
     "web/src/domains/code/markdown-slug.ts": "blob",
+    "web/src/domains/notifications/attention-sound.svelte.ts": "blob",
+    "web/src/domains/notifications/attention-sound.ts": "blob",
     "web/src/domains/notifications/attention-toast.svelte.ts": "blob",
     "web/src/domains/notifications/attention-toast.ts": "blob",
     "web/src/domains/sessions/archived.ts": "blob",
@@ -1745,6 +1772,7 @@
     "web/src/domains/sessions/session-location.ts": "blob",
     "web/src/domains/sessions/session-pins.svelte.ts": "blob",
     "web/src/domains/sessions/session-reference.ts": "blob",
+    "web/src/domains/sessions/session-unread.svelte.ts": "blob",
     "web/src/domains/settings/agent-tools.ts": "blob",
     "web/src/domains/settings/launch-configs.ts": "blob",
     "web/src/domains/settings/launch-previews.svelte.ts": "blob",
@@ -1779,6 +1807,7 @@
     "web/src/features/registry.svelte.ts": "blob",
     "web/src/features/shell-resources.ts": "blob",
     "web/src/hooks/code/code-font-preference.svelte.ts": "blob",
+    "web/src/hooks/sessions/active-session-read.svelte.ts": "blob",
     "web/src/hooks/sessions/hybrid.svelte.ts": "blob",
     "web/src/hooks/sessions/quick-start.ts": "blob",
     "web/src/hooks/sessions/session-list.ts": "blob",
@@ -1787,6 +1816,7 @@
     "web/src/hooks/settings/theme.ts": "blob",
     "web/src/hooks/settings/tunnel-settings.svelte.ts": "blob",
     "web/src/hooks/shared/composer-morph.svelte.ts": "blob",
+    "web/src/hooks/shared/hosts.svelte.ts": "blob",
     "web/src/hooks/shared/onboarding-enter-transition.ts": "blob",
     "web/src/hooks/shared/route.ts": "blob",
     "web/src/hooks/shared/shell.svelte.ts": "blob",
@@ -1833,6 +1863,8 @@
     "web/src/pages/Terminal.svelte": "blob",
     "web/src/pages/TunnelSettingsPage.svelte": "blob",
     "web/src/pages/WorkspaceSessionList.svelte": "blob",
+    "web/src/platform/attention-sound-store.ts": "blob",
+    "web/src/platform/audio-playback.ts": "blob",
     "web/src/platform/browser-chrome.ts": "blob",
     "web/src/platform/capabilities.ts": "blob",
     "web/src/platform/feature-host.svelte.ts": "blob",
@@ -1842,6 +1874,7 @@
     "web/src/platform/git-task-api.ts": "blob",
     "web/src/platform/git-v2-api.ts": "blob",
     "web/src/platform/git-v3-api.ts": "blob",
+    "web/src/platform/host-path.ts": "blob",
     "web/src/platform/install.svelte.ts": "blob",
     "web/src/platform/p2p-framing.ts": "blob",
     "web/src/platform/p2p-session.ts": "blob",
@@ -1857,7 +1890,10 @@
     "web/stories/ProjectPicker.stories.ts": "blob",
     "web/stories/ScratchNotes.stories.ts": "blob",
     "web/test/architecture.test.ts": "blob",
+    "web/test/attention-sound.test.ts": "blob",
     "web/test/browser/AppShell.test.ts": "blob",
+    "web/test/browser/AttentionSound.test.ts": "blob",
+    "web/test/browser/AttentionSoundSettings.test.ts": "blob",
     "web/test/browser/AttentionToasts.test.ts": "blob",
     "web/test/browser/BranchOperations.test.ts": "blob",
     "web/test/browser/BrowserChrome.test.ts": "blob",
