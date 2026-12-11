@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.21.0",
-  "commit": "669b0551640c00684602b46442efa3ca8ce20e09",
-  "latestRelease": "v0.21.0",
+  "ref": "v0.21.1",
+  "commit": "e3df8c7a4d1090caf3c05d2d306f138b315f869a",
+  "latestRelease": "v0.21.1",
   "fallbackToMain": false,
   "docs": [
     {
@@ -351,7 +351,7 @@
       "source": "docs/specs.md",
       "url": "/docs/specs/",
       "titleAnchor": "openspec-规格索引",
-      "sha256": "d4a6b794ee05a50c93a3202606ff146fac99d587070b21c2038f0672111f3110"
+      "sha256": "887b958d59ba4ca406568521b4c09c59d770a105bf61d69584f939f59e68363d"
     },
     {
       "source": "docs/storybook.md",
@@ -501,7 +501,7 @@
       "source": "docs/user-stories/clients-network-tray/windows-tray.md",
       "url": "/docs/user-stories/clients-network-tray/windows-tray/",
       "titleAnchor": "windowswsl-托盘管理",
-      "sha256": "e934828ff588b7436b4132b406bab1f0f147a446721b86a34e03fb645e8d4e71"
+      "sha256": "99af328f839044d0df94797bb19960034ed0838324d8fcbe0149e0cf7f47d009"
     },
     {
       "source": "docs/user-stories/code-and-worktrees.md",
@@ -1518,9 +1518,11 @@
     "openspec/specs/official-relay-node-management/spec.md": "blob",
     "openspec/specs/official-relay-pairing/spec.md": "blob",
     "openspec/specs/official-relay-service/spec.md": "blob",
+    "openspec/specs/official-relay-transport-selection/spec.md": "blob",
     "openspec/specs/persistence-governance/spec.md": "blob",
     "openspec/specs/port-forwarding/spec.md": "blob",
     "openspec/specs/program-status/spec.md": "blob",
+    "openspec/specs/pty-sidecar-persistence/spec.md": "blob",
     "openspec/specs/push-notification-client/spec.md": "blob",
     "openspec/specs/qoder-agent-profile/spec.md": "blob",
     "openspec/specs/quick-start-chat/spec.md": "blob",
@@ -1537,8 +1539,10 @@
     "openspec/specs/session-artifacts/spec.md": "blob",
     "openspec/specs/session-launch-environment/spec.md": "blob",
     "openspec/specs/session-metadata/spec.md": "blob",
+    "openspec/specs/session-panel-workbench/spec.md": "blob",
     "openspec/specs/session-port-detection/spec.md": "blob",
     "openspec/specs/session-surface/spec.md": "blob",
+    "openspec/specs/session-switch-cache/spec.md": "blob",
     "openspec/specs/shell-chat-control/spec.md": "blob",
     "openspec/specs/shell-cli-help/spec.md": "blob",
     "openspec/specs/shell-session-control/spec.md": "blob",
@@ -1564,6 +1568,7 @@
     "openspec/specs/terminal-notice-overlay/spec.md": "blob",
     "openspec/specs/terminal-quick-commands/spec.md": "blob",
     "openspec/specs/terminal-session-cli/spec.md": "blob",
+    "openspec/specs/terminal-side-panel/spec.md": "blob",
     "openspec/specs/terminal-stream-resume/spec.md": "blob",
     "openspec/specs/terminal-submission-delivery/spec.md": "blob",
     "openspec/specs/tunnel-exposure/spec.md": "blob",
