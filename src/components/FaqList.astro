@@ -15,12 +15,13 @@ const { items } = Astro.props;
 <div class="divide-y border-y">
   {
     items.map((item) => (
-      <details id={item.id} class="group scroll-mt-24">
+      <details class="group">
         <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-bold text-foreground [&::-webkit-details-marker]:hidden">
           <span>{item.q}</span>
           <TablerIcon icon={IconChevronDown} class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
-        <div class="prose-link pb-5 text-base leading-[1.75] text-muted-foreground" set:html={item.a} />
+        <!-- Target the answer so fragment navigation opens the enclosing details natively. -->
+        <div id={item.id} class="prose-link scroll-mt-40 pb-5 text-base leading-[1.75] text-muted-foreground" set:html={item.a} />
       </details>
     ))
   }

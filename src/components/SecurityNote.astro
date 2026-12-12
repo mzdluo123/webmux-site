@@ -28,14 +28,14 @@ const zh = lang === "zh-cn";
         <p class="m-0">
           WebMux 以服务用户身份执行命令，默认仅监听 <code>127.0.0.1:7681</code>。不要把这个端口直接开放到公网。
           可信 VPN 直连时用防火墙限制接口；若选择官方 Relay，需主动配对并开启。Relay 会终止 TLS，运营者可接触转发内容和凭据。
-          WebMux 不是进程沙箱，服务重启会结束终端会话。{" "}
+          WebMux 不是进程沙箱，仅本机模式不允许远程访问。{" "}
           <a class="underline underline-offset-[3px]" href={localize(lang, "/security/")}>阅读安全模型</a>
         </p>
       ) : (
         <p class="m-0">
           WebMux runs commands as the service user and listens only on <code>127.0.0.1:7681</code> by default. Do not expose that port directly to the internet.
           For direct access over a trusted VPN, restrict the port to its interface with a firewall. The optional official Relay requires pairing and explicit activation.
-          It terminates TLS, so its operator can access forwarded content and credentials. WebMux is not a sandbox; restarting it ends terminal sessions.{" "}
+          It terminates TLS, so its operator can access forwarded content and credentials. WebMux is not a sandbox; local-only mode blocks remote access.{" "}
           <a class="underline underline-offset-[3px]" href={localize(lang, "/security/")}>Read the security model</a>
         </p>
       )

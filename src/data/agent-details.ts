@@ -120,6 +120,6 @@ export const LIMITS: Record<string, Text[]> = {
 };
 
 export const TERMINAL_NOTE = {
-  zh: "持久 PTY 终端：浏览器断线不会结束进程，可重新连接并回放缓冲；服务重启会结束会话。",
-  en: "Persistent PTY terminal: a browser disconnect does not end the process, and you can reconnect and replay the buffer; a service restart ends the session.",
+  zh: "浏览器断线后可重连并回放缓冲。Linux、macOS 和 WSL 2 上的普通终端默认还能跨 WebMux 服务重启继续运行，但不能跨主机重启。",
+  en: "Reconnect after a browser disconnect to replay buffered output. On Linux, macOS and WSL 2, ordinary terminals survive WebMux service restarts by default, but not a host reboot.",
 };

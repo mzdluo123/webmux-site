@@ -46,7 +46,7 @@ const c = zh
   ? {
       title: "下载与安装 · WebMux",
       description:
-        "下载 WebMux 最新版本：Linux 与 macOS 一键安装脚本、deb / rpm 安装包、Windows 托盘与控制台客户端，每个文件附大小与 SHA-256 校验值；另有国内镜像说明，以及升级前需要知道的事：重启服务会结束所有终端会话。",
+        "下载 WebMux：Linux 与 macOS 安装脚本、deb / rpm 包、原生 Windows 与 WSL 2 安装指南。查看各架构下载、SHA-256 校验值、首次登录和升级注意事项。",
       h1: "下载与安装",
       latest: "最新版本",
       published: (d: string) => `${d} 发布`,
@@ -55,12 +55,12 @@ const c = zh
       nextTitle: "下一步",
       next: [
         { pre: "让服务常驻后台：", code: "webmux start", mid: "，或", link: "安装为用户服务", href: "/docs/deployment/services/", post: "。" },
-        { pre: "从手机访问：用 Tailscale / WireGuard 直连，或在本机用 GitHub 配对并开启官方 Relay。见", link: "远程访问指南", href: "/docs/deployment/remote-access/", post: "。" },
+        { pre: "从手机访问：在「安全与登录」设置密码或 Passkey，再用 Tailscale Serve 连接。官方 Relay 的凭据要求不同，见", link: "远程访问与安全", href: "/security/#topologies", post: "。" },
         { pre: "在常用终端里启动 agent：", code: "webmux run -- claude", mid: "，", link: "Ctrl+] 分离", href: "/docs/usage/command-line/#启动与附着", post: "后到手机上继续。" },
       ],
       upgradeTitle: "升级提示",
       upgrade:
-        "重复执行安装脚本即升级二进制；正在运行的服务需手动重启才会加载新版本，重启会结束所有终端会话，先让 agent 告一段落。deb / rpm 带自动更新定时器，也可由 apt / dnf 升级，之后执行 systemctl --user restart webmux；安装版 Windows 托盘可开启自动更新，并在菜单中切换正式版 / 开发版通道。",
+        "重新运行脚本或用包管理器更新，再重启服务加载新版本。自 v0.21 起，Linux、macOS 和 WSL 2 默认会接回由独立进程托管的普通终端。从更早版本升级、使用原生 Windows 或配置了 inproc 时，重启前请先保存工作。重启整台机器仍会结束终端进程。",
       upgradeLink: "升级说明",
       assetsTitle: "全部下载",
       assetsSub: (v: string) => `${v} · 数据来自 GitHub Releases，构建时自动更新`,
@@ -85,7 +85,7 @@ const c = zh
   : {
       title: "Download and install · WebMux",
       description:
-        "Download WebMux: Linux and macOS install script, deb / rpm packages, Windows tray and console client, plus file sizes, SHA-256 checksums and upgrade notes.",
+        "Download WebMux for Linux, macOS, native Windows or WSL 2. Find installers, deb and rpm packages, SHA-256 checksums, first sign-in and upgrade instructions.",
       h1: "Download and install",
       latest: "Latest release",
       published: (d: string) => `released ${d}`,
@@ -94,12 +94,12 @@ const c = zh
       nextTitle: "Next steps",
       next: [
         { pre: "Keep it running in the background: ", code: "webmux start", mid: ", or ", link: "install it as a user service", href: "/docs/deployment/services/", post: " (Chinese)." },
-        { pre: "From your phone, connect over Tailscale / WireGuard, or first pair the host with GitHub and enable official Relay. See the ", link: "remote access guide", href: "/docs/deployment/remote-access/", post: " (Chinese)." },
+        { pre: "For phone access, set a password or Passkey under Security & sign-in, then use Tailscale Serve. Official Relay has different credential requirements. See ", link: "remote access and security", href: "/en/security/#topologies", post: "." },
         { pre: "Start an agent from your usual terminal: ", code: "webmux run -- claude", mid: ", then ", link: "detach with Ctrl+]", href: "/docs/usage/command-line/#启动与附着", post: " (Chinese) and continue on your phone." },
       ],
       upgradeTitle: "Upgrading",
       upgrade:
-        "Run the install script again to upgrade the binary. A running service keeps the old version until you restart it, and restarting ends every terminal session, so let your agents finish first. deb / rpm packages ship an auto-update timer and can also be upgraded through apt / dnf; then run systemctl --user restart webmux. The installed Windows tray can auto-update and switch between the stable and dev channels from its menu.",
+        "Rerun the script or update via your package manager, then restart the service. Since v0.21, Linux, macOS and WSL 2 reconnect to ordinary terminals in separate processes by default. Save work first on native Windows, in inproc mode or when upgrading from older versions. Rebooting the machine still ends terminal processes.",
       upgradeLink: "Upgrade notes (Chinese)",
       assetsTitle: "All downloads",
       assetsSub: (v: string) => `${v} · from GitHub Releases, refreshed at build time`,

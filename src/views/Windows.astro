@@ -1,14 +1,12 @@
 ---
-// Windows (WSL) landing page (pages.md#其他页面要点): prerequisites, installer and tray, console
-// client, upgrade / uninstall and troubleshooting entries. Facts: docs/deployment/windows-wsl.md
-// and docs/usage.md#在-windows-终端中使用 in mzdluo123/webmux; downloads from build-time release data.
 import { Button } from "$lib/components/ui/button/index.js";
 import CommandBox from "$lib/components/site/CommandBox.svelte";
 import PageBreadcrumb from "../components/PageBreadcrumb.astro";
 import SecurityNote from "../components/SecurityNote.astro";
 import Base from "../layouts/Base.astro";
 import { localize, UI, type Lang } from "../lib/i18n";
-import { describeAsset, findAsset, formatSize, latest, releaseDataFresh } from "../lib/releases";
+import { STABLE_RELEASE_KEY } from "../lib/install";
+import { formatSize, latest, releaseDataFresh } from "../lib/releases";
 import { REPO_URL } from "../../site.config.mjs";
 
 interface Props {
@@ -21,292 +19,259 @@ const zh = lang === "zh-cn";
 const box = { copyLabel: t.copy, copiedLabel: t.copied, failedLabel: t.copyFailed };
 const doc = "/docs/deployment/windows-wsl/";
 const cliDoc = "/docs/usage/command-line/#在-windows-终端中使用";
-
-const downloads = [
-  /^webmux-setup-windows-amd64\.exe$/,
-  /^webmux-setup-windows-arm64\.exe$/,
-  /^webmux-tray-windows-amd64\.exe$/,
-  /^webmux-tray-windows-arm64\.exe$/,
-  /^webmux-windows-amd64\.exe$/,
-  /^webmux-windows-arm64\.exe$/,
-]
-  .map((re) => findAsset(re))
-  .filter((a) => a !== undefined);
-const hasSetup = downloads.some((a) => a.name.startsWith("webmux-setup-"));
+const downloadPage = `${l("/download/")}#assets`;
+const arches = ["amd64", "arm64"] as const;
+const prefixes = ["setup-", "server-", "tray-", ""] as const;
+const downloads = prefixes.map((prefix) =>
+  arches
+    .map((arch) => latest?.assets.find((asset) => asset.name === `webmux-${prefix}windows-${arch}.exe`))
+    .filter((asset) => asset !== undefined),
+);
+const hasDownloads = downloads.some((assets) => assets.length > 0);
+const sampleAsset = downloads[0][0]?.name ?? "webmux-setup-windows-amd64.exe";
+const verifyCommand = `minisign -QVm SHA256SUMS -P ${STABLE_RELEASE_KEY}\nGet-FileHash -Algorithm SHA256 -LiteralPath .\\${sampleAsset}`;
 
 const c = zh
   ? {
-      title: "Windows（WSL） · WebMux",
-      description:
-        "在 Windows 上通过 WSL 2 运行 WebMux：安装程序与托盘负责安装、启动和远程访问，控制台客户端在 PowerShell 与 Windows Terminal 里启动并附着会话；本页还列出前置条件、升级与卸载方法，以及常见故障的排查入口。",
-      crumb: "Windows（WSL）",
-      h1: "在 Windows 上通过 WSL 2 运行 WebMux",
-      lead:
-        "WebMux 不原生运行在 Windows 上，而是运行在 WSL 2 发行版中。Windows 侧的托盘程序负责安装、启动、监控和停止它；控制台客户端让你在 PowerShell / Windows Terminal 里启动 agent、附着会话。手机和浏览器照常通过 WebMux 访问同一批会话。",
-      prereqTitle: "前置条件",
-      prereq: [
-        "Windows 10 22H2 及以上或 Windows 11（amd64 / arm64），安装托盘无需管理员权限。",
-        "从 Microsoft Store 安装的 WSL 2：托盘依赖 wsl.exe 的 --version、--exec、--cd 与 WSL_UTF8，系统自带的旧版 WSL 不支持。在 PowerShell 中执行 wsl --update 可升级。",
-        "至少一个已安装的发行版。没有发行版时，托盘状态行提示“未检测到 WSL 发行版”。",
+      title: "Windows 原生安装与可选 WSL 2 · WebMux",
+      description: "在 Windows 上原生运行 WebMux，无需 WSL。选择 x64 或 ARM64 安装程序、独立服务端或托盘；有 Linux 工作流时可接入 WSL 2，也可只用 WSL。",
+      h1: "在 Windows 上运行 WebMux",
+      lead: "安装程序自带 Windows 原生服务端和托盘，装好就能用，不需要 WSL。若你也在 WSL 2 中使用 Linux 工具，可从同一个 WebMux 页面切换主机，也可以只运行 WSL 后端。",
+      quickStart: "用安装程序开始",
+      steps: [
+        "在 Windows 的“设置 → 系统 → 关于”中查看“系统类型”。x64（Intel / AMD）选 amd64，ARM64 选 arm64。建议使用 Windows 10 22H2 或更新版本，或 Windows 11。",
+        "运行对应的安装程序。它为当前用户安装，默认目录为 %LOCALAPPDATA%\\Programs\\WebMux，创建开始菜单入口并启动托盘。仅本机使用时，可取消勾选添加托盘转发的防火墙规则；安装本身不需要管理员权限。登录时启动托盘可在安装时或在托盘菜单中调整。",
+        "在通知区域打开 WebMux 托盘，选择“打开 WebMux”，或直接用本机浏览器访问 http://localhost:7681。首次使用可以设置访问密码、创建 Passkey 或选择仅在本机使用；最后一种模式不会开放远程入口。进入工作台后即可新建会话。",
       ],
-      downloadTitle: "下载",
-      downloadLead: (v: string) => `以下文件来自 ${v}，按 Windows 的架构选择 amd64 或 arm64。`,
-      noSetup: (v: string) =>
-        `${v} 未附带安装程序；可以直接运行托盘程序（放到固定位置后双击），之后的步骤相同。`,
-      download: "下载",
-      downloadLabel: (name: string) => `下载 ${name}`,
-      allDownloads: "全部下载、清单签名与 SHA-256",
-      trayTitle: "安装程序与托盘能做什么",
-      installer: [
-        ["只为当前用户安装", "默认目录 %LOCALAPPDATA%\\Programs\\WebMux\\，创建开始菜单“WebMux”并在“应用和功能”中登记卸载项。唯一的管理员确认来自下面可选的防火墙规则。"],
-        ["可选的防火墙规则", "“允许其他设备通过托盘转发访问 WebMux”默认勾选：安装完成后弹出一次管理员确认，为托盘添加仅限专用 / 域网络的入站 TCP 允许规则。取消确认或不需要时可取消勾选，之后可重新运行安装程序或执行 webmux-tray.exe firewall allow。"],
-        ["登录 Windows 后启动托盘", "“开机后自动启动 WebMux”默认勾选，写入与托盘菜单“登录时自动启动”相同的启动项。"],
-        ["预置同架构的服务端", "安装包把 Linux 服务端放进托盘的下载缓存；安装程序本身不访问 WSL，首次使用在托盘菜单选择“安装 WSL 中的 webmux”。"],
-        ["没有 Windows 代码签名", "SmartScreen 可能提示警告。运行前用正式版公钥验证 SHA256SUMS.minisig，并核对清单中该 .exe 的 SHA-256；不要仅凭文件名放行。架构不符时安装程序提示正确的安装包并退出。"],
+      downloadTitle: "选择下载文件",
+      release: (v: string) => `当前发布版本：${v}。独立文件也要与系统架构匹配。`,
+      choices: [
+        ["安装程序（推荐）", "包含原生服务端和托盘；不需要另外下载这两个文件。也预置了供可选 WSL 安装使用的 Linux 服务端，但不会在安装时修改 WSL。"],
+        ["独立 Windows 原生服务端", "无需安装程序、托盘或 WSL；可在 PowerShell 中自行启动，也可以和独立托盘配合。"],
+        ["独立托盘", "只含通知区域的管理程序，不含服务端。可搭配独立原生服务端，或管理 WSL 2 中的 WebMux。"],
+        ["WSL 控制台客户端", "从 PowerShell / Windows Terminal 附着 WSL 中的会话。它既不是 Windows 原生服务端，也不是托盘。"],
       ],
-      tray: [
-        ["安装 / 升级 WSL 中的 webmux", "取得与托盘同版本、与发行版架构匹配的 Linux 二进制，SHA-256 与发布构建时写入托盘的摘要一致才使用；GitHub 无响应时依次改用 ghfast.top、gh-proxy.com 镜像。托盘从不在后台自动安装。"],
-        ["启动、停止与重启", "托盘托管（在发行版中运行 webmux serve）或 systemd 用户服务，默认自动选择；意外退出时通知并按退避重启。"],
-        ["状态与诊断", "菜单状态行显示运行状态、两侧版本差异与 localhost 转发问题；手动在 WSL 里启动的实例显示为“外部实例”，托盘不会停止它。"],
-        ["远程访问", "WebMux 默认只监听 127.0.0.1:7681。托盘“允许局域网访问”开关把监听改为 0.0.0.0 并重启服务；NAT 网络模式下托盘还会在 Windows 主机的局域网 / Tailscale 地址上转发，只在服务健康且配置了 token 时启用，随托盘退出而停止。"],
-        ["公网隧道（Cloudflare）", "不重启、不影响会话即可开启或关闭；每次开启前确认风险，并要求至少 43 字符的 WebMux Token。"],
-        ["复制 Token 与链接", "点击时才从 WSL 读取 token，剪贴板内容不进入 Windows 剪贴板历史与云剪贴板，60 秒后若未变化自动清空。"],
+      download: (name: string) => `下载 ${name}`,
+      allDownloads: "查看全部发布文件、签名清单及 SHA-256",
+      verify: "运行 .exe 前验证下载",
+      verifyLead: "SmartScreen 可能提示文件未签名。请从同一正式版发布页下载 SHA256SUMS 和 SHA256SUMS.minisig，在文件所在目录用 Minisign 验证清单，然后核对签名输出的版本及所选文件在清单中的 SHA-256。把示例中的 .exe 文件名换成你下载的文件；任何一项不符都不要运行。",
+      nativeTitle: "手动运行 Windows 原生服务端",
+      nativeLead: "不想安装？把独立原生服务端重命名为 webmux.exe，在该目录打开 PowerShell，运行下面的命令，再打开 http://localhost:7681。原生终端使用 Windows ConPTY；要启动 agent，请把它安装在 Windows 中并确保 WebMux 启动时的 PATH 能找到它。装在 WSL 中的命令不会自动出现在 Windows 后端。",
+      trayTitle: "使用托盘管理 Windows 服务",
+      trayPoints: [
+        "想便携使用又要托盘？把下载的托盘放到固定目录，再把同版本、同架构的原生服务端以 webmux.exe 为名放在旁边。双击托盘；默认“自动（优先 Windows 原生）”找到原生服务端就使用它，找不到才回退到 WSL。",
+        "托盘可启停、重启它自己管理的实例，并打开配置与日志。手动启动的外部实例只提供访问，不会被托盘停止。选择“仅退出托盘”不会停止服务，但会停止托盘的转发。",
+        "打不开本机页面时，先看托盘状态和“打开日志 → 打开 WebMux 日志”，确认 7681 端口没有被其他进程监听。托盘日志位于 %LOCALAPPDATA%\\WebMux\\tray.log，原生服务日志默认是同目录的 webmux-native.log。",
       ],
-      installerHead: "安装程序",
-      trayHead: "托盘",
-      cliTitle: "控制台客户端",
-      cliLead:
-        "webmux-windows-<arch>.exe 在 PowerShell / Windows Terminal 中提供 run、attach、ls、open、status 与 version，会话运行在 WSL 中的 WebMux 里。建议放入 PATH 并重命名为 webmux.exe：",
-      cliCommand:
-        "webmux run -- claude        # 在当前目录创建会话并附着；Ctrl+] 分离\nwebmux ls                   # 列出会话\nwebmux attach <ID>          # 回到会话，同一个进程接着跑\nwebmux open <ID> --browser  # 打开不含 Token 的会话链接",
+      wslTitle: "可选：接入 WSL 2",
+      wslLead: "仅在要使用 Linux 工具和工作区时才需要本节。使用 Microsoft Store 版 WSL 2，至少安装一个 WSL 2 发行版；旧版可在 PowerShell 中运行 wsl --update。若要让托盘安装 Linux 服务端，发行版还需能通过 /mnt/<盘符> 访问 Windows 文件。",
+      companionTitle: "原生为主，WSL 为协同主机",
+      companion: "保持“运行后端 → 自动（优先 Windows 原生）”，在“WSL 协同主机”菜单选择自动发现、始终启动或关闭。若发行版缺少 WebMux，先从同一菜单选择“安装 WSL 中的 webmux”，必要时再点“立即同步 / 启动 WSL”。托盘将协同实例的回环地址（通常是 127.0.0.1:7682）同步给 Windows 主入口；打开原生页面后用主机切换器访问 WSL。不需要另向网络开放 WSL 的端口。",
+      portConflict: "若 WSL 已占用主入口端口，托盘可以迁移空闲且由它管理的实例；有会话或由外部管理的实例不会被强行停止。按状态提示处理占用后再同步。",
+      wslOnlyTitle: "只在 WSL 中运行 WebMux",
+      wslOnly: "在“运行后端”选择“仅 WSL”，用“发行版”选中目标，再按需安装或升级 Linux 服务端。启动方式默认优先使用已有的 systemd 用户服务，否则由托盘托管。托盘会核对与版本、发行版架构匹配的文件摘要后安装；缺失时不会后台安装。",
+      wslNetwork: "仅 WSL 模式下，若 Linux 服务健康但 Windows 无法打开，检查 WSL 的 localhostForwarding / networkingMode。NAT 模式下，“允许局域网访问”可能重启服务，并在 Windows 主机为局域网或 Tailscale 转发；只有服务健康、Windows 可达且设置了 Token 时才转发。安装程序可选的防火墙规则放行的是托盘转发，只适用于专用或域网络，不是直接开放原生服务。",
+      wslLinks: ["WSL 前置条件与安装", "localhost 转发排障", "WSL 远程访问与 Windows 防火墙", "WSL Token 与剪贴板"],
+      cliTitle: "从 Windows 终端附着 WSL 会话",
+      cliLead: "此步骤只适用于已在 WSL 中运行的服务。把下载的 WSL 控制台客户端另存为 webmux-wsl.exe，以免与原生 webmux.exe 混淆。以下示例假设 Claude Code 已装在 WSL 中；附着时把 SESSION_ID 换成 ls 列出的会话 ID。",
       cliPoints: [
-        "每条连接经 wsl.exe --exec webmux bridge 访问本机 API，不需要 Token，也不依赖 WSL 的 localhost 转发或网络模式。",
-        "服务需已在 WSL 中运行（托盘或 webmux serve）；客户端不会自动启动服务。",
-        "未指定 --cwd 时把当前目录换算为 WSL 路径（C:\\work → /mnt/c/work）；网络共享等无法换算的路径请用 --cwd 指定。",
-        "附着时 Ctrl+C 发送给会话，Ctrl+] 分离；推荐 Windows Terminal。",
-        "Windows 环境变量不会复制到 WSL，只发送 --env 显式列出的变量。PowerShell 会再处理一次引号，需要字面传递 $、; 等字符时用单引号。",
+        "客户端用 wsl.exe --exec webmux bridge 连接本机 API，不用 Token，也不依赖 localhost 转发；它不会自行启动 WSL 中的 WebMux。",
+        "默认把当前 Windows 目录换算为 WSL 路径（例如 C:\\work → /mnt/c/work）。无法换算的目录请用 --cwd 传入 Linux 路径。Windows 环境变量不会复制到 WSL，只有 --env 显式指定的变量才会发送。",
+        "附着时 Ctrl+] 分离，Ctrl+C 发送给会话。PowerShell 中需要按字面传递 $、; 等字符时，用单引号。",
       ],
-      cliDoc: "控制台客户端完整说明",
-      upgradeTitle: "升级与卸载",
+      cliDoc: "WSL 控制台客户端完整说明",
+      upgradeTitle: "升级、卸载与会话",
       upgrade: [
-        "升级托盘：直接运行新版本安装程序。它先让正在运行的托盘按“仅退出托盘”退出（WebMux 与会话不受影响），替换文件后再启动新托盘。",
-        "升级 WSL 中的 webmux：在托盘菜单选择“安装 / 升级 WSL 中的 webmux”。正在运行的旧进程继续运行，重启后才生效；重启会结束所有终端会话，先让 agent 告一段落。",
-        "卸载：在“应用和功能”中卸载 WebMux。卸载会关闭托盘并删除程序、快捷方式与预置的服务端，保留托盘设置（%APPDATA%\\WebMux）、托盘日志（%LOCALAPPDATA%\\WebMux）和 WSL 中的 webmux；正在运行的 WebMux 不会停止，需要时在 WSL 中执行 webmux stop。",
+        "安装版可在托盘中检查更新，也可运行新版安装程序覆盖安装。自动更新会等待原生服务没有会话，再替换文件。手动升级前请停下原生任务；安装程序会尝试停止原生服务以更新 webmux.exe。独立版请先停止原生服务，再替换文件。",
+        "升级 WSL 服务端时，运行中的进程仍使用旧版本，重启才会加载新版本。原生 Windows 的普通终端进程不会跨服务重启保留；WSL 2 默认 PTY sidecar 可让普通终端进程跨 WebMux 服务重启继续运行，但 WSL 关闭或 Windows 重启不会保活。支持恢复的混合会话可以重新打开历史，不等于原进程还在运行。",
+        "在 Windows 的“已安装的应用”（或“应用和功能”）中卸载。卸载会尝试停止安装的原生服务，不会卸载 WSL 中的 WebMux；如需停掉它，请在发行版中运行 webmux stop。默认保留个人设置与日志，可在卸载时选择清除。",
       ],
-      silent: "静默安装与卸载使用 /S（选项取默认值，含登录启动）：",
-      troubleTitle: "常见故障",
-      troubleNote: "",
-      trouble: [
-        ["托盘提示“未检测到 WSL 发行版”", `${doc}#前置条件`],
-        ["WSL 里运行正常，Windows 却打不开 localhost 链接", `${doc}#localhost-转发诊断`],
-        ["手机访问不到 WSL 里的 WebMux", `${doc}#远程访问`],
-        ["托盘启动的 WebMux 找不到 agent 命令", "/docs/deployment/services/#agent-的-path"],
-        ["复制 Token 与剪贴板行为", `${doc}#token-与剪贴板`],
-        ["控制台客户端的目录换算与引号", cliDoc],
-      ],
-      fullDoc: "Windows（WSL）部署完整文档",
+      silent: "静默安装与卸载用 /S。安装不改防火墙规则，首次安装默认登录启动。静默卸载加 /PURGE 可一并删除本地设置和日志。下面是 PowerShell 示例：",
+      silentInstall: "静默安装（x64）",
+      silentUninstall: "静默卸载（默认安装目录）",
     }
   : {
-      title: "Windows (WSL) · WebMux",
-      description:
-        "Run WebMux on Windows through WSL 2: the installer and tray handle setup, start-up and remote access; the console client attaches sessions from PowerShell.",
-      crumb: "Windows (WSL)",
-      h1: "Run WebMux on Windows with WSL 2",
-      lead:
-        "WebMux does not run natively on Windows; it runs inside a WSL 2 distribution. On the Windows side, the tray app installs, starts, monitors and stops it, and the console client lets you start agents and attach to sessions from PowerShell or Windows Terminal. Phones and browsers reach the same sessions through WebMux as usual. The installer and tray menus are in Chinese, so menu items below are quoted as they appear, with an English gloss.",
-      prereqTitle: "Prerequisites",
-      prereq: [
-        "Windows 10 22H2 or later, or Windows 11 (amd64 / arm64). Installing the tray needs no administrator rights.",
-        "WSL 2 from the Microsoft Store: the tray relies on wsl.exe --version, --exec, --cd and WSL_UTF8, which the older built-in WSL lacks. Run wsl --update in PowerShell to upgrade.",
-        "At least one installed distribution. Without one, the tray status line shows “未检测到 WSL 发行版” (no WSL distribution detected).",
+      title: "Native Windows installation and optional WSL 2 · WebMux",
+      description: "Run WebMux natively on Windows without WSL. Choose an x64 or ARM64 installer, standalone server, or tray. Add WSL 2 for Linux workflows or use WSL on its own.",
+      h1: "Run WebMux on Windows",
+      lead: "The installer ships a native Windows server and tray app. You don't need WSL. If you also use Linux tools in WSL 2, you can switch hosts from the same WebMux page or run only the WSL backend.",
+      quickStart: "Get started with the installer",
+      steps: [
+        "Check System type in Windows Settings → System → About. Choose amd64 for x64 (Intel / AMD), or arm64 for ARM64. Windows 10 22H2 or later, or Windows 11, is recommended.",
+        "Run the matching installer. It installs for the current user to %LOCALAPPDATA%\\Programs\\WebMux by default, adds a Start menu entry, and starts the tray. If you'll only use WebMux locally, uncheck the firewall option for tray forwarding. Installing itself does not need administrator rights. Set launch at sign-in during setup or from the tray menu later.",
+        "In the notification area, choose “打开 WebMux” (Open WebMux) in the tray, or visit http://localhost:7681 in a browser on this PC. On first use, set an access password, create a Passkey, or choose local-only use. Local-only mode leaves remote access disabled. Then create a new session.",
       ],
-      downloadTitle: "Downloads",
-      downloadLead: (v: string) => `These files come from ${v}. Pick amd64 or arm64 to match your Windows architecture.`,
-      noSetup: (v: string) =>
-        `${v} ships no installer. Run the tray app directly (keep the exe in a fixed location and double-click it); the remaining steps are the same.`,
-      download: "Download",
-      downloadLabel: (name: string) => `Download ${name}`,
-      allDownloads: "All downloads, signed manifest and SHA-256",
-      trayTitle: "What the installer and tray do",
-      installer: [
-        ["Installs for the current user", "Default folder %LOCALAPPDATA%\\Programs\\WebMux\\, with a “WebMux” Start menu entry and an uninstall entry in Apps & features. The only administrator prompt comes from the optional firewall rule below."],
-        ["Optional firewall rule", "“允许其他设备通过托盘转发访问 WebMux” (allow other devices through the tray) is checked by default: after install, one administrator prompt adds an inbound TCP allow rule for the tray, limited to private and domain networks. If you cancel or do not need it, untick the option; you can re-run the installer or run webmux-tray.exe firewall allow later."],
-        ["Starts the tray when you sign in", "“开机后自动启动 WebMux” (start WebMux at sign-in) is checked by default and writes the same startup entry as the tray's “登录时自动启动” (start at login) option."],
-        ["Bundles the matching server", "The installer places the Linux server for your architecture in the tray's download cache. It never touches WSL itself; on first use, choose “安装 WSL 中的 webmux” (install webmux in WSL) in the tray menu."],
-        ["No Windows code signature", "SmartScreen may warn. Before running the installer, verify SHA256SUMS.minisig with the stable release key and check the .exe against the digest in the signed manifest. A filename alone is not proof of origin. An architecture mismatch prompts you to use the correct installer."],
+      downloadTitle: "Choose a download",
+      release: (v: string) => `Current release: ${v}. Match standalone files to your system architecture too.`,
+      choices: [
+        ["Installer (recommended)", "Includes the native server and tray; no separate downloads needed. It also caches a Linux server for optional WSL installation, without altering WSL during setup."],
+        ["Standalone native Windows server", "No installer, tray or WSL required. Start it yourself in PowerShell or pair it with the standalone tray."],
+        ["Standalone tray", "The notification-area app only; no server included. Pair it with the standalone native server or use it to manage WebMux inside WSL 2."],
+        ["WSL console client", "Attach to WSL sessions from PowerShell or Windows Terminal. This is neither the native server nor the tray."],
       ],
-      tray: [
-        ["Installs or upgrades webmux in WSL", "Fetches the Linux binary matching the tray version and the distribution's architecture, and uses it only if its SHA-256 matches the digest built into the tray. Falls back to the ghfast.top and gh-proxy.com mirrors when GitHub does not respond. It never installs in the background."],
-        ["Start, stop and restart", "Either tray-managed (running webmux serve in the distribution) or as a systemd user service, chosen automatically by default. Unexpected exits trigger a notification and a back-off restart."],
-        ["Status and diagnostics", "The menu status line shows whether WebMux is running, version mismatches and localhost forwarding problems. Instances you start by hand inside WSL appear as external, and the tray never stops them."],
-        ["Remote access", "WebMux listens only on 127.0.0.1:7681 by default. The tray's “允许局域网访问” (allow LAN access) switch changes the listen address to 0.0.0.0 and restarts the service; in the default NAT networking mode the tray also forwards the Windows host's LAN / Tailscale addresses. Forwarding needs a healthy service with a token and stops when the tray exits."],
-        ["Public tunnel (Cloudflare)", "Turns on or off without a restart and without touching sessions. Each time, the tray asks you to confirm the risk and requires a WebMux token of at least 43 characters."],
-        ["Copy token and links", "The token is read from WSL only when you click. Copies stay out of Windows clipboard history and cloud clipboard, and are cleared after 60 seconds if unchanged."],
+      download: (name: string) => `Download ${name}`,
+      allDownloads: "All release files, signed manifest and SHA-256",
+      verify: "Verify downloads before running an .exe",
+      verifyLead: "SmartScreen may warn that the file is unsigned. Download SHA256SUMS and SHA256SUMS.minisig from the same stable release. In the download folder, use Minisign to verify the manifest, then check that the signed version matches the release and the file's SHA-256 matches the entry in the manifest. Replace the example .exe name with your download. Do not run it if any check fails.",
+      nativeTitle: "Start the native Windows server yourself",
+      nativeLead: "Prefer not to install? Rename the standalone native server to webmux.exe, open PowerShell in that folder, run the command below, then visit http://localhost:7681. Native terminals use Windows ConPTY. Install agents on Windows and make sure WebMux can find them on its PATH when it starts. Commands installed inside WSL won't appear automatically on the Windows backend.",
+      trayTitle: "Manage the Windows server from the tray",
+      trayPoints: [
+        "For portable use with the tray, keep the tray in a fixed folder and place the native server of the same version and architecture beside it as webmux.exe. Double-click the tray app. Its default, “自动（优先 Windows 原生）” (Auto, prefer native Windows), uses the native server if found and otherwise falls back to WSL.",
+        "The tray starts, stops and restarts instances it manages, and opens their configuration and logs. It can open manually started instances but won't stop them. “仅退出托盘” (Quit tray only) leaves the server running but stops tray forwarding.",
+        "If the local page won't open, check tray status and “打开日志 → 打开 WebMux 日志” (Logs → Open WebMux log), and check whether another process occupies port 7681. The tray log is at %LOCALAPPDATA%\\WebMux\\tray.log; the default native server log is webmux-native.log in the same folder.",
       ],
-      installerHead: "Installer",
-      trayHead: "Tray",
-      cliTitle: "Console client",
-      cliLead:
-        "webmux-windows-<arch>.exe brings run, attach, ls, open, status and version to PowerShell and Windows Terminal; the sessions run in WebMux inside WSL. Put it on your PATH and rename it to webmux.exe:",
-      cliCommand:
-        "webmux run -- claude        # create a session here and attach; Ctrl+] detaches\nwebmux ls                   # list sessions\nwebmux attach <ID>          # rejoin the same running process\nwebmux open <ID> --browser  # open the session link (no token in it)",
+      wslTitle: "Optional: add WSL 2",
+      wslLead: "You only need this section for Linux tools and workspaces. Use WSL 2 from the Microsoft Store with at least one WSL 2 distribution installed; run wsl --update in PowerShell to upgrade old versions. If the tray will install the Linux server, the distribution must also be able to access Windows files under /mnt/<drive>.",
+      companionTitle: "Native Windows with a WSL companion host",
+      companion: "Keep “运行后端 → 自动（优先 Windows 原生）” (Backend → Auto, prefer native Windows). In “WSL 协同主机” (WSL companion host), choose auto-discovery, always start, or off. If WebMux is missing in the distribution, choose “安装 WSL 中的 webmux” (Install webmux in WSL) there, then “立即同步 / 启动 WSL” (Sync now / start WSL) if needed. The tray registers the companion's loopback address, usually 127.0.0.1:7682, with the native server. Open the native page and switch hosts to reach WSL without exposing a separate port.",
+      portConflict: "If WSL already occupies the native entry point's port, the tray can move an idle instance it manages. It won't forcibly stop an instance with sessions or one it doesn't manage. Resolve the port conflict shown in the tray, then sync again.",
+      wslOnlyTitle: "Run WebMux only in WSL",
+      wslOnly: "Under “运行后端” (Backend), choose “仅 WSL” (WSL only), select a distribution under “发行版” (Distribution), and install or upgrade the Linux server as needed. By default, an existing systemd user service takes priority; otherwise the tray manages the process. The tray checks the digest for the matching version and distribution architecture before installing. It does not install a missing server in the background.",
+      wslNetwork: "In WSL-only mode, if the Linux server is healthy but Windows can't open it, check WSL's localhostForwarding / networkingMode. In NAT mode, “允许局域网访问” (Allow LAN access) may restart WebMux and enables Windows-side LAN or Tailscale forwarding when the service is healthy, reachable from Windows, and configured with a Token. The optional installer firewall rule allows tray forwarding on private and domain networks only; it does not open the native server directly.",
+      wslLinks: ["WSL requirements and installation (Chinese)", "Troubleshoot localhost forwarding (Chinese)", "WSL remote access and Windows firewall (Chinese)", "WSL Token and clipboard (Chinese)"],
+      cliTitle: "Attach to WSL sessions from a Windows terminal",
+      cliLead: "This is only for a server already running in WSL. Save the WSL console client as webmux-wsl.exe to avoid confusing it with the native webmux.exe. The example assumes Claude Code is installed in WSL. To attach, replace SESSION_ID with an ID from ls.",
       cliPoints: [
-        "Each connection goes through wsl.exe --exec webmux bridge to the local API, so no token is needed and WSL localhost forwarding or networking mode does not matter.",
-        "The service must already be running in WSL (tray or webmux serve); the client does not start it.",
-        "Without --cwd, the current directory is translated to a WSL path (C:\\work → /mnt/c/work). For paths that cannot be translated, such as network shares, pass --cwd.",
-        "While attached, Ctrl+C goes to the session and Ctrl+] detaches. Windows Terminal is recommended.",
-        "Windows environment variables are not copied into WSL; only variables you list with --env are sent. PowerShell re-parses quotes, so use single quotes to pass $, ; and similar characters literally.",
+        "The client uses wsl.exe --exec webmux bridge to reach the local API. It needs no Token or localhost forwarding, and does not start WebMux inside WSL for you.",
+        "Your current Windows directory is translated to a WSL path (for example, C:\\work → /mnt/c/work). For a path that can't be translated, supply a Linux path with --cwd. Windows environment variables aren't copied into WSL; only those specified with --env are sent.",
+        "While attached, Ctrl+] detaches and Ctrl+C goes to the session. In PowerShell, use single quotes to pass characters such as $ and ; literally.",
       ],
-      cliDoc: "Console client reference (Chinese)",
-      upgradeTitle: "Upgrade and uninstall",
+      cliDoc: "Full WSL console client reference (Chinese)",
+      upgradeTitle: "Updates, uninstalling and sessions",
       upgrade: [
-        "Upgrade the tray: run the new installer. It asks the running tray to quit as with “仅退出托盘” (quit tray only), so WebMux and its sessions keep running, then replaces the files and starts the new tray.",
-        "Upgrade webmux in WSL: choose “安装 / 升级 WSL 中的 webmux” (install / upgrade webmux in WSL) in the tray menu. The running process keeps the old version until it restarts, and restarting ends every terminal session, so let your agents finish first.",
-        "Uninstall: remove WebMux in Apps & features. This closes the tray and deletes the program, shortcuts and bundled server, but keeps tray settings (%APPDATA%\\WebMux), tray logs (%LOCALAPPDATA%\\WebMux) and webmux inside WSL. A running WebMux is not stopped; run webmux stop in WSL if needed.",
+        "Check for updates from the installed tray, or run the new installer over the existing install. Automatic updates wait until there are no native sessions before replacing files. Finish native tasks before a manual upgrade: the installer attempts to stop the native server to replace webmux.exe. If you use the standalone server, stop it before replacing it.",
+        "When you update the WSL server, the running process keeps the old version until restart. Ordinary native Windows terminal processes do not survive a service restart. The default PTY sidecar on WSL 2 can keep ordinary terminal processes running across a WebMux service restart, but not through WSL shutdown or a Windows reboot. Supported hybrid sessions can reopen saved conversations; that does not keep the old process alive.",
+        "Uninstall from Windows Installed apps (or Apps & features). Uninstall attempts to stop the installed native server but does not uninstall WebMux in WSL; run webmux stop in the distribution if needed. Personal settings and logs are kept by default, with an option to remove them.",
       ],
-      silent: "Silent install and uninstall use /S (default options, including start at sign-in):",
-      troubleTitle: "Troubleshooting",
-      troubleNote: "These guides are in Chinese.",
-      trouble: [
-        ["The tray reports “未检测到 WSL 发行版” (no WSL distribution detected)", `${doc}#前置条件`],
-        ["WebMux works in WSL but the localhost link fails on Windows", `${doc}#localhost-转发诊断`],
-        ["Your phone cannot reach WebMux running in WSL", `${doc}#远程访问`],
-        ["WebMux started by the tray cannot find an agent command", "/docs/deployment/services/#agent-的-path"],
-        ["How copying the token and the clipboard behave", `${doc}#token-与剪贴板`],
-        ["Console client path translation and quoting", cliDoc],
-      ],
-      fullDoc: "Full Windows (WSL) deployment guide (Chinese)",
+      silent: "Use /S for silent install or uninstall. Silent install leaves firewall rules alone and enables launch at sign-in on fresh installs. Add /PURGE to silent uninstall to remove local settings and logs. These examples use PowerShell:",
+      silentInstall: "Silent install (x64)",
+      silentUninstall: "Silent uninstall (default install folder)",
     };
 
 const h2 = "m-0 text-[26px] leading-[1.25] font-bold sm:text-[34px]";
+const h3 = "m-0 text-[20px] leading-[1.3] font-semibold";
 const body = "text-[16px] leading-[1.75]";
 ---
 
 <Base lang={lang} path="/windows/" title={c.title} description={c.description} og="windows">
   <section class="container-site pt-10 pb-12 sm:pt-16 sm:pb-16" aria-labelledby="windows-title">
-    <PageBreadcrumb lang={lang} items={[{ label: c.crumb }]} />
+    <PageBreadcrumb lang={lang} items={[{ label: t.footerMore.windows }]} />
     <h1 id="windows-title" class="mt-5 mb-0 max-w-[880px] text-[36px] leading-[1.15] font-bold tracking-[-0.02em] sm:text-[48px]">
       {c.h1}
     </h1>
     <p class="mt-5 mb-0 max-w-[720px] text-[17px] leading-[1.75] text-muted-foreground">{c.lead}</p>
+    <ul class="mt-5 mb-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm">
+      <li><a class="link" href="#downloads">{c.downloadTitle}</a></li>
+      <li><a class="link" href="#native">{c.nativeTitle}</a></li>
+      <li><a class="link" href="#wsl">{c.wslTitle}</a></li>
+      <li><a class="link" href="#upgrade">{c.upgradeTitle}</a></li>
+    </ul>
   </section>
 
-  <section class="container-site pb-16 sm:pb-24" aria-labelledby="prereq-title">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-6">
-        <h2 id="prereq-title" class={h2}>{c.prereqTitle}</h2>
-        <ul class:list={["mt-5 mb-0 flex list-disc flex-col gap-2 pl-5", body]}>
-          {c.prereq.map((p) => <li>{p}</li>)}
+  <section class="container-site pb-16 sm:pb-24" aria-labelledby="start-title">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div class="min-w-0 [overflow-wrap:anywhere]">
+        <h2 id="start-title" class={h2}>{c.quickStart}</h2>
+        <ol class:list={["mt-5 mb-0 flex list-decimal flex-col gap-3 pl-5", body]}>
+          {c.steps.map((text) => <li>{text}</li>)}
+        </ol>
+        <h3 class:list={["mt-8", h3]}>{c.verify}</h3>
+        <p class:list={["mt-4 mb-4", body]}>{c.verifyLead}</p>
+        <CommandBox client:visible command={verifyCommand} {...box} />
+      </div>
+      <div id="downloads" class="min-w-0">
+        <h2 class={h2}>{c.downloadTitle}</h2>
+        {latest && hasDownloads ? (
+          <p class="mt-4 mb-0 text-sm text-muted-foreground">{c.release(latest.tag)}</p>
+        ) : (
+          <p class="mt-4 mb-0 text-sm"><a class="link" href={`${REPO_URL}/releases`}>{t.versionUnavailable}</a></p>
+        )}
+        <dl class="mt-4 mb-0 divide-y divide-band-line rounded-lg border">
+          {c.choices.map(([label, description], index) => (
+            <div class="px-4 py-3">
+              <dt class="font-semibold">{label}</dt>
+              <dd class="m-0 mt-1 font-mono text-[13px] break-all">webmux-{prefixes[index]}windows-&lt;arch&gt;.exe</dd>
+              <dd class="m-0 mt-1 text-sm leading-relaxed text-muted-foreground">{description}</dd>
+              {downloads[index].length > 0 && (
+                <dd class="m-0 mt-3 flex flex-wrap gap-2">
+                  {downloads[index].map((asset) => (
+                    <Button href={asset.url} variant="outline" size="sm" class="text-primary" title={asset.name}>
+                      {asset.name.includes("-amd64.") ? "amd64" : "arm64"} · {formatSize(asset.size)}
+                      <span class="sr-only"> — {c.download(asset.name)}</span>
+                    </Button>
+                  ))}
+                </dd>
+              )}
+            </div>
+          ))}
+        </dl>
+        {!releaseDataFresh && hasDownloads && <p class="mt-3 mb-0 text-sm text-muted-foreground">{t.staleData}</p>}
+        <p class="mt-4 mb-0 text-sm"><a class="link" href={downloadPage}>{c.allDownloads}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="native" class="border-y border-band-line bg-band py-16 sm:py-24" aria-labelledby="native-title">
+    <div class="container-site grid gap-10 md:grid-cols-2">
+      <div class="min-w-0">
+        <h2 id="native-title" class={h2}>{c.nativeTitle}</h2>
+        <p class:list={["mt-5 mb-4", body]}>{c.nativeLead}</p>
+        <CommandBox client:visible command={'.\\webmux.exe serve'} {...box} />
+      </div>
+      <div class="min-w-0 [overflow-wrap:anywhere]">
+        <h2 class={h2}>{c.trayTitle}</h2>
+        <ul class:list={["mt-5 mb-0 flex list-disc flex-col gap-3 pl-5", body]}>
+          {c.trayPoints.map((text) => <li>{text}</li>)}
         </ul>
       </div>
-      <div class="md:col-span-6" id="downloads">
-        <h2 class={h2}>{c.downloadTitle}</h2>
-        {
-          latest && downloads.length > 0 ? (
-            <>
-              <p class:list={["mt-5 mb-4 text-muted-foreground", body]}>{c.downloadLead(latest.tag)}</p>
-              {!hasSetup && <p class:list={["mt-0 mb-4", body]}>{c.noSetup(latest.tag)}</p>}
-              <ul class="m-0 flex list-none flex-col divide-y divide-band-line rounded-lg border p-0">
-                {downloads.map((a) => (
-                  <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-                    <div class="min-w-0 flex-1">
-                      <p class="m-0 font-mono text-[13px] break-all">{a.name}</p>
-                      <p class="m-0 text-sm text-muted-foreground">
-                        {describeAsset(a.name, lang)} · {formatSize(a.size)}
-                      </p>
-                    </div>
-                    <Button href={a.url} variant="outline" size="sm" class="text-primary" aria-label={c.downloadLabel(a.name)}>
-                      {c.download}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-              {!releaseDataFresh && <p class="mt-3 mb-0 text-sm text-muted-foreground">{t.staleData}</p>}
-            </>
-          ) : (
-            <p class:list={["mt-5 mb-0", body]}>
-              <a class="link" href={`${REPO_URL}/releases`} rel="noopener">{t.versionUnavailable}</a>
-            </p>
-          )
-        }
-        <p class="mt-4 mb-0 text-sm"><a class="link" href={`${l("/download/")}#assets`}>{c.allDownloads}</a></p>
-      </div>
     </div>
   </section>
 
-  <section class="border-y border-band-line bg-band py-16 sm:py-24" aria-labelledby="tray-title">
-    <div class="container-site">
-      <h2 id="tray-title" class={h2}>{c.trayTitle}</h2>
-      <div class="mt-8 grid gap-10 md:grid-cols-12">
-        <div class="min-w-0 [overflow-wrap:anywhere] md:col-span-4">
-          <h3 class="m-0 text-xl font-semibold">{c.installerHead}</h3>
-          <dl class="mt-4 mb-0 flex flex-col gap-5">
-            {
-              c.installer.map(([dt, dd]) => (
-                <div>
-                  <dt class="text-[17px] font-semibold">{dt}</dt>
-                  <dd class="m-0 mt-1 text-[15px] leading-[1.7] text-muted-foreground">{dd}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
-        <div class="min-w-0 [overflow-wrap:anywhere] md:col-span-8">
-          <h3 class="m-0 text-xl font-semibold">{c.trayHead}</h3>
-          <dl class="mt-4 mb-0 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-            {
-              c.tray.map(([dt, dd]) => (
-                <div>
-                  <dt class="text-[17px] font-semibold">{dt}</dt>
-                  <dd class="m-0 mt-1 text-[15px] leading-[1.7] text-muted-foreground">{dd}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
+  <section id="wsl" class="container-site py-16 sm:py-24" aria-labelledby="wsl-title">
+    <h2 id="wsl-title" class={h2}>{c.wslTitle}</h2>
+    <p class:list={["mt-5 mb-0 max-w-[760px]", body]}>{c.wslLead}</p>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <div>
+        <h3 class={h3}>{c.companionTitle}</h3>
+        <p class:list={["mt-4 mb-0", body]}>{c.companion}</p>
+        <p class:list={["mt-4 mb-0 text-muted-foreground", body]}>{c.portConflict}</p>
+      </div>
+      <div>
+        <h3 class={h3}>{c.wslOnlyTitle}</h3>
+        <p class:list={["mt-4 mb-0", body]}>{c.wslOnly}</p>
+        <p class:list={["mt-4 mb-0", body]}>{c.wslNetwork}</p>
+        <ul class="mt-4 mb-0 flex list-none flex-col gap-2 p-0 text-sm">
+          <li><a class="link" href={`${doc}#前置条件`}>{c.wslLinks[0]}</a></li>
+          <li><a class="link" href={`${doc}#localhost-转发诊断`}>{c.wslLinks[1]}</a></li>
+          <li><a class="link" href={`${doc}#远程访问`}>{c.wslLinks[2]}</a></li>
+          <li><a class="link" href={`${doc}#token-与剪贴板`}>{c.wslLinks[3]}</a></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <section class="container-site py-16 sm:py-24" aria-labelledby="cli-title">
-    <div class="max-w-[760px]">
-      <h2 id="cli-title" class={h2}>{c.cliTitle}</h2>
-      <p class:list={["mt-5 mb-4", body]}>{c.cliLead}</p>
-      <CommandBox client:visible command={c.cliCommand} {...box} />
-      <ul class:list={["mt-5 mb-0 flex list-disc flex-col gap-2 pl-5 text-muted-foreground", body]}>
-        {c.cliPoints.map((p) => <li>{p}</li>)}
+    <div class="mt-10 max-w-[760px]">
+      <h3 class={h3}>{c.cliTitle}</h3>
+      <p class:list={["mt-4 mb-4", body]}>{c.cliLead}</p>
+      <CommandBox client:visible command={'.\\webmux-wsl.exe run -- claude\n.\\webmux-wsl.exe ls\n.\\webmux-wsl.exe attach SESSION_ID'} {...box} />
+      <ul class:list={["mt-5 mb-0 flex list-disc flex-col gap-2 pl-5", body]}>
+        {c.cliPoints.map((text) => <li>{text}</li>)}
       </ul>
       <p class="mt-4 mb-0 text-sm"><a class="link" href={cliDoc}>{c.cliDoc}</a></p>
     </div>
   </section>
 
-  <section class="border-y border-band-line bg-band py-16 sm:py-24" aria-labelledby="upgrade-title">
-    <div class="container-site grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-7">
+  <section id="upgrade" class="border-y border-band-line bg-band py-16 sm:py-24" aria-labelledby="upgrade-title">
+    <div class="container-site">
+      <div class="max-w-[760px]">
         <h2 id="upgrade-title" class={h2}>{c.upgradeTitle}</h2>
         <ul class:list={["mt-5 mb-0 flex list-disc flex-col gap-3 pl-5", body]}>
-          {c.upgrade.map((p) => <li>{p}</li>)}
+          {c.upgrade.map((text) => <li>{text}</li>)}
         </ul>
         <p class:list={["mt-5 mb-3", body]}>{c.silent}</p>
-        <CommandBox
-          client:visible
-          command={'webmux-setup-windows-amd64.exe /S\n"%LOCALAPPDATA%\\Programs\\WebMux\\uninstall.exe" /S'}
-          {...box}
-        />
-      </div>
-      <div class="md:col-span-5" id="troubleshooting">
-        <h2 class={h2}>{c.troubleTitle}</h2>
-        {c.troubleNote && <p class="mt-3 mb-0 text-sm text-muted-foreground">{c.troubleNote}</p>}
-        <ul class="mt-5 mb-0 flex list-none flex-col gap-3 p-0 text-[16px] leading-[1.6]">
-          {
-            c.trouble.map(([label, href]) => (
-              <li>
-                <a class="link" href={href}>{label}</a>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-6 mb-0 text-sm"><a class="link" href={doc}>{c.fullDoc}</a></p>
+        <p class="mt-4 mb-2 text-sm font-medium">{c.silentInstall}</p>
+        <CommandBox client:visible command={'.\\webmux-setup-windows-amd64.exe /S'} {...box} />
+        <p class="mt-4 mb-2 text-sm font-medium">{c.silentUninstall}</p>
+        <CommandBox client:visible command={'& "$env:LOCALAPPDATA\\Programs\\WebMux\\uninstall.exe" /S'} {...box} />
       </div>
     </div>
   </section>

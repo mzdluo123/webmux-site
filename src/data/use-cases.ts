@@ -92,7 +92,7 @@ export function useCases(lang: Lang): UseCase[] {
           pain: "长任务跑到一半，agent 要你确认一次权限或回答一个问题；没人回应，它就在那里干等几个小时。",
           steps: [
             {
-              text: "先选远程入口：在同一 tailnet 内可用 Tailscale Serve；也可在宿主上配对并开启官方 Relay，在手机控制台用同一 GitHub 账号打开在线主机。",
+              text: "先选远程入口：在同一 tailnet 内可用 Tailscale Serve；也可在配置了至少 43 个字符静态 Token 的宿主上配对并开启官方 Relay，在手机控制台用同一 GitHub 账号打开在线主机。",
             },
             {
               text: "需要锁屏提醒时，从支持推送的 HTTPS 入口（如 Tailscale Serve）安装 PWA 并开启 Web Push。只看页面内提示不需要通知权限。",
@@ -213,19 +213,21 @@ export function useCases(lang: Lang): UseCase[] {
           id: "windows-wsl",
           icon: "brand-windows",
           who: "Windows 用户",
-          title: "在 Windows 上用 WSL 2 跑 agent，托盘一键管理。",
-          pain: "agent CLI 大多在 Linux / macOS 上体验最好，Windows 上要自己折腾 WSL 服务、端口和开机启动。",
+          title: "Windows 和 WSL 项目，在同一个工作台切换。",
+          pain: "一个项目依赖 Windows 工具，另一个项目要在 Linux 下构建。怎么避免在手机上记两套地址？",
           steps: [
             {
-              text: "运行安装程序：托盘程序把同架构的服务端装进 WSL，负责启动、监控、自动重启与升级，安装托盘不需要管理员权限。",
+              text: "运行 Windows 安装程序，从托盘打开原生服务。不使用 Linux 工具时，可以跳过 WSL。",
             },
             {
-              text: "在 PowerShell 或 Windows Terminal 里用 webmux.exe run / attach 直接操作 WSL 里的会话，当前目录自动换算为 WSL 路径。",
+              text: "需要 Linux 环境时，在托盘启用 WSL 主机。在工作台切换主机，再打开对应的项目和终端。",
             },
-            { text: "托盘菜单里一键开启 Tailscale Serve 或局域网访问，用手机接管。" },
+            {
+              text: "在「安全与登录」设置密码或 Passkey，配置 Tailscale Serve，手机就能从同一个地址切换主机。",
+            },
           ],
           uses: ["托盘程序", "webmux.exe", "自动更新"],
-          links: [{ href: "/docs/deployment/windows-wsl/", label: "Windows（WSL）部署" }],
+          links: [{ href: "/windows/", label: "Windows 安装与主机切换" }],
         },
         {
           id: "docs-and-data",
@@ -323,7 +325,7 @@ export function useCases(lang: Lang): UseCase[] {
           pain: "Halfway through a long task the agent needs one permission or one answer. With nobody there, it waits for hours.",
           steps: [
             {
-              text: "Choose a remote entry first: use Tailscale Serve inside a shared tailnet, or pair and enable official Relay on the host, then select that online host in the console on your phone using the same GitHub account.",
+              text: "Choose a remote entry first: use Tailscale Serve inside a shared tailnet, or configure a static token of at least 43 characters and pair and enable official Relay on the host, then select that online host in the console on your phone using the same GitHub account.",
             },
             {
               text: "For lock-screen alerts, install the PWA and enable Web Push from a supported HTTPS entry such as Tailscale Serve. In-page alerts do not need notification permission.",
@@ -472,17 +474,17 @@ export function useCases(lang: Lang): UseCase[] {
           id: "windows-wsl",
           icon: "brand-windows",
           who: "Windows users",
-          title: "Run agents in WSL 2 on Windows and manage everything from the tray.",
-          pain: "Agent CLIs work best on Linux or macOS; on Windows you wire up a WSL service, ports and autostart yourself.",
+          title: "Switch between Windows and WSL projects in one workbench.",
+          pain: "One project depends on Windows tools, another builds on Linux. How do you reach both from your phone at one address?",
           steps: [
             {
-              text: "Run the installer: the tray app installs the matching server into WSL and starts, monitors, restarts and upgrades it. No administrator rights are needed for the tray.",
+              text: "Run the Windows installer and open the native server from the tray. Skip WSL if you don’t need Linux tools.",
             },
             {
-              text: "Use webmux.exe run / attach in PowerShell or Windows Terminal to drive sessions inside WSL; the current folder is translated to a WSL path.",
+              text: "For Linux projects, enable the WSL host in the tray. Switch hosts in the workbench before opening the project and terminal.",
             },
             {
-              text: "Turn on Tailscale Serve or LAN access from the tray menu and take over from your phone.",
+              text: "Set a password or Passkey under Security & sign-in, then configure Tailscale Serve to reach both hosts at one address from your phone.",
             },
           ],
           uses: ["Tray app", "webmux.exe", "Auto-update"],
@@ -552,11 +554,11 @@ export function notFor(lang: Lang): [string, string][] {
         ],
         [
           "在浏览器里编辑代码",
-          "代码面板是只读的，没有编辑器与 Git 提交界面；需要时搭配 VS Code Remote 或 code-server。",
+          "代码阅读器不提供源码编辑。Git 工作台支持按代码块暂存并提交；写代码可搭配 VS Code Remote 或 code-server。",
         ],
         [
-          "服务重启后终端会话还在",
-          "终端会话只在内存中，服务重启即结束；只有混合会话可从记录恢复。需要跨重启的 shell 请用 tmux。",
+          "重启整台机器后仍保持进程运行",
+          "Linux、macOS 和 WSL 2 默认可跨 WebMux 服务重启保留普通终端，但主机重启会结束进程。长任务应定期保存进度。",
         ],
         [
           "直接暴露到公网",
@@ -574,11 +576,11 @@ export function notFor(lang: Lang): [string, string][] {
         ],
         [
           "Editing code in the browser",
-          "The code panel is read-only, with no editor or Git commit UI; pair it with VS Code Remote or code-server.",
+          "The code viewer has no source editor. Stage hunks and commit in the Git workbench; use VS Code Remote or code-server for editing.",
         ],
         [
-          "Terminal sessions that survive a service restart",
-          "Terminal sessions live in memory and end on restart; only hybrid sessions resume from their records. Use tmux for shells that must survive.",
+          "Keeping a running process through a host reboot",
+          "Ordinary terminals survive WebMux restarts by default on Linux, macOS and WSL 2, but not host reboots. Save checkpoints for long jobs.",
         ],
         [
           "Exposing it directly to the internet",

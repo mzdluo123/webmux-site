@@ -149,8 +149,8 @@ export const WEBMUX: Tool = {
   cells: {
     persist: {
       v: "yes",
-      zh: "PTY 由服务端持有；服务重启会结束终端会话",
-      en: "Server holds the PTY; a service restart ends terminal sessions",
+      zh: "Linux、macOS 和 WSL 2 的普通终端默认可跨服务重启保活；原生 Windows 不支持",
+      en: "Ordinary terminals survive service restarts by default on Linux, macOS and WSL 2, not native Windows",
     },
     replay: {
       v: "yes",
@@ -179,8 +179,8 @@ export const WEBMUX: Tool = {
     },
     code: {
       v: "yes",
-      zh: "资源管理器、Git Diff、多格式预览、worktree；只读，不含编辑器",
-      en: "File explorer, Git diff, previews, worktrees; read-only, no editor",
+      zh: "文件浏览、Diff 与 worktree；可按代码块暂存、提交和推送，不含源码编辑器",
+      en: "File browser, diffs and worktrees; stage hunks, commit and push, but no source editor",
     },
     ports: {
       v: "yes",

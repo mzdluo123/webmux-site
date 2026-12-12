@@ -30,12 +30,12 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "edit-code",
           q: "能在浏览器里直接改代码吗？",
-          a: `不能。代码面板是只读的：可以浏览文件、审阅 Git Diff、预览多种格式，并把 <code>路径:行号</code> 发给 agent，但没有编辑器，也不提供暂存、提交或推送界面。改代码交给 agent 或终端里的编辑器；需要完整浏览器编辑器时可以与 VS Code Remote 或 code-server 并用，见 <a href="${localize(lang, "/compare/")}">对比</a>。`,
+          a: `不能。代码面板是只读的：可以浏览文件、审阅 Git Diff、预览多种格式，并把 <code>路径:行号</code> 发给 agent，没有内置代码编辑器。要按代码块暂存并提交改动，可打开<a href="${d("usage/git-workbench/")}">Git 工作台</a>。改代码交给 agent 或终端里的编辑器；需要完整浏览器编辑器时可以与 VS Code Remote 或 code-server 并用，见 <a href="${localize(lang, "/compare/")}">对比</a>。`,
         },
         {
           id: "sessions-after-restart",
           q: "重启服务后会话去哪了？",
-          a: `会话、PTY 和缓冲只保存在内存中，服务重启即结束所有会话。这是有意的设计边界：WebMux 不使用数据库、不做守护进程分离，也不与 tmux 互通。只有显式登记的状态文件（仓库清单、启动配置、偏好等，见 <a href="${d("persistence/")}">持久化清单</a>）会持久保存，会话本身不会。例外是 <a href="${d("hybrid-sessions/")}">混合会话</a>：WebMux 记录它与 agent 会话的对应关系，重启后可从首页“可恢复”分组恢复，对话本身由 agent 保存。`,
+          a: `先区分重启服务和重启机器。从 v0.21.0 起，Linux、macOS 和 WSL 2 默认用独立进程托管普通终端，WebMux 服务重启后会自动接回。原生 Windows 或 <code>pty_backend = "inproc"</code> 下，服务重启会结束普通终端。主机重启也会结束进程。<a href="${d("usage/sessions/")}">混合会话</a>标为「打开时恢复」时，点开才会恢复对话。`,
         },
         {
           id: "command-not-found",
@@ -45,17 +45,17 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "phone-access",
           q: "手机怎么访问？",
-          a: `两台设备都能加入同一私网时，可用 <a href="${d("deployment/remote-access/#手机访问tailscale")}">Tailscale Serve 或 VPN 直连</a>，用防火墙限制访问接口。没有共享 VPN 时，可选默认关闭的官方 Relay：在本机“设置 → 管理官方 Relay”用获准的 GitHub 账号配对，按提示输入用户码授权，再开启“允许 Relay 公网访问”并确认风险。手机用同一账号登录<a href="${RELAY_CONSOLE_URL}">官方 Relay 控制台</a>，选择自己的在线主机，打开固定 HTTPS 入口，无需复制长期 Token。见<a href="${d("deployment/remote-access/#官方-relay")}">配对步骤</a>。`,
+          a: `两台设备都能加入同一私网时，可用 <a href="${d("deployment/remote-access/#手机访问tailscale")}">Tailscale Serve 或 VPN 直连</a>，用防火墙限制访问接口。没有共享 VPN 时，可选默认关闭的官方 Relay：需配置至少 43 个字符的静态 Token，再在本机“设置 → 管理官方 Relay”用获准的 GitHub 账号配对，按提示输入用户码授权，再开启“允许 Relay 公网访问”并确认风险。手机用同一账号登录<a href="${RELAY_CONSOLE_URL}">官方 Relay 控制台</a>，选择自己的在线主机，打开固定 HTTPS 入口，无需复制长期 Token。见<a href="${d("deployment/remote-access/#官方-relay")}">配对步骤</a>。`,
         },
         {
           id: "is-it-safe",
           q: "WebMux 安全吗？",
-          a: `WebMux 以服务用户身份执行命令，不是沙箱，也没有多用户隔离。默认仅监听 <code>127.0.0.1:7681</code>，不要直接公开这个端口。可信 VPN 直连不需官方中转；通过 Cloudflare Tunnel 或 Tailscale Funnel 公开的 shell 要保护登录 Token。官方 Relay 则以 GitHub 所有者身份认证，需保留至少 43 字符的本机恢复 Token。Relay 终止 TLS，可接触转发内容和凭据，不是端到端加密。详见<a href="${localize(lang, "/security/")}">安全与部署建议</a>。`,
+          a: `WebMux 用服务用户的权限执行命令，不是沙箱。不要将默认端口直接暴露到公网。只在个人电脑上使用时可选「仅本机免密进入」；需要手机访问时，先设置密码或 Passkey，再配置可信 VPN。官方 Relay 另需至少 43 个字符的静态 Token。Relay 会终止 TLS，运营者可接触转发内容和凭据。详见<a href="${localize(lang, "/security/")}">安全与部署建议</a>。`,
         },
         {
           id: "windows",
           q: "Windows 能用吗？",
-          a: `能，但服务不原生运行在 Windows 上，而是运行在 WSL 2 发行版中。需要 Windows 10 22H2 及以上或 Windows 11，以及从 Microsoft Store 安装的 WSL 2；托盘程序负责安装 / 升级（安装版可开启自动更新）、启动、监控，并提供“允许局域网访问”开关与转发。安装托盘不需要管理员权限，仅在安装程序可选地添加防火墙规则时弹出一次管理员确认；<code>webmux.exe</code> 可在 PowerShell / Windows Terminal 中 <code>run</code> / <code>attach</code> WSL 里的会话。详见 <a href="${d("deployment/windows-wsl/")}">Windows（WSL）部署</a>。`,
+          a: `能。安装版可以直接运行 Windows 原生服务端，不必安装 WSL。项目和工具在 Linux 发行版里？启用 WSL 2 后，可在同一工作台切换 Windows 与 WSL 主机。见<a href="${localize(lang, "/windows/")}">Windows 安装与下载</a>。`,
         },
         {
           id: "license-and-cost",
@@ -75,7 +75,7 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "multi-user",
           q: "能给多人使用吗？",
-          a: `不能当作多用户系统使用。直连使用共享 Token；官方 Relay 的 GitHub 登录只用于识别宿主所有者，不提供团队账号或权限隔离。命令都以服务用户身份运行。需要隔离时，请为每个人使用独立的系统用户和 WebMux 实例。`,
+          a: `不能当作多用户系统使用。多台设备登录的是同一工作台；官方 Relay 的 GitHub 登录只用于识别宿主所有者，不提供团队账号或权限隔离。命令都以服务用户身份运行。需要隔离时，请为每个人使用独立的系统用户和 WebMux 实例。`,
         },
         {
           id: "two-devices",
@@ -94,13 +94,13 @@ function items(lang: Lang): Record<string, FaqItem> {
         },
         {
           id: "forgot-token",
-          q: "忘了 Token，或者浏览器提示需要登录？",
-          a: `直连时，首次启动生成的 Token 在本机配置文件中，可用 <code>webmux status --json --reveal-token</code> 查看；不要把它分享给他人。若是官方 Relay 会话过期，请回到<a href="${RELAY_CONSOLE_URL}">控制台</a>用配对时的 GitHub 账号重新登录，不要在中转登录页输入本机恢复 Token。详见<a href="${d("deployment/configuration/")}">配置</a>。`,
+          q: "换了设备，怎么重新登录？",
+          a: `直连时用已设置的密码或 Passkey。若新设备无法使用原有 Passkey，可在已登录设备的「设置 → 安全与登录」中创建一次性配对链接，5 分钟内使用，不要转发。旧版静态 Token 仍按原配置登录。官方 Relay 请用配对主机时的 GitHub 账号登录<a href="${RELAY_CONSOLE_URL}">控制台</a>。`,
         },
         {
           id: "sessions-after-upgrade",
           q: "升级后会话都没了？",
-          a: `升级需要重启服务，重启会结束所有终端会话。升级前先让 agent 告一段落，见 <a href="${d("deployment/install-and-upgrade/#升级")}">升级</a>。`,
+          a: `先确认连接的是原来的主机。升级前已在旧版进程内运行的终端不会自动迁移到独立进程，首次从 v0.21 以前的版本升级请先保存工作。若是混合会话，检查原项目下的「打开时恢复」和「已归档」。参见<a href="${d("deployment/services/")}">服务管理</a>。`,
         },
       ]
     : [
@@ -112,12 +112,12 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "edit-code",
           q: "Can I edit code in the browser?",
-          a: `No. The code panel is read-only: browse files, review Git diffs, preview many formats and send <code>path:line</code> to the agent, but there is no editor and no stage, commit or push UI. Leave edits to the agent or an editor in the terminal, or pair WebMux with VS Code Remote or code-server for a full browser editor; see the <a href="${localize(lang, "/compare/")}">comparison</a>.`,
+          a: `No. The code panel is read-only: browse files, review Git diffs, preview many formats and send <code>path:line</code> to the agent, but there is no code editor. Open the <a href="${d("usage/git-workbench/")}">Git workbench</a>${cn} to stage individual hunks and commit. Leave edits to the agent or an editor in the terminal, or pair WebMux with VS Code Remote or code-server for a full browser editor; see the <a href="${localize(lang, "/compare/")}">comparison</a>.`,
         },
         {
           id: "sessions-after-restart",
           q: "Where do my sessions go after the service restarts?",
-          a: `Sessions, PTYs and buffers live only in memory, so restarting the service ends every session. This is a deliberate boundary: WebMux uses no database, does not detach into a separate daemon and does not interoperate with tmux. Only explicitly registered state files (repository list, launch configurations, preferences and so on; see the <a href="${d("persistence/")}">persistence list</a>${cn}) survive a restart. The exception is <a href="${d("hybrid-sessions/")}">hybrid sessions</a>${cn}: WebMux records which agent session they map to, so after a restart you can resume them from the “Resumable” group on the home screen; the agent itself keeps the conversation.`,
+          a: `Since v0.21.0, Linux, macOS and WSL 2 keep ordinary terminals in separate processes by default. WebMux reconnects after a service restart. Native Windows and <code>pty_backend = "inproc"</code> end ordinary terminals on restart. A host reboot ends the processes on all platforms. Open a <a href="${d("usage/sessions/")}">hybrid session</a>${cn} marked “Resume on open” to restore its conversation.`,
         },
         {
           id: "command-not-found",
@@ -127,17 +127,17 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "phone-access",
           q: "How do I open it from my phone?",
-          a: `If both devices can join the same private network, use <a href="${d("deployment/remote-access/#手机访问tailscale")}">Tailscale Serve or a direct VPN connection</a>${cn} and restrict the port to the VPN interface. Without a shared VPN, the official Relay is an opt-in alternative. Open the Relay manager in WebMux settings on the host, pair with an eligible GitHub account using the displayed code, then enable public Relay access and confirm the risk. On your phone, sign in to the <a href="${RELAY_CONSOLE_URL}">official Relay console</a> with that same account and select your online host to open its fixed HTTPS address. There is no long-lived token to copy to your phone. See the <a href="${d("deployment/remote-access/#官方-relay")}">pairing guide</a>${cn}.`,
+          a: `If both devices can join the same private network, use <a href="${d("deployment/remote-access/#手机访问tailscale")}">Tailscale Serve or a direct VPN connection</a>${cn} and restrict the port to the VPN interface. Without a shared VPN, the official Relay is an opt-in alternative. Configure a static token of at least 43 characters. Open the Relay manager in WebMux settings on the host, pair with an eligible GitHub account using the displayed code, then enable public Relay access and confirm the risk. On your phone, sign in to the <a href="${RELAY_CONSOLE_URL}">official Relay console</a> with that same account and select your online host to open its fixed HTTPS address. There is no long-lived token to copy to your phone. See the <a href="${d("deployment/remote-access/#官方-relay")}">pairing guide</a>${cn}.`,
         },
         {
           id: "is-it-safe",
           q: "Is WebMux safe?",
-          a: `WebMux runs commands as the service user, without sandboxing or multi-user isolation. By default it listens only on <code>127.0.0.1:7681</code>; do not publish that port. A trusted VPN does not require the official Relay. A shell published through Cloudflare Tunnel or Tailscale Funnel depends on keeping the login token secret. The optional official Relay authenticates the owner through GitHub and requires a local recovery token of at least 43 characters. It terminates TLS and can access forwarded content and credentials; it is not end-to-end encrypted. See <a href="${localize(lang, "/security/")}">security and deployment</a>.`,
+          a: `WebMux runs commands as the service user, without a sandbox. Never publish its default port directly. Local-only mode is for a personal computer. To connect a phone, set a password or Passkey first, then configure a trusted VPN. Official Relay requires a static token of at least 43 characters instead. Relay terminates TLS and can access forwarded content and credentials. See <a href="${localize(lang, "/security/")}">security and deployment</a>.`,
         },
         {
           id: "windows",
           q: "Does it work on Windows?",
-          a: `Yes, but the service does not run natively on Windows: it runs inside a WSL 2 distribution. You need Windows 10 22H2 or later or Windows 11, plus WSL 2 from the Microsoft Store. The tray app installs and upgrades WebMux (the installed tray can auto-update), starts and monitors it, and offers an “allow LAN access” switch with forwarding. Installing the tray needs no administrator rights; the only prompt is one optional administrator confirmation when the installer adds a firewall rule. <code>webmux.exe</code> can <code>run</code> / <code>attach</code> WSL sessions from PowerShell or Windows Terminal. See <a href="${d("deployment/windows-wsl/")}">Windows (WSL) deployment</a>${cn}.`,
+          a: `Yes. The installer includes a native Windows server. No WSL required. If your projects and tools live in Linux, enable WSL 2 and switch between Windows and WSL in the same workbench. See <a href="${localize(lang, "/windows/")}">Windows downloads and setup</a>.`,
         },
         {
           id: "license-and-cost",
@@ -157,7 +157,7 @@ function items(lang: Lang): Record<string, FaqItem> {
         {
           id: "multi-user",
           q: "Can several people share one instance?",
-          a: `Not as a multi-user system. Direct access uses a shared token; official Relay uses GitHub to identify the host owner, not to provide team accounts or permission isolation. Every command runs as the service user. For isolation, give each person their own system user and WebMux instance.`,
+          a: `Not as a multi-user system. Devices share one workbench; official Relay uses GitHub to identify the host owner, not to provide team accounts or permission isolation. Every command runs as the service user. For isolation, give each person their own system user and WebMux instance.`,
         },
         {
           id: "two-devices",
@@ -176,13 +176,13 @@ function items(lang: Lang): Record<string, FaqItem> {
         },
         {
           id: "forgot-token",
-          q: "Forgot the token, or the browser asks you to log in?",
-          a: `For direct access, the token generated on first start is stored in your local configuration. Show it with <code>webmux status --json --reveal-token</code> and do not share it. If an official Relay session expires, sign back in to the <a href="${RELAY_CONSOLE_URL}">console</a> with the GitHub account used to pair the host; do not enter your local recovery token on the Relay sign-in page. See <a href="${d("deployment/configuration/")}">configuration</a>${cn}.`,
+          q: "How do I sign in on a new device?",
+          a: `Use your password or Passkey for direct access. If your Passkey is unavailable, create a one-time pairing link in Security & sign-in on an authorized device. Use it within five minutes and keep it private. Legacy static tokens still work as configured. For official Relay, sign in to the <a href="${RELAY_CONSOLE_URL}">console</a> with the GitHub account used to pair the host.`,
         },
         {
           id: "sessions-after-upgrade",
           q: "All sessions disappeared after an upgrade?",
-          a: `Upgrading restarts the service, and a restart ends every terminal session. Let your agents reach a stopping point first; see <a href="${d("deployment/install-and-upgrade/#升级")}">upgrade</a>${cn}.`,
+          a: `Check that you are on the original host. Terminals already running inside an older server process cannot migrate to separate processes. Save work before upgrading from a pre-v0.21 release. For hybrid sessions, check “Resume on open” and “Archived” in the original project. See <a href="${d("deployment/services/")}">service management</a>${cn}.`,
         },
       ];
   return Object.fromEntries(list.map((i) => [i.id, i]));

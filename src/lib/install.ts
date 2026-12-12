@@ -12,7 +12,7 @@ import { shellArg } from "./shell";
 const link = (a?: { name: string; url: string }) => (a ? { name: a.name, url: a.url } : undefined);
 
 // Stable release key published in upstream docs/deployment/updates.md and embedded in install.sh.
-const STABLE_RELEASE_KEY = "RWQchIwF6KH3SuZyvOfqZZAoobboXxcEAyyLB3YptnKdLs7vUvxLHm4e";
+export const STABLE_RELEASE_KEY = "RWQchIwF6KH3SuZyvOfqZZAoobboXxcEAyyLB3YptnKdLs7vUvxLHm4e";
 
 /** Install only the selected asset, after authenticating the manifest, version and digest. */
 export function manualInstallCommand(version: string, asset: string) {
@@ -79,7 +79,7 @@ export function softwareApplication(lang: Lang) {
     "@type": "SoftwareApplication",
     name: "WebMux",
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "Linux, macOS, Windows (WSL 2)",
+    operatingSystem: "Linux, macOS, Windows",
     ...(latest && {
       softwareVersion: latest.tag,
       datePublished: latest.publishedAt,

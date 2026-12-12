@@ -58,7 +58,7 @@ interface GroupRule {
 const RULES: GroupRule[] = [
   { id: "server", match: /^webmux-(linux|darwin)-(amd64|arm64)$/ },
   { id: "installer", match: /^webmux-setup-windows-(amd64|arm64)\.exe$/ },
-  { id: "windows", match: /^webmux-(tray-)?windows-(amd64|arm64)\.exe$/ },
+  { id: "windows", match: /^webmux-(?:(?:server|tray)-)?windows-(amd64|arm64)\.exe$/ },
   { id: "packages", match: /\.(deb|rpm)$/ },
   { id: "scripts", match: /^(install\.sh|SHA256SUMS(?:\.minisig)?)$/ },
 ];
@@ -80,10 +80,14 @@ export function describeAsset(name: string, lang: Lang): string {
   }
   m = name.match(/^webmux-setup-windows-(amd64|arm64)\.exe$/);
   if (m) return `${zh ? "Windows 安装程序" : "Windows installer"} · ${arch(m[1])}`;
+  m = name.match(/^webmux-server-windows-(amd64|arm64)\.exe$/);
+  if (m)
+    return `${zh ? "Windows 原生服务端（无需 WSL）" : "Native Windows server (no WSL required)"} · ${arch(m[1])}`;
   m = name.match(/^webmux-tray-windows-(amd64|arm64)\.exe$/);
-  if (m) return `${zh ? "Windows 托盘" : "Windows tray"} · ${arch(m[1])}`;
+  if (m)
+    return `${zh ? "独立托盘（不含服务端）" : "Standalone tray (server not included)"} · ${arch(m[1])}`;
   m = name.match(/^webmux-windows-(amd64|arm64)\.exe$/);
-  if (m) return `${zh ? "控制台客户端" : "Console client"} · ${arch(m[1])}`;
+  if (m) return `${zh ? "WSL 控制台客户端" : "WSL console client"} · ${arch(m[1])}`;
   m = name.match(/_(amd64|arm64)\.deb$/);
   if (m) return `Debian / Ubuntu · ${arch(m[1])}`;
   m = name.match(/\.(x86_64|aarch64)\.rpm$/);
@@ -98,14 +102,8 @@ export function describeAsset(name: string, lang: Lang): string {
 
 export const GROUP_LABELS: Record<GroupId, { zh: string; en: string }> = {
   server: { zh: "服务端", en: "Server" },
-  installer: {
-    zh: "Windows 安装程序（服务端运行在 WSL 2）",
-    en: "Windows installer (server runs in WSL 2)",
-  },
-  windows: {
-    zh: "Windows（托盘与控制台客户端，服务端运行在 WSL 2）",
-    en: "Windows (tray and console client; server runs in WSL 2)",
-  },
+  installer: { zh: "Windows 安装程序", en: "Windows installer" },
+  windows: { zh: "Windows 独立下载", en: "Standalone Windows files" },
   packages: { zh: "Linux 安装包（deb / rpm）", en: "Linux packages (deb / rpm)" },
   scripts: { zh: "校验与脚本", en: "Checksums and script" },
   other: { zh: "其他", en: "Other" },

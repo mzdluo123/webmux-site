@@ -1,8 +1,6 @@
 ---
-// /security/: security model, deployment options and the vulnerability
-// report entry. Source: SECURITY.md, docs/deployment/remote-access.md, docs/tailscale.md.
+// Authentication and exposure rules follow the v0.21.2 implementation.
 import PageBreadcrumb from "../components/PageBreadcrumb.astro";
-import SecurityNote from "../components/SecurityNote.astro";
 import Base from "../layouts/Base.astro";
 import * as Card from "$lib/components/ui/card/index.js";
 import { Badge } from "$lib/components/ui/badge/index.js";
@@ -23,9 +21,9 @@ const topologies = zh
         name: "仅本机",
         badge: "风险最低",
         listen: "127.0.0.1:7681",
-        who: "只在运行 WebMux 的这台电脑上用浏览器或 webmux attach 操作会话。",
-        token: "仅监听 loopback 且未启用隧道时，空 token 表示不认证；仍建议保留首次启动生成的 256 位 Token。",
-        dont: ["把监听地址改成 0.0.0.0:7681 却以为只有本机能访问。", "在同一台机器上与不可信的其他用户共用该端口。"],
+        who: "只在运行 WebMux 的这台电脑上操作会话。",
+        auth: "保留默认回环监听。可用访问密码或 Passkey；若选「仅本机免密进入」，仅允许直连回环的同源浏览器访问，不接受代理或远程请求。",
+        dont: ["把监听地址改成 0.0.0.0:7681 却以为只有本机能访问。", "在有不可信用户的共享主机上使用免密模式。"],
         doc: ["配置", "deployment/configuration/"],
       },
       {
@@ -34,8 +32,8 @@ const topologies = zh
         badge: "推荐的远程方式",
         listen: "Tailscale / WireGuard 地址，或 [tailscale] mode = \"serve\"",
         who: "要从手机、平板或另一台电脑访问，访问设备都能加入同一个可信 VPN。",
-        token: "使用随机 token；托管 Serve 要求至少 43 字符的登录 Token。token 保存在浏览器 localStorage 中，只在可信设备上登录。",
-        dont: ["让防火墙对 VPN 以外的接口开放该端口。", "把 tailnet 内的入口当作公网入口分享给不在 tailnet 的人。"],
+        auth: "优先用访问密码或 Passkey。可在 Serve 提供的 HTTPS 域名下注册 Passkey；使用 VPN IP 通过 HTTP 直连时，用访问密码。托管 Serve 也兼容至少 43 字符的遗留 Token。",
+        dont: ["让防火墙对 VPN 以外的接口开放直连端口。", "把只在 tailnet 内开放的 Serve 与面向公网的 Funnel 混淆。"],
         doc: ["手机访问（Tailscale）", "deployment/remote-access/#手机访问tailscale"],
       },
       {
@@ -44,22 +42,21 @@ const topologies = zh
         badge: "公网：需信任中转运营者",
         listen: "127.0.0.1:7681，由宿主主动连接 Relay",
         who: "GitHub 账号已获 Relay 邀请，希望从不同网络打开自己的固定 HTTPS 地址，不想把长期 Token 复制到手机上。",
-        token: "保留至少 43 字符的本机恢复 Token。Relay 默认关闭：在“设置 → 管理官方 Relay”点击“使用 GitHub 配对”，到 GitHub 输入一次性用户码；配对成功后开启“允许 Relay 公网访问”并确认风险。手机用同一账号登录控制台，选择自己的在线主机。",
-        dont: ["把 Relay 当作端到端加密：它终止 TLS，运营者可接触 Cookie、转发凭据与终端内容。", "把配对码、登录 Cookie 或恢复 Token 分享给他人。控制台可打开不等于主机已在线。"],
+        auth: "v0.21.2 仍要求配置至少 43 字符的根级静态 token 作为本机恢复凭据；访问密码、Passkey 和命名 API 令牌不满足此条件。Relay 默认关闭：在「设置 → 管理官方 Relay」使用 GitHub 配对，再单独开启公网访问并确认风险。以后从控制台用同一 GitHub 账号打开自己的在线主机，无需在手机输入静态 Token。",
+        dont: ["把 Relay 当作端到端加密：它终止公网 TLS，运营者可接触 Cookie、转发凭据与终端内容。", "把配对码、登录 Cookie 或恢复 Token 分享给他人。"],
         doc: ["官方 Relay 配对与访问", "deployment/remote-access/#官方-relay"],
       },
       {
         id: "public",
         name: "Cloudflare Named Tunnel 或 Tailscale Funnel",
-        badge: "公网：Token 是唯一屏障",
+        badge: "公网：Shell 对外可达",
         listen: "127.0.0.1，经 Named Tunnel 或 Funnel 提供 HTTPS",
         who: "确实无法使用 VPN，又需要从任意网络访问，并愿意承担公开 shell 风险的人。",
-        token: "Token 是唯一入口屏障：隧道与 Funnel 都要求至少 43 字符的 WebMux 登录 Token，建议用 openssl rand -base64 32 生成。任何拿到链接与 Token 的人都能以服务用户身份执行命令。",
+        auth: "先设置访问密码或 Passkey，再开启入口；也兼容至少 43 字符的遗留 Token。启动链接和二维码不含登录 Token。Cloudflare 隧道凭据用于连接 Cloudflare，不是 WebMux 登录凭据。",
         dont: [
-          "把 WebMux 端口直接暴露到公网，或用无身份验证的反向代理转发。",
-          "长期使用 Quick Tunnel：它没有 Cloudflare Access 或额外身份验证，地址随机且无 SLA。",
-          "让他人读取 journal 或日志：带 #token= 的链接和二维码会写入其中。",
-          "以为移除 --tunnel 就关闭了公网：持久化设置会在下次启动恢复，需在网页、托盘或本机 API 中关闭。",
+          "把 WebMux 的 HTTP 端口直接暴露到公网。",
+          "把 Quick Tunnel 的随机地址当成认证，或依赖它长期提供访问。",
+          "以为移除 --tunnel 就关闭了公网：还要关闭已保存的公网设置。",
         ],
         doc: ["Cloudflare Named Tunnel 配置指南", "cloudflare-tunnel/"],
       },
@@ -70,9 +67,9 @@ const topologies = zh
         name: "Local only",
         badge: "Lowest risk",
         listen: "127.0.0.1:7681",
-        who: "You only use sessions on the machine running WebMux, in a browser or with webmux attach.",
-        token: "When listening on loopback only with no tunnel, an empty token means no authentication; we still recommend keeping the 256-bit token generated on first start.",
-        dont: ["Change the listen address to 0.0.0.0:7681 and assume only this machine can reach it.", "Share the port with untrusted users on the same machine."],
+        who: "You only use sessions on the machine running WebMux.",
+        auth: "Keep the default loopback listener. Use a password or Passkey, or choose “Enter locally without password” to allow only direct, same-origin browser access over loopback. Proxy and remote requests are not allowed in that mode.",
+        dont: ["Change the listen address to 0.0.0.0:7681 and assume only this machine can reach it.", "Use passwordless mode on a host shared with untrusted users."],
         doc: ["Configuration", "deployment/configuration/"],
       },
       {
@@ -81,8 +78,8 @@ const topologies = zh
         badge: "Recommended for remote use",
         listen: "Tailscale / WireGuard address, or [tailscale] mode = \"serve\"",
         who: "You want to reach it from a phone, tablet or another computer, and every device can join the same trusted VPN.",
-        token: "Use a random token; managed Serve requires a login token of at least 43 characters. The token is stored in the browser's localStorage, so log in only on trusted devices.",
-        dont: ["Let the firewall open the port on interfaces other than the VPN.", "Share a tailnet-only entry with people outside the tailnet as if it were public."],
+        auth: "Prefer a password or a Passkey. You can register a Passkey for the Serve HTTPS hostname; use a password for direct HTTP access over a VPN IP. Managed Serve also accepts a legacy token of at least 43 characters.",
+        dont: ["Open the direct listener on interfaces outside the VPN.", "Confuse tailnet-only Serve with public Funnel."],
         doc: ["Phone access (Tailscale)", "deployment/remote-access/#手机访问tailscale"],
       },
       {
@@ -91,22 +88,21 @@ const topologies = zh
         badge: "Public: trust the Relay operator",
         listen: "127.0.0.1:7681; the host connects out to the Relay",
         who: "Your GitHub account is invited to the Relay, and you want a fixed HTTPS address without copying a long-lived token to your phone.",
-        token: "Keep a local recovery token of at least 43 characters. Relay is off by default. Under Settings → Manage official Relay, select “Pair with GitHub” and enter the one-time code on GitHub. After pairing, turn on “Allow public Relay access” and confirm the risk. Sign in to the console on your phone with the same account and select your online host.",
-        dont: ["Assume end-to-end encryption: Relay terminates TLS, so its operator can access cookies, forwarded credentials and terminal content.", "Share the pairing code, login cookie or recovery token. Reaching the console does not mean your host is online."],
+        auth: "v0.21.2 still requires a top-level static token of at least 43 characters for local recovery. A password, Passkey or named API token does not meet that requirement. Relay is off by default: pair with GitHub under Settings → Manage official Relay, then explicitly enable public access and confirm the risk. Use the same GitHub account in the console to open your own online host; no static token is needed on your phone.",
+        dont: ["Assume end-to-end encryption: Relay terminates public TLS, so its operator can access cookies, forwarded credentials and terminal content.", "Share the pairing code, login cookie or recovery token."],
         doc: ["Pairing and access", "deployment/remote-access/#官方-relay"],
       },
       {
         id: "public",
         name: "Cloudflare Named Tunnel or Tailscale Funnel",
-        badge: "Public: the token is the only barrier",
+        badge: "Public: shell reachable from the internet",
         listen: "127.0.0.1, with HTTPS from a Named Tunnel or Funnel",
-        who: "You truly cannot use a VPN, need access from any network, and accept the risk of a public shell.",
-        token: "The token is the only barrier: tunnels and Funnel require a WebMux login token of at least 43 characters; generate one with openssl rand -base64 32. Anyone holding the link and the token can run commands as the service user.",
+        who: "You cannot use a VPN, need access from any network, and accept the risk of a public shell.",
+        auth: "Set a password or Passkey before turning on the entry point. A legacy token of at least 43 characters also works. Startup links and QR codes contain no login token. The Cloudflare tunnel credential connects to Cloudflare; it does not sign you in to WebMux.",
         dont: [
-          "Expose the WebMux port directly to the internet, or forward it through a reverse proxy without authentication.",
-          "Rely on a Quick Tunnel long term: it has no Cloudflare Access or extra authentication, a random address and no SLA.",
-          "Let others read the journal or log files: links and QR codes containing #token= are written there.",
-          "Assume removing --tunnel turns public access off: the persisted setting returns on the next start; turn it off in the web UI, the tray or the local API.",
+          "Expose the WebMux HTTP port directly to the internet.",
+          "Treat a random Quick Tunnel address as authentication or rely on it for long-term access.",
+          "Assume removing --tunnel turns public access off: turn off the saved public-access setting too.",
         ],
         doc: ["Cloudflare Named Tunnel guide", "cloudflare-tunnel/"],
       },
@@ -118,12 +114,13 @@ const c = zh
       description:
         "WebMux 以服务用户身份运行 shell。比较本机、可信 VPN、官方 Relay 与受控隧道的访问范围、认证方式和信任边界，并了解如何私下报告漏洞。",
       h1: "安全与部署建议",
-      lead: "WebMux 以启动服务的系统用户身份执行任意命令，不是进程沙箱，也不提供多用户隔离。选择远程入口前，先确认谁能连到你的 shell，以及谁能看到转发内容。",
-      h2Model: "安全模型",
-      h2Topo: "选择远程访问方式",
+      lead: "WebMux 以启动服务的系统用户身份执行命令，不是进程沙箱，也不提供多用户隔离。能登录的人就能操作这个用户的 shell 和文件。不要把 WebMux 的 HTTP 端口直接开放到公网。",
+      h2Setup: "首次启动：在浏览器设置登录方式",
+      h2Model: "凭据、会话与访问边界",
+      h2Topo: "选择访问方式",
       who: "适合谁",
       listen: "监听",
-      token: "认证方式",
+      auth: "认证方式",
       dont: "不要这样做",
       more: "详细步骤",
       h2Report: "报告漏洞",
@@ -133,35 +130,42 @@ const c = zh
       description:
         "WebMux runs a shell as the service user. Compare local, trusted VPN, official Relay and public tunnel access, including authentication, trust boundaries and vulnerability reporting.",
       h1: "Security and deployment",
-      lead: "WebMux runs arbitrary commands as the user who started the service. It is not a sandbox and offers no multi-user isolation. Before choosing a remote entry point, consider who can reach your shell and who can see forwarded traffic.",
-      h2Model: "Security model",
+      lead: "WebMux runs commands as the user who started the service. It is not a sandbox and offers no multi-user isolation. Anyone who can sign in can use that user's shell and files. Do not expose the WebMux HTTP port directly to the internet.",
+      h2Setup: "First start: set up sign-in in your browser",
+      h2Model: "Credentials, sessions and access boundaries",
       h2Topo: "Choose an access method",
       who: "Who it suits",
       listen: "Listen on",
-      token: "Authentication",
+      auth: "Authentication",
       dont: "Do not",
       more: "Step-by-step guide",
       h2Report: "Reporting a vulnerability",
     };
 
-const model = zh
+const setupMethods = zh
   ? [
-      "默认仅监听本机 127.0.0.1:7681。需要局域网访问时才改为 0.0.0.0:7681（或在 Windows 托盘勾选“允许局域网访问”），远程访问建议使用 Tailscale Serve 或绑定可信 VPN 地址，并用防火墙限制可访问的接口。",
-      "首次启动生成 0600 配置文件和持久化的 256 位 Token，可用 webmux status --json --reveal-token 查看。",
-      "传统直连使用 Token：HTTP 使用 Bearer 头，WebSocket 使用子协议。带 Origin 的请求必须同源或在允许列表中。WebMux 不记录终端输入输出，配置接口不返回 Token。",
-      "官方 Relay 校验所有者身份，用有时限的浏览器 Cookie 认证；写请求还检查 Origin 和 CSRF。它不替代本机恢复 Token，也不提供多用户隔离。",
-      "普通 HTTP 监听不提供公网 TLS。需要 HTTPS 时用 Tailscale Serve、官方 Relay 或受控反向代理，不要直接公开监听端口。",
-      "登记的 Git 仓库必须可信：Git 会执行仓库配置中的 hooks 与 filters。关闭会话会清理其进程树，但完全脱离终端会话的自守护进程可能不受控制。",
-      "只有最新发布版本会接收安全修复。",
+      ["访问密码（默认选项）", "至少 8 个字符，服务端以 Argon2id 哈希保存。可用于 localhost、局域网 IP 和手机。普通 HTTP 不加密；跨设备访问优先选择 HTTPS 或可信 VPN。"],
+      ["Passkey", "用设备的认证器创建。需要支持 WebAuthn 的浏览器，并在 localhost 或有效的 HTTPS 域名下使用。Passkey 绑定注册的域名；换域名时，在目标域名注册另一枚，或用已设置的密码登录。"],
+      ["仅本机免密进入", "只在回环监听、直连本机且未启用远程入口或强制认领码时可选。WebMux 检查回环来源、代理转发头和浏览器来源。需要 Tunnel 或 Tailscale 入口时，先在「设置 → 安全与登录」升级为密码或 Passkey；官方 Relay 则要求静态 Token。"],
     ]
   : [
-      "By default it listens on 127.0.0.1:7681 only. Switch to 0.0.0.0:7681 (or tick “allow LAN access” in the Windows tray) only when you need LAN access; for remote use prefer Tailscale Serve or a trusted VPN address, and restrict reachable interfaces with a firewall.",
-      "The first start creates a 0600 configuration file and a persistent 256-bit token; show it with webmux status --json --reveal-token.",
-      "Traditional token-authenticated connections use a Bearer header for HTTP and a subprotocol for WebSocket. Requests with an Origin must be same-origin or allowlisted. WebMux does not log terminal I/O or return the token in configuration responses.",
-      "Official Relay verifies the owner and authenticates the browser with a time-limited cookie. Writes also require Origin and CSRF checks. This neither replaces the local recovery token nor adds multi-user isolation.",
-      "The ordinary HTTP listener does not terminate public TLS. Use Tailscale Serve, official Relay or a controlled reverse proxy for HTTPS rather than publishing the listener.",
-      "Registered Git repositories must be trusted: Git runs hooks and filters from repository config. Closing a session cleans up its process tree, but daemons that fully detach from the session may escape it.",
-      "Only the latest release receives security fixes.",
+      ["Access password (preselected)", "Use at least 8 characters. The server stores an Argon2id hash. Passwords work on localhost, LAN IPs and phones. Plain HTTP is not encrypted; prefer HTTPS or a trusted VPN across devices."],
+      ["Passkey", "Create one with your device's authenticator. You need a WebAuthn-capable browser on localhost or a valid HTTPS hostname. A Passkey is tied to the hostname where it was registered. If you change hostnames, register another Passkey there or sign in with your password if you set one."],
+      ["Enter locally without password", "Available only on a loopback listener from a direct local connection, with no remote entry point or forced setup code. WebMux checks the loopback peer, proxy headers and browser origin. Before enabling Tunnel or Tailscale access, set a password or Passkey under Settings → Security & Login. Official Relay instead requires a static token."],
+    ];
+
+const model = zh
+  ? [
+      ["管理登录", "在「设置 → 安全与登录」可同时使用密码和 Passkey、添加或移除凭据、查看和撤销设备会话、管理一次性恢复码与命名 API 令牌。换域名也可使用 5 分钟一次性的设备配对码注册 Passkey。敏感变更需要用当前密码或 Passkey 再次验证。"],
+      ["直连接口", "密码和 Passkey 登录签发每个设备独立、可撤销的会话令牌。HTTP API 使用 Authorization: Bearer，WebSocket 使用 Bearer 或令牌子协议；URL 参数和普通 Cookie 不能为这些接口认证，端口转发 Cookie 也不能。终端、文件和仓库接口均受认证与来源校验保护。"],
+      ["本机状态", "凭据和会话保存在 <state_dir>/auth.json；文件无法读取或损坏时拒绝访问，不会退回免密。保护状态目录和本机账号，只在可信设备上登录。"],
+      ["Relay 登录", "公网入口不接受本机静态 Token 代替 GitHub 所有者登录。宿主只在固定 HTTPS 来源签发最长 12 小时的 Secure、HttpOnly 登录 Cookie，应用写操作还检查 Origin 和 CSRF。退出或撤销会切断相关访问，不会结束宿主的终端进程。"],
+    ]
+  : [
+      ["Manage sign-in", "Under Settings → Security & Login, use a password and Passkeys together, add or remove credentials, view and revoke device sessions, and manage one-time recovery codes and named API tokens. To register a Passkey on a new hostname, you can also use a one-time device pairing code that lasts five minutes. Sensitive changes require recent confirmation with your password or Passkey."],
+      ["Direct API access", "Password and Passkey sign-in issue revocable per-device session tokens. The HTTP API uses Authorization: Bearer; WebSocket accepts Bearer or a token subprotocol. URL parameters and ordinary cookies do not authenticate those interfaces, and neither does the port-forwarding cookie. Authentication and origin checks protect terminal, file and repository interfaces."],
+      ["Local state", "Credentials and sessions are stored in <state_dir>/auth.json. If the file is unreadable or corrupted, WebMux denies access instead of falling back to passwordless mode. Protect the state directory and service account, and sign in only on trusted devices."],
+      ["Relay sign-in", "The public entry point does not accept the local static token in place of the GitHub owner's sign-in. The host issues a Secure, HttpOnly browser cookie for the fixed HTTPS origin, lasting at most 12 hours. App writes also check Origin and CSRF. Signing out or revoking access closes the affected connections without ending the host's terminal processes."],
     ];
 ---
 
@@ -170,16 +174,50 @@ const model = zh
     <PageBreadcrumb lang={lang} items={[{ label: c.h1 }]} />
     <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">{c.h1}</h1>
     <p class="mt-4 max-w-2xl text-[17px] leading-[1.75] text-muted-foreground">{c.lead}</p>
-    <SecurityNote lang={lang} class="mt-8" />
-
-    <section class="mt-16" aria-labelledby="model">
-      <h2 id="model" class="text-[26px] font-bold sm:text-[30px]">{c.h2Model}</h2>
-      <ul class="mt-6 grid max-w-3xl list-disc gap-3 pl-5 text-base leading-[1.75]">
-        {model.map((line) => <li>{line}</li>)}
+    <section class="mt-12 max-w-3xl text-base leading-[1.75]" aria-labelledby="setup">
+      <h2 id="setup" class="text-[26px] font-bold sm:text-[30px]">{c.h2Setup}</h2>
+      {
+        zh ? (
+          <p class="mt-4">
+            新装 WebMux v0.21.2 默认监听 <code>127.0.0.1:7681</code>，配置保留 <code>token = ""</code>：不生成静态 Token，也不关闭认证。完成初始化前，业务接口不开放。在运行 WebMux 的电脑上直连 <code>http://localhost:7681</code>，即可在同一页设置登录方式，无需认领码；首次用 <code>127.0.0.1</code> 或 <code>[::1]</code> 访问会跳转到同端口的 <code>localhost</code>。
+          </p>
+        ) : (
+          <p class="mt-4">
+            On a fresh v0.21.2 install, WebMux listens on <code>127.0.0.1:7681</code> by default. The default config leaves <code>token = ""</code>: no static token is generated, and authentication is not disabled. App APIs stay locked until setup is complete. Open <code>http://localhost:7681</code> on the WebMux host to set up sign-in on one page without a setup code. First-time visits to <code>127.0.0.1</code> or <code>[::1]</code> redirect to <code>localhost</code> on the same port.
+          </p>
+        )
+      }
+      <ul class="mt-5 grid list-disc gap-3 pl-5">
+        {setupMethods.map(([label, detail]) => <li><strong>{label}{zh ? "：" : ": "}</strong>{detail}</li>)}
       </ul>
-      <p class="mt-6 text-base">
-        <a class="link" href="/docs/security/">{zh ? "阅读完整安全策略" : "Read the full security policy"}</a>{cn}
-      </p>
+      {
+        zh ? (
+          <>
+            <p class="mt-5">
+              <strong>远程或经反向代理初始化：</strong>在宿主上用运行 WebMux 的账号执行 <code>webmux auth setup</code>，把有效期为 30 分钟的一次性认领码填入实际访问地址的初始化页，再设置密码或 Passkey。非回环监听或启用 <code>--require-setup-code</code>（也可在 <code>[auth]</code> 节设置 <code>require_setup_code = true</code>）时，启动也会显示认领码和带 <code>#code=</code> 的初始化链接。建议共享主机启用此项，让本机初始化也必须认领。含码链接和认领码都应保密；网页读取片段后会从地址栏及当前历史记录中移除。
+            </p>
+            <p class="mt-4">
+              <strong>已有共享 Token：</strong>显式设置非空根级 <code>token</code> 或 <code>--token</code> 时，仍使用遗留共享 Token 登录，不会自动改用浏览器初始化。把静态 Token 和任何带 <code>#token=</code> 的链接当作密码保管。只有显式使用 <code>--insecure-no-auth</code> 才会关闭 TCP 认证，且只允许回环监听，不可同时启用 Cloudflare Tunnel 或 Tailscale Serve/Funnel；它不是「仅本机免密进入」。
+            </p>
+          </>
+        ) : (
+          <>
+            <p class="mt-5">
+              <strong>Setting up remotely or through a reverse proxy:</strong>{" "}On the host, run <code>webmux auth setup</code> as the WebMux service user. Enter the one-time code on the setup page at the address you intend to use, then set a password or Passkey. The code expires after 30 minutes. Startup also prints the code and a <code>#code=</code> setup link when listening beyond loopback or when <code>--require-setup-code</code> is enabled. On a shared host, use that flag or set <code>require_setup_code = true</code> under <code>[auth]</code> to require the code even for local setup. Keep the code and any link containing it private. The browser removes the fragment from the address bar and current history entry after reading it.
+            </p>
+            <p class="mt-4">
+              <strong>Already using a shared token?</strong>{" "}An explicit nonempty top-level <code>token</code> or <code>--token</code> keeps legacy shared-token sign-in instead of switching to browser setup. Treat the token and any link containing <code>#token=</code> like a password. Only the explicit <code>--insecure-no-auth</code> flag disables TCP authentication. It requires a loopback listener and cannot be combined with Cloudflare Tunnel or Tailscale Serve/Funnel. It is not the same as “Enter locally without password.”
+            </p>
+          </>
+        )
+      }
+    </section>
+
+    <section class="mt-12 max-w-3xl text-base leading-[1.75]" aria-labelledby="model">
+      <h2 id="model" class="text-[26px] font-bold sm:text-[30px]">{c.h2Model}</h2>
+      <ul class="mt-5 grid list-disc gap-3 pl-5">
+        {model.map(([label, detail]) => <li><strong>{label}{zh ? "：" : ": "}</strong>{detail}</li>)}
+      </ul>
     </section>
   </div>
 
@@ -204,8 +242,8 @@ const model = zh
                   <p class="m-0"><code>{tp.listen}</code></p>
                 </div>
                 <div>
-                  <h4 class="font-bold">{c.token}</h4>
-                  <p class="m-0 text-muted-foreground">{tp.token}</p>
+                  <h4 class="font-bold">{c.auth}</h4>
+                  <p class="m-0 text-muted-foreground">{tp.auth}</p>
                 </div>
                 <div>
                   <h4 class="font-bold">{c.dont}</h4>
@@ -234,13 +272,13 @@ const model = zh
         <p class="mt-4 max-w-2xl text-base leading-[1.75]">
           请<strong>不要</strong>通过公开 Issue 报告安全漏洞。请使用 GitHub 的{" "}
           <a class="link" href={`${REPO_URL}/security/advisories/new`}>私密漏洞报告</a>，并提供受影响的版本与平台、复现步骤或概念验证、可能的影响范围。详见{" "}
-          <a class="link" href="/docs/security/#报告漏洞">安全策略 · 报告漏洞</a>。
+          <a class="link" href="/docs/security/#报告漏洞">安全策略 · 报告漏洞</a>。只有最新发布版本会接收安全修复。
         </p>
       ) : (
         <p class="mt-4 max-w-2xl text-base leading-[1.75]">
           Please do <strong>not</strong> report vulnerabilities in public issues. Use GitHub's{" "}
           <a class="link" href={`${REPO_URL}/security/advisories/new`}>private vulnerability reporting</a> and include the affected version and platform, steps to reproduce or a proof of concept, and the possible impact. See{" "}
-          <a class="link" href="/docs/security/#报告漏洞">security policy · reporting</a> (Chinese).
+          <a class="link" href="/docs/security/#报告漏洞">security policy · reporting</a> (Chinese). Only the latest release receives security fixes.
         </p>
       )
     }

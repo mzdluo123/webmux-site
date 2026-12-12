@@ -36,8 +36,8 @@ const PAGES = {
     en: ["Changelog", "What changed in each release"],
   },
   windows: {
-    "zh-cn": ["Windows（WSL）", "托盘、安装程序与控制台客户端"],
-    en: ["Windows (WSL)", "Tray, installer and console client"],
+    "zh-cn": ["Windows", "原生运行，也可切换到 WSL 2"],
+    en: ["Windows", "Run natively or switch to WSL 2"],
   },
   agents: {
     "zh-cn": ["支持的 CLI agent", "预置启动配置与混合会话兼容矩阵"],

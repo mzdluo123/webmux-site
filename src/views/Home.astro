@@ -32,10 +32,10 @@ const c = zh
   ? {
       title: "WebMux：在浏览器里持续运行的终端，远程遥控 Claude Code 与 Codex",
       description:
-        "WebMux 把终端会话放在服务端：电脑上开工，手机上接着回答 agent 的问题，回到电脑审阅 Diff。单二进制，支持 Linux、macOS 与 Windows（WSL 2），MIT 开源。",
+        "WebMux 把终端会话放在服务端：电脑上开工，手机上接着回答 agent 的问题，回到电脑审阅 Diff。单二进制，支持 Linux、macOS 与 Windows，MIT 开源。",
       h1: ["让 agent 在服务器上一直跑，", "你在任何设备上随时接管。"],
-      sub: "WebMux 是一个在浏览器里持续运行的终端，为远程遥控 Claude Code、Codex 等 CLI agent 而生。会话放在服务端；浏览器、手机和本机终端只是“附着”上去。",
-      meta: "Linux、macOS、Windows（WSL 2）· MIT",
+      sub: "用自己的电脑或服务器运行 Claude Code、Codex 等命令行工具。在浏览器里开工，关掉标签页也不打断任务；手机上回答问题，回到电脑审阅改动。",
+      meta: "Linux、macOS、Windows · MIT",
       story: [
         {
           eyebrow: "01 / 电脑上开工",
@@ -52,7 +52,7 @@ const c = zh
         {
           eyebrow: "03 / 回到电脑审阅",
           title: "到了公司打开浏览器，改动的 Diff 已经摆在终端旁边。",
-          body: "审完在同一个终端里接着干，一键把 路径:行号 发给 agent。这一路是同一个进程，一行输出都不会丢。",
+          body: "审完在同一个终端里接着干，一键把 路径:行号 发给 agent。不用另开会话，也不用再向 agent 解释上下文。",
           doc: { href: "/docs/usage/code/", label: "代码工作区" },
         },
       ],
@@ -65,7 +65,7 @@ const c = zh
         ["TUI ↔ 聊天一键切换", "同一段对话，电脑上用 TUI，手机上用聊天视图，历史完整保留。", "/docs/hybrid-sessions/"],
         ["它在等你时会告诉你", "识别 agent 的提问与授权请求：总览标记、标签页提示、锁屏推送。", "/docs/deployment/pwa-and-push/"],
         ["写代码的工作台", "分屏、草稿模式、资源管理器与 Diff、多格式预览、Git worktree、终端里显示图片。", "/docs/usage/terminal/"],
-        ["轻到可以忘了它", "单二进制、空闲约 13 MB 内存，无需 root、tmux 或数据库；Windows 经 WSL 2 一等支持。", "/docs/overview/"],
+        ["Windows 原生运行", "不用先安装 WSL。项目分布在两个环境时，可以在同一工作台切换 Windows 和 WSL 2。", l("/windows/")],
       ],
       stats: [
         [`${size} MB`, "单个二进制，前端已内嵌"],
@@ -83,7 +83,7 @@ const c = zh
       howProcs: { title: "真实进程", items: ["Claude Code、Codex、omp…", "Shell 与脚本", "pnpm dev 等开发服务器"] },
       howLinkA: "VPN / 官方 Relay / 受控隧道",
       howLinkB: "原样 PTY 字节",
-      howNote: "锁屏、换网不影响服务器上的终端会话。手机可经可信 VPN 直连；也可在 WebMux 设置中用 GitHub 配对主机，确认风险并启用官方 Relay，再到控制台打开自己的在线主机。",
+      howNote: "锁屏、换网不会结束服务器上的会话。手机访问优先用可信 VPN。官方 Relay 需要至少 43 个字符的静态 Token，并须用 GitHub 配对主机、确认风险和开启公网访问。",
       howDoc: "架构设计",
       webdevEyebrow: "远程 Web 开发",
       webdevTitle: "代码在服务器上跑，页面在你的浏览器里看。",
@@ -125,7 +125,7 @@ const c = zh
       installBtn: "下载与安装",
       platforms: [
         ["Linux / macOS", "安装脚本使用本机可用的验签工具验证发布清单，再按清单核对二进制的 SHA-256，通过后装到 ~/.local/bin，不需要 sudo。无验签工具时，默认只信任 GitHub 官方来源的清单。"],
-        ["Windows（WSL 2）", "运行安装程序即可：自带托盘与同架构的 Linux 服务端，在托盘菜单里一键装进 WSL；安装托盘不需要管理员权限。"],
+        ["Windows", "安装版可直接运行原生服务。只有想使用 Linux 环境时才需要 WSL 2。"],
         ["正式版与开发版", "默认安装最新正式版；也可切换到开发版通道，并开启自动更新（deb / rpm 与 Windows 安装版托盘）。"],
       ],
       compareTitle: "和你现在用的方案比",
@@ -138,10 +138,10 @@ const c = zh
   : {
       title: "WebMux: a persistent web terminal for Claude Code and Codex",
       description:
-        "WebMux keeps terminal sessions on your server: start an agent at your desk, answer its questions from your phone, review the diff back at your computer. One binary, Linux, macOS and Windows (WSL 2), MIT.",
+        "WebMux keeps terminal sessions on your server: start an agent at your desk, answer its questions from your phone, review the diff back at your computer. One binary, Linux, macOS and Windows, MIT.",
       h1: ["Your agents keep running on the server.", "Pick them up from any device."],
-      sub: "WebMux is a terminal that keeps running in the browser, built for driving CLI agents such as Claude Code and Codex from anywhere. Sessions live on the server; browsers, phones and local terminals just attach.",
-      meta: "Linux, macOS, Windows (WSL 2) · MIT",
+      sub: "Run Claude Code, Codex and other CLI tools on your own computer or server. Close the tab without stopping the job, answer questions on your phone and review changes back at your desk.",
+      meta: "Linux, macOS, Windows · MIT",
       story: [
         {
           eyebrow: "01 / Start at your desk",
@@ -158,7 +158,7 @@ const c = zh
         {
           eyebrow: "03 / Review back at your computer",
           title: "At the office, the diff is already waiting next to the terminal.",
-          body: "Review it and keep going in the same terminal; send path:line to the agent in one click. It is the same process all the way, and not a line of output is lost.",
+          body: "Review it and keep going in the same terminal; send path:line to the agent in one click. No new session or recap needed.",
           doc: { href: "/docs/usage/code/", label: "the code workspace (Chinese docs)" },
         },
       ],
@@ -171,7 +171,7 @@ const c = zh
         ["TUI ↔ chat in one tap", "One conversation: TUI on the desktop, chat view on the phone, full history kept.", "/docs/hybrid-sessions/"],
         ["It tells you when it’s waiting", "Questions and permission requests are detected: overview badges, tab hints, lock-screen push.", "/docs/deployment/pwa-and-push/"],
         ["A workbench for code", "Splits, drafts, file explorer and diffs, multi-format preview, Git worktrees, images in the terminal.", "/docs/usage/terminal/"],
-        ["Light enough to forget", "One binary, about 13 MB of memory when idle, no root, tmux or database; first-class on Windows via WSL 2.", "/docs/overview/"],
+        ["Native Windows support", "Start without WSL. If you work in both environments, switch between Windows and WSL 2 in the same workbench.", l("/windows/")],
       ],
       stats: [
         [`${size} MB`, "one binary, frontend included"],
@@ -189,7 +189,7 @@ const c = zh
       howProcs: { title: "Real processes", items: ["Claude Code, Codex, omp…", "Shells and scripts", "Dev servers such as pnpm dev"] },
       howLinkA: "VPN / official Relay / controlled tunnel",
       howLinkB: "raw PTY bytes",
-      howNote: "Locking the phone or switching networks leaves the terminal running. Connect over a trusted VPN, or pair the host with GitHub in WebMux settings, confirm the risk and enable the official Relay. Then open your online host from the console.",
+      howNote: "Locking your phone or switching networks leaves the session running. Prefer a trusted VPN. Official Relay requires a static token of at least 43 characters, GitHub pairing and explicit approval for public access.",
       howDoc: "Architecture (Chinese)",
       webdevEyebrow: "Remote web development",
       webdevTitle: "The code runs on the server; the page opens in your browser.",
@@ -231,7 +231,7 @@ const c = zh
       installBtn: "Download and install",
       platforms: [
         ["Linux / macOS", "The script uses an available verifier to authenticate the release manifest, checks the binary’s SHA-256, then installs to ~/.local/bin without sudo. Without a verifier it trusts only the official GitHub manifest by default."],
-        ["Windows (WSL 2)", "Run the installer: it brings the tray app and the matching Linux server, which the tray installs into WSL in one click. No administrator rights are needed to install the tray."],
+        ["Windows", "The installer runs WebMux natively. You only need WSL 2 for a Linux environment."],
         ["Stable and dev builds", "The latest stable release by default; switch to the dev channel when you want it, and turn on auto-update (deb / rpm and the installed Windows tray)."],
       ],
       compareTitle: "Compared with what you use today",
@@ -271,8 +271,9 @@ const howCols = [c.howDevices, c.howServer, c.howProcs] as const;
     </h1>
     <p class="mt-6 mb-0 max-w-[640px] text-[17px] leading-[1.65] text-muted-foreground sm:text-xl">{c.sub}</p>
     <div class="mt-8 flex max-w-[640px] flex-col gap-3">
-      <div>
+      <div class="flex flex-wrap items-center gap-5">
         <Button href={l("/download/")} size="lg" class="wm-control h-12 px-6 text-base font-semibold">{c.installBtn}</Button>
+        <a class="link inline-flex items-center gap-1 text-[15px]" href="#new">{c.newTitle}<TablerIcon icon={IconArrowRight} class="size-4" /></a>
       </div>
       <p class="m-0 text-sm text-muted-foreground">
         {latest ? <a class="link text-muted-foreground" href={l("/changelog/")}>{latest.tag}</a> : t.versionUnavailable} · {c.meta}
@@ -437,12 +438,13 @@ const howCols = [c.howDevices, c.howServer, c.howProcs] as const;
   </section>
 
   <!-- 3c. What's new -->
-  <section class="container-site py-16 sm:py-24" aria-labelledby="new-title">
+  <section id="new" class="scroll-mt-20 container-site py-16 sm:py-24" aria-labelledby="new-title">
     <h2 id="new-title" class="m-0 text-[26px] leading-[1.25] font-bold sm:text-[34px]">{c.newTitle}</h2>
     <ul class="m-0 mt-8 grid list-none gap-x-8 gap-y-7 p-0 md:grid-cols-3">
       {
         news.map((f) => (
           <li>
+            <p class="m-0 mb-2 font-mono text-[13px] text-primary">{f.since}</p>
             <h3 class="m-0 text-[17px] font-semibold">
               <a href={f.href} class="text-foreground no-underline hover:underline underline-offset-[3px]">{f.title}</a>
             </h3>

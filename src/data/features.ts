@@ -39,44 +39,40 @@ export function recent(lang: Lang) {
   const zh = lang === "zh-cn";
   return [
     {
-      title: zh ? "先处理等你回复的会话" : "Answer the sessions waiting on you",
+      title: zh ? "在浏览器里完成首次设置" : "Set up access in your browser",
       body: zh
-        ? "打开工作台，「待我处理」会列出提问、授权请求和错误。点行尾的「预览」看最近输出，再进入需要回复的会话；仍在运行的任务列在下方。"
-        : "Open the workbench. “Needs attention” lists questions, approval requests and errors. Preview the latest output, then open the session that needs a reply. Work in progress stays below.",
-      href: "/docs/usage/sessions/#会话队列",
-      since: "v0.18.0",
-      shot: workbenchShot(lang),
-    },
-    {
-      title: zh
-        ? "从本地项目或 GitHub 仓库开工"
-        : "Start from a local project or GitHub repository",
-      body: zh
-        ? "点「新建会话」，先选项目。可以打开服务器上的普通文件夹，不必初始化 Git；也可以用服务器已登录的 gh 搜索并克隆 GitHub 仓库。Git 项目再选工作树，最后选择要运行的 agent 或 Shell。"
-        : "In “New session”, choose the project first. Open a folder on the server without setting up Git, or use the server’s signed-in gh CLI to find and clone a GitHub repository. For Git projects, choose a worktree, then launch your agent or shell.",
-      href: "/docs/usage/sessions/#新建会话",
-      since: "v0.17.1",
+        ? "启动后在本机打开 http://localhost:7681，设置访问密码或创建 Passkey。只在个人电脑上使用？可选「仅本机免密进入」，日后再到「安全与登录」开启保护。远程或代理访问仍需一次性认领码。"
+        : "Open http://localhost:7681 on the host. Set a password, create a Passkey or choose local-only mode on a private computer. Add protection later under Security & sign-in. Remote or proxied setup still needs a one-time code.",
+      href: zh ? "/security/" : "/en/security/",
+      since: "v0.21.2",
+      // Upstream PR #907, 84eb0d468db6ce9b8ac5dd73bbf17c6cf8085a92, after-desktop-{light,dark}.png.
       shot: {
-        name: "project-picker/desktop-light-projects.png",
-        dark: "project-picker/desktop-dark-projects.png",
+        name: "setup/desktop-light.png",
+        dark: "setup/desktop-dark.png",
         alt: zh
-          ? "新建会话的项目列表，可按名称或路径搜索服务器上的项目。"
-          : "The New session project list, with a field to search server projects by name or path.",
+          ? "首次设置：访问密码、Passkey 和仅在本机使用"
+          : "Setup with password, Passkey and local-only options",
       },
     },
     {
-      title: zh ? "换一个 agent 接着做" : "Hand the task to another agent",
+      title: zh ? "把稍后要处理的会话标为未读" : "Mark a session unread for later",
       body: zh
-        ? "在会话菜单选「更换 Agent…」，指定目标聊天，写下接下来要做的事。发送前可以查阅原文、修改任务并重新生成预览。目标 agent 收到的是这份上下文；它不会接管原进程，这与同一会话切换 TUI 和聊天视图不同。"
-        : "Choose “Switch agent…” in the session menu, pick a target chat and describe what to do next. Inspect the source history, edit the task and regenerate the preview before sending. The target gets that context, not the running process. Switching between TUI and chat keeps you in the same session instead.",
-      href: "/docs/hybrid-sessions/handoff/",
-      since: "v0.15.0",
+        ? "在手机上看了 agent 的回复，想回电脑再处理？点会话菜单里的「标记为未读」。已读状态会在设备间同步，回到电脑筛选未读会话就能找到它。"
+        : "Read a reply on your phone but need your keyboard to act on it? Choose “Mark as unread” in the session menu. Read status syncs across devices, so filter for unread sessions at your desk.",
+      href: "/docs/usage/sessions/#会话队列",
+      since: "v0.21.0",
+      shot: workbenchShot(lang),
+    },
+    {
+      title: zh ? "重启服务，终端继续跑" : "Restart WebMux without losing your shell",
+      body: zh
+        ? "Linux、macOS 和 WSL 2 上，普通终端默认由独立进程托管。升级并重启 WebMux 后会自动接回。原生 Windows、进程内模式和整机重启不在此列。"
+        : "On Linux, macOS and WSL 2, ordinary terminals run in separate processes by default. WebMux reconnects after an upgrade or service restart. This excludes native Windows, in-process mode and host reboots.",
+      href: zh ? "/faq/#sessions-after-restart" : "/en/faq/#sessions-after-restart",
+      since: "v0.21.0",
       shot: {
-        name: "handoff/snapcompact-after-desktop-light.png",
-        dark: "handoff/snapcompact-after-desktop-dark.png",
-        alt: zh
-          ? "交接预览显示归档页和当前任务，底部标明发送成功。"
-          : "The handoff screen shows an archive page, the current task and a successful delivery.",
+        name: "desktop-terminal.png",
+        alt: zh ? "工作台中的 Shell 终端" : "Shell in the workbench",
       },
     },
   ];
@@ -193,7 +189,12 @@ export function groups(lang: Lang): FeatureGroup[] {
               href: "/docs/usage/worktrees/",
             },
             {
-              title: "Diff 审阅",
+              title: "Git 工作台",
+              body: "从代码面板点「在 Git 中查看」，对照任务起点审阅全部改动，按代码块暂存、提交，推送前核对提交列表。",
+              href: "/docs/usage/git-workbench/",
+            },
+            {
+              title: "逐行审阅 Diff",
               body: "未暂存、已暂存与未跟踪分组；并排 / 统一视图随宽度切换，支持查找、展开上下文与图片 Diff。",
               href: "/docs/usage/code/",
             },
@@ -250,9 +251,9 @@ export function groups(lang: Lang): FeatureGroup[] {
               href: "/docs/usage/sessions/#跨设备偏好",
             },
             {
-              title: "Windows（WSL 2）",
-              body: "托盘程序安装、升级、监控 WSL 中的服务；webmux.exe 在 PowerShell 里 run / attach 会话。",
-              href: "/docs/deployment/windows-wsl/",
+              title: "Windows 原生与 WSL 2",
+              body: "安装版无需 WSL 即可启动。启用 WSL 主机后，可通过同一入口切换两个环境，分别查看会话与工作区。",
+              href: "/windows/",
             },
           ],
         },
@@ -272,7 +273,7 @@ export function groups(lang: Lang): FeatureGroup[] {
             },
             {
               title: "官方 Relay",
-              body: "不方便加入同一 VPN 时，可用 GitHub 配对主机并显式开启固定 HTTPS 入口。WSS 属于核心，不需额外功能；Relay 终止 TLS，需信任运营者。",
+              body: "需配置至少 43 个字符的静态 Token，用 GitHub 配对并开启固定 HTTPS 入口。Relay 终止 TLS，需信任运营者。",
               href: "/docs/deployment/remote-access/#官方-relay",
             },
             {
@@ -287,8 +288,8 @@ export function groups(lang: Lang): FeatureGroup[] {
             },
             {
               title: "安全默认值",
-              body: "默认只监听 127.0.0.1:7681，首次启动生成 256 位 Token，Origin 检查保护 API 与 WebSocket。",
-              href: "/docs/security/",
+              body: "默认只监听 127.0.0.1:7681。本机直连可设置密码、Passkey 或仅本机模式，远程初始化需要一次性认领码。",
+              href: "/security/",
             },
             {
               title: "更新通道",
@@ -406,6 +407,11 @@ export function groups(lang: Lang): FeatureGroup[] {
               href: "/docs/usage/worktrees/",
             },
             {
+              title: "Git workbench",
+              body: "Open Git from the code panel, review changes since the task began, stage individual hunks, commit and check the outgoing commits before pushing.",
+              href: "/docs/usage/git-workbench/",
+            },
+            {
               title: "Diff review",
               body: "Unstaged, staged and untracked groups; split or unified by width, with find, context expansion and image diffs.",
               href: "/docs/usage/code/",
@@ -463,8 +469,8 @@ export function groups(lang: Lang): FeatureGroup[] {
               href: "/docs/usage/sessions/#跨设备偏好",
             },
             {
-              title: "Windows (WSL 2)",
-              body: "A tray app installs, upgrades and monitors the server in WSL; webmux.exe runs and attaches sessions from PowerShell.",
+              title: "Native Windows and WSL 2",
+              body: "Start without WSL. Enable a WSL host to switch between both environments and their separate sessions and workspaces at one address.",
               href: "/en/windows/",
             },
           ],
@@ -485,7 +491,7 @@ export function groups(lang: Lang): FeatureGroup[] {
             },
             {
               title: "Official Relay",
-              body: "Without a shared VPN, pair the host with GitHub and explicitly enable its fixed HTTPS entry. WSS is built in; the Relay terminates TLS, so you must trust its operator.",
+              body: "Requires a static token of at least 43 characters. Pair with GitHub and enable the fixed HTTPS entry. Relay terminates TLS, so you must trust its operator.",
               href: "/docs/deployment/remote-access/#官方-relay",
             },
             {
@@ -500,7 +506,7 @@ export function groups(lang: Lang): FeatureGroup[] {
             },
             {
               title: "Safe defaults",
-              body: "Listens on 127.0.0.1:7681 only, generates a 256-bit token on first start, and checks Origin on the API and WebSockets.",
+              body: "Listens only on 127.0.0.1:7681 by default. Choose a password, Passkey or local-only mode on the host. Remote setup requires a one-time code.",
               href: "/en/security/",
             },
             {
