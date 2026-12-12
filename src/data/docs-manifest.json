@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.21.1",
-  "commit": "e3df8c7a4d1090caf3c05d2d306f138b315f869a",
-  "latestRelease": "v0.21.1",
+  "ref": "v0.21.2",
+  "commit": "f3fa44729331c96c66b2de47698812eb8d47e7d5",
+  "latestRelease": "v0.21.2",
   "fallbackToMain": false,
   "docs": [
     {
@@ -465,7 +465,7 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "2bd586aecf922c181d354012d62b1c68787697e7251c4149d119cd787dc564a9"
+      "sha256": "515f665f7f62069c433868708182709bdaea7b5ce519011778b7168a6a9c4ed9"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
@@ -1136,6 +1136,7 @@
     "internal/api/host.go": "blob",
     "internal/api/local.go": "blob",
     "internal/api/local_test.go": "blob",
+    "internal/api/loopback.go": "blob",
     "internal/api/p2p_test.go": "blob",
     "internal/api/project_github_test.go": "blob",
     "internal/api/project_test.go": "blob",
@@ -1168,6 +1169,7 @@
     "internal/attach": "tree",
     "internal/attach/attach.go": "blob",
     "internal/attach/probe.go": "blob",
+    "internal/auth/password.go": "blob",
     "internal/auth/service.go": "blob",
     "internal/auth/webauthn.go": "blob",
     "internal/builtin/catalog.go": "blob",
@@ -1860,10 +1862,10 @@
     "web/src/lib/locale.ts": "blob",
     "web/src/pages/ForwardAuth.svelte": "blob",
     "web/src/pages/GitWorkbench.svelte": "blob",
-    "web/src/pages/OnboardingPage.svelte": "blob",
     "web/src/pages/PairDevicePage.svelte": "blob",
     "web/src/pages/SessionList.svelte": "blob",
     "web/src/pages/Settings.svelte": "blob",
+    "web/src/pages/SetupPage.svelte": "blob",
     "web/src/pages/TailscaleSettingsPage.svelte": "blob",
     "web/src/pages/Terminal.svelte": "blob",
     "web/src/pages/TunnelSettingsPage.svelte": "blob",
