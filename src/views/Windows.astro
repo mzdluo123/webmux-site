@@ -3,6 +3,7 @@ import { Button } from "$lib/components/ui/button/index.js";
 import CommandBox from "$lib/components/site/CommandBox.svelte";
 import PageBreadcrumb from "../components/PageBreadcrumb.astro";
 import SecurityNote from "../components/SecurityNote.astro";
+import Shot from "../components/Shot.astro";
 import Base from "../layouts/Base.astro";
 import { localize, UI, type Lang } from "../lib/i18n";
 import { STABLE_RELEASE_KEY } from "../lib/install";
@@ -231,6 +232,7 @@ const body = "text-[16px] leading-[1.75]";
   <section id="wsl" class="container-site py-16 sm:py-24" aria-labelledby="wsl-title">
     <h2 id="wsl-title" class={h2}>{c.wslTitle}</h2>
     <p class:list={["mt-5 mb-0 max-w-[760px]", body]}>{c.wslLead}</p>
+    <Shot class="mt-6 max-w-[850px]" name="showcase/hosts-light.png" dark="showcase/hosts-dark.png" alt={zh ? "侧栏顶部可切换 WSL 与 Windows 主机，当前在 WSL 终端查看接口响应" : "Windows and WSL host switcher above the sidebar, with an API response in the WSL terminal"} sizes="(max-width: 900px) 100vw, 850px" />
     <div class="mt-8 grid gap-10 md:grid-cols-2">
       <div>
         <h3 class={h3}>{c.companionTitle}</h3>

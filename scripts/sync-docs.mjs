@@ -206,7 +206,8 @@ export async function syncDocs(repo, source) {
 
   const manifestImages = [];
   for (const img of [...images.keys()].sort()) {
-    const buf = readFile(repo, source.rev, img);
+    const productShot = /^docs\/images\/(?:desktop|mobile)-[^/]+\.png$/.test(img);
+    const buf = readFile(repo, productShot ? source.screenshotCommit : source.rev, img);
     const dest = `public${imageUrlFor(img)}`;
     let data = buf;
     if (/\.(png|jpe?g)$/i.test(img)) {
@@ -237,6 +238,7 @@ export async function syncDocs(repo, source) {
         repo: "mzdluo123/webmux",
         ref: source.ref,
         commit: source.commit,
+        screenshotCommit: source.screenshotCommit,
         latestRelease: source.release,
         fallbackToMain: source.fallback,
         docs: manifestDocs,

@@ -1,6 +1,7 @@
 ---
 // Authentication and exposure rules follow the v0.21.2 implementation.
 import PageBreadcrumb from "../components/PageBreadcrumb.astro";
+import Shot from "../components/Shot.astro";
 import Base from "../layouts/Base.astro";
 import * as Card from "$lib/components/ui/card/index.js";
 import { Badge } from "$lib/components/ui/badge/index.js";
@@ -215,6 +216,7 @@ const model = zh
 
     <section class="mt-12 max-w-3xl text-base leading-[1.75]" aria-labelledby="model">
       <h2 id="model" class="text-[26px] font-bold sm:text-[30px]">{c.h2Model}</h2>
+      <Shot class="mt-5" name="showcase/security-light.png" dark="showcase/security-dark.png" alt={zh ? "安全与登录：管理 Passkey、已登录设备和恢复码" : "Security and sign-in settings for Passkeys, signed-in devices and recovery codes"} sizes="(max-width: 820px) 100vw, 768px" />
       <ul class="mt-5 grid list-disc gap-3 pl-5">
         {model.map(([label, detail]) => <li><strong>{label}{zh ? "：" : ": "}</strong>{detail}</li>)}
       </ul>

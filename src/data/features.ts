@@ -22,12 +22,10 @@ export interface FeatureGroup {
   items: Feature[];
 }
 
-// The session home images come from upstream PR #694's evidence commit
-// 82503078788c0d6deb9a9519f4f7cda0938af0ff (sidebar-group-padding-conversation-desktop-{light,dark}.png).
 export function workbenchShot(lang: Lang) {
   return {
-    name: "workbench/desktop-light.png",
-    dark: "workbench/desktop-dark.png",
+    name: "showcase/workbench-light.png",
+    dark: "showcase/workbench-dark.png",
     alt:
       lang === "zh-cn"
         ? "工作台会话主页：「待我处理」列在进行中的会话上方。"
@@ -61,7 +59,13 @@ export function recent(lang: Lang) {
         : "Read a reply on your phone but need your keyboard to act on it? Choose “Mark as unread” in the session menu. Read status syncs across devices, so filter for unread sessions at your desk.",
       href: "/docs/usage/sessions/#会话队列",
       since: "v0.21.0",
-      shot: workbenchShot(lang),
+      shot: {
+        name: "showcase/unread-light.png",
+        dark: "showcase/unread-dark.png",
+        alt: zh
+          ? "筛选未读会话，在行尾菜单标记为已读"
+          : "Unread sessions with the Mark as read action open",
+      },
     },
     {
       title: zh ? "重启服务，终端继续跑" : "Restart WebMux without losing your shell",

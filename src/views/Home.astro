@@ -12,7 +12,7 @@ import TablerIcon from "../components/TablerIcon.astro";
 import { AGENTS, HYBRID_NAMES, agentIcon } from "../data/agents";
 import { useCases } from "../data/use-cases";
 import { recent, workbenchShot } from "../data/features";
-import PortForwardIllo from "../components/PortForwardIllo.astro";
+import PortForwardShot from "../components/PortForwardShot.astro";
 import { homeFaq } from "../data/faq";
 import { localize, UI, type Lang } from "../lib/i18n";
 import { softwareApplication } from "../lib/install";
@@ -405,7 +405,7 @@ const howCols = [c.howDevices, c.howServer, c.howProcs] as const;
         </p>
       </div>
       <div class="min-w-0 md:col-span-6">
-        <PortForwardIllo lang={lang} />
+        <PortForwardShot lang={lang} />
       </div>
     </div>
   </section>

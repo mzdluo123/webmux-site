@@ -50,11 +50,11 @@ const c = zh
       install: "Download and install",
     };
 const list = groups(lang);
-const shots: Record<string, { name: string; dark?: string }> = {
+const shots: Record<string, { name: string; dark?: string; alt?: string }> = {
   sessions: { name: "terminal-splits/after-desktop-light.jpg", dark: "terminal-splits/after-desktop-dark.jpg" },
-  agents: { name: "desktop-chat.png" },
-  code: { name: "file-explorer/after-desktop-light.png", dark: "file-explorer/after-desktop-dark.png" },
-  devices: { name: "mobile-terminal.png" },
+  agents: { name: "showcase/handoff-light.png", dark: "showcase/handoff-dark.png", alt: zh ? "交接给 Codex CLI 前，预览旧对话和下一步任务" : "Preview of the conversation and next task before handoff to Codex CLI" },
+  code: { name: "showcase/git-light.png", dark: "showcase/git-dark.png", alt: zh ? "Git 工作台：按代码块暂存修改并预览提交" : "Git workbench with staged hunks and a commit preview" },
+  devices: { name: "showcase/mobile-light.png", dark: "showcase/mobile-dark.png", alt: zh ? "手机工作台中的未读会话和待处理问题" : "Unread sessions and pending questions on the mobile workbench" },
 };
 ---
 
@@ -102,8 +102,8 @@ const shots: Record<string, { name: string; dark?: string }> = {
           <div class="md:col-span-4">
             <h2 id={`${g.id}-title`} class="m-0 text-[26px] leading-[1.25] font-bold sm:text-[30px]">{g.title}</h2>
             {shots[g.id] && (
-              <div class:list={["mt-6", shots[g.id].name.startsWith("mobile-") && "max-w-[260px]"]}>
-                <Shot name={shots[g.id].name} dark={shots[g.id].dark} sizes="(max-width: 768px) 100vw, 340px" widths={[340, 680]} />
+              <div class:list={["mt-6", g.id === "devices" && "max-w-[260px]"]}>
+                <Shot {...shots[g.id]} sizes="(max-width: 768px) 100vw, 340px" widths={[340, 680]} />
               </div>
             )}
           </div>

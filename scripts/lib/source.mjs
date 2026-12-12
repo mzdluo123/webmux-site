@@ -67,6 +67,17 @@ function hasPath(repo, rev, file) {
   }
 }
 
+// Releases before webmux#910 ship the old UI. Keep the docs on their release tag
+// while sourcing product screenshots and their README captions from one snapshot.
+export function screenshotCommit(repo, commit) {
+  if (hasPath(repo, commit, "docs/images/showcase/workbench-light.png")) return commit;
+  const snapshot = "94219b79ac7d48c64d46450e171d7265d98c457f";
+  if (!hasPath(repo, snapshot, "docs/images/showcase/workbench-light.png")) {
+    git(repo, ["fetch", "--no-tags", "--filter=blob:none", `${REPO_URL}.git`, snapshot]);
+  }
+  return snapshot;
+}
+
 function revFor(repo, ref) {
   // In a local working clone `main` may lag behind; prefer the remote-tracking branch.
   for (const candidate of [

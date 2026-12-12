@@ -87,20 +87,30 @@ export async function syncAssets(repo, source) {
   }
   for (const [from, to] of Object.entries(LICENSES)) add(from, to);
 
-  const alts = readmeAlts(readFile(repo, source.rev, "README.md").toString("utf8"));
+  const capture = (file) => readFile(repo, source.screenshotCommit, file);
+  const alts = readmeAlts(capture("README.md").toString("utf8"));
   const screenshots = {};
   for (const name of SCREENSHOTS) {
     const from = `docs/images/${name}`;
-    if (!files.has(from)) throw new Error(`screenshot ${from} missing at ${source.ref}`);
-    add(from, `src/assets/screenshots/${name}`);
+    add(from, `src/assets/screenshots/${name}`, capture(from));
     if (!alts[name]) throw new Error(`README has no alt text for ${from}`);
     screenshots[name] = alts[name];
   }
-  for (const theme of ["light", "dark"]) {
-    const project = `project-picker/desktop-${theme}-projects.png`;
-    const handoff = `handoff/snapcompact-after-desktop-${theme}.png`;
-    add(`web/test/evidence/${project}`, `src/assets/screenshots/${project}`);
-    add(`docs/images/${handoff}`, `src/assets/screenshots/${handoff}`);
+  for (const scene of [
+    "forward",
+    "git",
+    "handoff",
+    "hosts",
+    "mobile",
+    "security",
+    "unread",
+    "workbench",
+  ]) {
+    for (const theme of ["light", "dark"]) {
+      const name = `showcase/${scene}-${theme}.png`;
+      const from = `docs/images/${name}`;
+      add(from, `src/assets/screenshots/${name}`, capture(from));
+    }
   }
 
   const agentIcons = [...files]
@@ -112,7 +122,7 @@ export async function syncAssets(repo, source) {
   out.set("src/data/screenshots.json", `${JSON.stringify(screenshots, null, 2)}\n`);
   out.set(
     "src/data/assets-manifest.json",
-    `${JSON.stringify({ repo: "mzdluo123/webmux", ref: source.ref, commit: source.commit, files: manifest }, null, 2)}\n`,
+    `${JSON.stringify({ repo: "mzdluo123/webmux", ref: source.ref, commit: source.commit, screenshotCommit: source.screenshotCommit, files: manifest }, null, 2)}\n`,
   );
   return out;
 }

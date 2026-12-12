@@ -2,6 +2,7 @@
   "repo": "mzdluo123/webmux",
   "ref": "v0.21.2",
   "commit": "f3fa44729331c96c66b2de47698812eb8d47e7d5",
+  "screenshotCommit": "94219b79ac7d48c64d46450e171d7265d98c457f",
   "latestRelease": "v0.21.2",
   "fallbackToMain": false,
   "docs": [
@@ -954,22 +955,22 @@
     {
       "source": "docs/images/desktop-port-forward.png",
       "url": "/docs/images/desktop-port-forward.webp",
-      "sha256": "b3754349a63189b04d346b3627b766eeebb1b0d18cfe63cdb0763baa4119385e"
+      "sha256": "61c07bbc21d2cb58e92fc3dea0b193da0a20d946544aae677590808d1d536363"
     },
     {
       "source": "docs/images/desktop-quick-start.png",
       "url": "/docs/images/desktop-quick-start.webp",
-      "sha256": "f08ddbbcbfb0573e743005e82b988331448470e84c8f459c6c7020b7efc48ac3"
+      "sha256": "3dae34f074330f30e546d1cb90e3705096882cafb2697e49b52494f1964644c9"
     },
     {
       "source": "docs/images/mobile-chat.png",
       "url": "/docs/images/mobile-chat.webp",
-      "sha256": "76213f9d21da3ca5c6e924a2c5fe9af0f6f8c3b0992c9db4c75a086fab2e888c"
+      "sha256": "c858812c79ae08277e6a06e8b624fdb742df64e1b931cbc6747240ed43899af0"
     },
     {
       "source": "docs/images/mobile-omp.png",
       "url": "/docs/images/mobile-omp.webp",
-      "sha256": "140a0329aa712ce81faf4683eddfb978d1bbf5f9620bede9c82d6e5542321efd"
+      "sha256": "2643efe44c6c110b0964aede33a6dc52b78d5601a4cd4f92d404da0d42386fbb"
     },
     {
       "source": "docs/images/website-prototypes/a-workbench.jpg",

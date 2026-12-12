@@ -26,7 +26,7 @@ interface Props {
 const { name, dark, alt, widths = [480, 800, 1200, 1600], sizes, eager = false, class: className } = Astro.props;
 const text = alt ?? (alts as Record<string, string>)[name];
 if (!text) throw new Error(`no alt text for ${name}`);
-const light = load(name);
+const images = dark ? [load(name), load(dark)] : [load(name)];
 const usable = (img: ImageMetadata) => widths.filter((w) => w <= img.width);
 const common = {
   sizes,
@@ -37,25 +37,21 @@ const common = {
 ---
 
 <span class:list={["block overflow-hidden rounded-lg border bg-white [&_img]:block [&_img]:h-auto [&_img]:w-full", className]}>
-  <Picture
-    src={light}
-    alt={text}
-    widths={usable(light)}
-    fallbackFormat={name.endsWith(".png") ? "png" : "jpg"}
-    class={dark ? "dark:hidden!" : undefined}
-    fetchpriority={eager ? "high" : undefined}
-    {...common}
-  />
   {
-    dark && (
-      <Picture
-        src={load(dark)}
-        alt={text}
-        widths={usable(load(dark))}
-        fallbackFormat={dark.endsWith(".png") ? "png" : "jpg"}
-        class="hidden! dark:block!"
-        {...common}
-      />
-    )
+    images.map((image, index) => (
+      <a
+        href={image.src}
+        class:list={["block cursor-zoom-in focus-visible:outline-offset-[-3px]", dark && (index ? "hidden! dark:block!" : "dark:hidden!")]}
+      >
+        <Picture
+          src={image}
+          alt={text}
+          widths={usable(image)}
+          fallbackFormat={image.format === "png" ? "png" : "jpg"}
+          fetchpriority={eager ? "high" : undefined}
+          {...common}
+        />
+      </a>
+    ))
   }
 </span>

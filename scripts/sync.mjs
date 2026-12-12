@@ -7,7 +7,7 @@
 // Env: WEBMUX_REF pins a ref; WEBMUX_SOURCE=<local clone> avoids cloning; GITHUB_TOKEN raises API quota.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { openSourceRepo, resolveRef, ROOT } from "./lib/source.mjs";
+import { openSourceRepo, resolveRef, ROOT, screenshotCommit } from "./lib/source.mjs";
 import { ASSET_OUTPUT_ROOTS, syncAssets } from "./sync-assets.mjs";
 import { DOCS_OUTPUT_ROOTS, syncDocs } from "./sync-docs.mjs";
 
@@ -42,6 +42,7 @@ console.log(
   `[sync] ${source.ref} @ ${source.commit.slice(0, 12)} (latest release ${source.release})`,
 );
 
+source.screenshotCommit = screenshotCommit(repo.dir, source.commit);
 const outputs = new Map([...(await syncDocs(repo, source)), ...(await syncAssets(repo, source))]);
 
 if (check) {

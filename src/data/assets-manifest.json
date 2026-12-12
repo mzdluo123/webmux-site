@@ -2,6 +2,7 @@
   "repo": "mzdluo123/webmux",
   "ref": "v0.21.2",
   "commit": "f3fa44729331c96c66b2de47698812eb8d47e7d5",
+  "screenshotCommit": "94219b79ac7d48c64d46450e171d7265d98c457f",
   "files": [
     {
       "source": "docs/images/brand/webmux-logo-light.svg",
@@ -71,112 +72,172 @@
     {
       "source": "docs/images/hero.jpg",
       "dest": "src/assets/screenshots/hero.jpg",
-      "sha256": "e3bf7c14422dd46fe289f8c09921f69f803f152e27eebcbe157fd9ce4a539328"
+      "sha256": "76afc4bc6c8f6fb64298e578867d54466fa7ae5e40529da96c5101a05a40d9d8"
     },
     {
       "source": "docs/images/desktop-overview.png",
       "dest": "src/assets/screenshots/desktop-overview.png",
-      "sha256": "ddabe846eba535196097db61f3fa89af8ea7fb41fab46ff252f660dad4d7d45d"
+      "sha256": "e8a64baae2a511f3e2ed3dc4a7b265a4467bef769443553897d3c2d9b6344941"
     },
     {
       "source": "docs/images/mobile-overview.png",
       "dest": "src/assets/screenshots/mobile-overview.png",
-      "sha256": "4d119c0d1c08ad0c15ebac78c296ddfc3f5aad2c096be564332c61c505d2f412"
+      "sha256": "5163aed214dea573c9c2ba529f2d3418c176c73d4471a7afb8e8b5e9f9636544"
     },
     {
       "source": "docs/images/mobile-omp.png",
       "dest": "src/assets/screenshots/mobile-omp.png",
-      "sha256": "140a0329aa712ce81faf4683eddfb978d1bbf5f9620bede9c82d6e5542321efd"
+      "sha256": "2643efe44c6c110b0964aede33a6dc52b78d5601a4cd4f92d404da0d42386fbb"
     },
     {
       "source": "docs/images/mobile-chat.png",
       "dest": "src/assets/screenshots/mobile-chat.png",
-      "sha256": "76213f9d21da3ca5c6e924a2c5fe9af0f6f8c3b0992c9db4c75a086fab2e888c"
+      "sha256": "c858812c79ae08277e6a06e8b624fdb742df64e1b931cbc6747240ed43899af0"
     },
     {
       "source": "docs/images/desktop-diff.png",
       "dest": "src/assets/screenshots/desktop-diff.png",
-      "sha256": "03539828ee838f1fd9f22dcb24a9dea34d978d2a09c7c189154c42ee69cb5d7a"
+      "sha256": "a6d202fc9d679532dc273035adc650c04c5664f57565d10fab1fd161bb98782a"
     },
     {
       "source": "docs/images/desktop-chat.png",
       "dest": "src/assets/screenshots/desktop-chat.png",
-      "sha256": "2b8346f8f231c03020e6c8327a7f4127ae79938888d6e95bed202a2682fa7f41"
+      "sha256": "bef53feafa1e2066c0a5c4a004ebc4136b83692a545287a3ceab54b028d0a208"
     },
     {
       "source": "docs/images/desktop-terminal.png",
       "dest": "src/assets/screenshots/desktop-terminal.png",
-      "sha256": "8ccd5686c6c8a9d9d7dd35cfcc397cd948f64f6cd8137dab3fd090e5fdfc2708"
+      "sha256": "195973fd721e017c5b01bddd2fd079132c806b9e1e0652556b910fb03dfdc9d4"
     },
     {
       "source": "docs/images/mobile-terminal.png",
       "dest": "src/assets/screenshots/mobile-terminal.png",
-      "sha256": "f9b66357a71f0798f9dbe14e16c27ae6c45a250e36133b719374616476134c1e"
+      "sha256": "92d08d45863be76ea0c708b2606ac6721ebf1683b8bc1172266109a7a6fec2c7"
     },
     {
       "source": "docs/images/mobile-diff.png",
       "dest": "src/assets/screenshots/mobile-diff.png",
-      "sha256": "1632614bf56ca097445156b1dee58f03541d220c49e7c0507c2c91202e9b0a4d"
+      "sha256": "c95e30b8dec0afb72c88a1b4549b80b8a231716461bff1233c1bef4df8f3e344"
     },
     {
       "source": "docs/images/terminal-splits/after-desktop-light.jpg",
       "dest": "src/assets/screenshots/terminal-splits/after-desktop-light.jpg",
-      "sha256": "d2a0778cecd68801413eb6dbf3f57bbd73a026bf8ab7e4d46565252afd71d9f8"
+      "sha256": "da090259966a3fd8ed4df3a67d7e7d70e5ade4b583ab84dae53eb173be2dc95e"
     },
     {
       "source": "docs/images/terminal-splits/after-desktop-dark.jpg",
       "dest": "src/assets/screenshots/terminal-splits/after-desktop-dark.jpg",
-      "sha256": "047a6d36a6ce914f1ee486e203695b34f7314badbcd44070a52b1c1a455849bf"
+      "sha256": "f9be37a91b84ff80f3d7c7575c8cc4e4a54ecb2cbc9f22d7631896cd584abb16"
     },
     {
       "source": "docs/images/kitty-graphics/after-desktop-light.png",
       "dest": "src/assets/screenshots/kitty-graphics/after-desktop-light.png",
-      "sha256": "ca5ce717ffb8d5fd7cee3c76e75df74bc20236b3f5f3c5848987ae7392f08579"
+      "sha256": "62b452c4eb9ea5aac4ff92390d7dd5e1a7f3d4af1ad1050a64a668659b7c651c"
     },
     {
       "source": "docs/images/kitty-graphics/after-desktop-dark.png",
       "dest": "src/assets/screenshots/kitty-graphics/after-desktop-dark.png",
-      "sha256": "aaa8a73fffe0d6e5e2f34a1338e669d49417930944531d205ba10b013919a381"
+      "sha256": "093302e66ec97819c5dde9cacb6e1d37a36abf00d245d485be5eca482e5d649b"
     },
     {
       "source": "docs/images/file-explorer/after-desktop-light.png",
       "dest": "src/assets/screenshots/file-explorer/after-desktop-light.png",
-      "sha256": "cb613330b37fa298820011645547b5be383064bc553bdf151e2405de3e89f53f"
+      "sha256": "4e2e3504392cf33c16d1833d2313dfb57ed82579a6c8fdc4521d2322358785eb"
     },
     {
       "source": "docs/images/file-explorer/after-desktop-dark.png",
       "dest": "src/assets/screenshots/file-explorer/after-desktop-dark.png",
-      "sha256": "9e59ec9a167ae0a83332bc09f51a26504b3a04b97e5dda4a58f0554be471c34a"
+      "sha256": "d06cdaee755ddad24f241717986861d2eac92e1bffec115ba160cb68bf0e2260"
     },
     {
       "source": "docs/images/cli-agents/after-desktop-light.png",
       "dest": "src/assets/screenshots/cli-agents/after-desktop-light.png",
-      "sha256": "650d19a809e65b44b9ddf3db338e07d5130d2f7d28e6f63a9c3a65abe6d1657c"
+      "sha256": "a48e7b525266d931a870f262e4ede800c3659381dfb884c19d37f0482dcaf595"
     },
     {
       "source": "docs/images/cli-agents/after-desktop-dark.png",
       "dest": "src/assets/screenshots/cli-agents/after-desktop-dark.png",
-      "sha256": "47c08b1fbf19a6fad8034ed805f4de7b2023e9a0866dfbfe18fda544bbf0a2fa"
+      "sha256": "4e442049c54bdf26d0098416762aa3bac12e57d5f9dc9e255eca2248360f93fe"
     },
     {
-      "source": "web/test/evidence/project-picker/desktop-light-projects.png",
-      "dest": "src/assets/screenshots/project-picker/desktop-light-projects.png",
-      "sha256": "a55eb1013f81416409547bb36f5b61fa081105a8349f4ee092067cd07b48faf1"
+      "source": "docs/images/showcase/forward-light.png",
+      "dest": "src/assets/screenshots/showcase/forward-light.png",
+      "sha256": "9e55044e90cd5f6d5bf98a5b111d0cee31d521f4997001141d31f5035af22cce"
     },
     {
-      "source": "docs/images/handoff/snapcompact-after-desktop-light.png",
-      "dest": "src/assets/screenshots/handoff/snapcompact-after-desktop-light.png",
-      "sha256": "31f01268c544e950d518c6fc2ad80def8104049a119b202a3c86c6d7f5ebf03c"
+      "source": "docs/images/showcase/forward-dark.png",
+      "dest": "src/assets/screenshots/showcase/forward-dark.png",
+      "sha256": "f4b0d79cca63c5ac4bd6baa4e7ab96c935a54cbacfe5c31a608c012ecc72366c"
     },
     {
-      "source": "web/test/evidence/project-picker/desktop-dark-projects.png",
-      "dest": "src/assets/screenshots/project-picker/desktop-dark-projects.png",
-      "sha256": "0f923ebfad80100010849dc008effb4cfa8c582e606226e4b848b010fd0c35b5"
+      "source": "docs/images/showcase/git-light.png",
+      "dest": "src/assets/screenshots/showcase/git-light.png",
+      "sha256": "7a5971958819b390dc930224ddfe3218b4d1d7e8a301d84784fbd4f9c54b189b"
     },
     {
-      "source": "docs/images/handoff/snapcompact-after-desktop-dark.png",
-      "dest": "src/assets/screenshots/handoff/snapcompact-after-desktop-dark.png",
-      "sha256": "d0cb3e05abc247cf62cc75dbecc585354269c49c23453a96f9ca6bb09ceb2c38"
+      "source": "docs/images/showcase/git-dark.png",
+      "dest": "src/assets/screenshots/showcase/git-dark.png",
+      "sha256": "43ca3eb4771624b9c75c44a135fc2632079210c928e034b638b406f3f0514ad2"
+    },
+    {
+      "source": "docs/images/showcase/handoff-light.png",
+      "dest": "src/assets/screenshots/showcase/handoff-light.png",
+      "sha256": "4084100a758e09129c0abf040b6b79b5c68a084c17dc8efe1e7bf3ec413aa5b6"
+    },
+    {
+      "source": "docs/images/showcase/handoff-dark.png",
+      "dest": "src/assets/screenshots/showcase/handoff-dark.png",
+      "sha256": "263f689001c0ec0db2e9333348cdd1d2de60d5c9e2004278f4bef8dbde898c55"
+    },
+    {
+      "source": "docs/images/showcase/hosts-light.png",
+      "dest": "src/assets/screenshots/showcase/hosts-light.png",
+      "sha256": "ea06abde08a2b13f7875df62ff3cec59ec05bf841d88fa6ca10341d8dc8d7e7a"
+    },
+    {
+      "source": "docs/images/showcase/hosts-dark.png",
+      "dest": "src/assets/screenshots/showcase/hosts-dark.png",
+      "sha256": "916548682721756e9896e10e4c0d4b028cb563c3d08a563697e021cff2be789d"
+    },
+    {
+      "source": "docs/images/showcase/mobile-light.png",
+      "dest": "src/assets/screenshots/showcase/mobile-light.png",
+      "sha256": "ef4f464932b1a40f1830805a042fec4fafb59221b40160a43c4bc5fc54d169d6"
+    },
+    {
+      "source": "docs/images/showcase/mobile-dark.png",
+      "dest": "src/assets/screenshots/showcase/mobile-dark.png",
+      "sha256": "2df377d3d09e0ffcd93b5ddd8b3aceda80b8727eb80985ada471e356cc9a7778"
+    },
+    {
+      "source": "docs/images/showcase/security-light.png",
+      "dest": "src/assets/screenshots/showcase/security-light.png",
+      "sha256": "4668a21274073f1920cb7f9cae465babefd83e76906d9adb98696d15890652af"
+    },
+    {
+      "source": "docs/images/showcase/security-dark.png",
+      "dest": "src/assets/screenshots/showcase/security-dark.png",
+      "sha256": "a4986f39cd38fa5b38ca50780ce957762999067096d2c3209e127fa2845b4faa"
+    },
+    {
+      "source": "docs/images/showcase/unread-light.png",
+      "dest": "src/assets/screenshots/showcase/unread-light.png",
+      "sha256": "ad77f915a7297e27fefcf9813cfb0665a1ed91ebd38b043217f41adba03bac62"
+    },
+    {
+      "source": "docs/images/showcase/unread-dark.png",
+      "dest": "src/assets/screenshots/showcase/unread-dark.png",
+      "sha256": "35c376752ecd38296f1cf6b56f9918c05a772017e82c91559682a81ba1f81224"
+    },
+    {
+      "source": "docs/images/showcase/workbench-light.png",
+      "dest": "src/assets/screenshots/showcase/workbench-light.png",
+      "sha256": "98eda7a57aa935b70e3df541dd0832c0b9f7b1a338a1c9a081ef0fc5166d386f"
+    },
+    {
+      "source": "docs/images/showcase/workbench-dark.png",
+      "dest": "src/assets/screenshots/showcase/workbench-dark.png",
+      "sha256": "026ee580107cf270a5cac4f6a9b4c1271c71399165c528634705cf5230fb12d3"
     },
     {
       "source": "web/src/icons/lobehub/antigravity.svg",

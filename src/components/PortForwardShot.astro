@@ -1,0 +1,22 @@
+---
+import Shot from "./Shot.astro";
+import type { Lang } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const zh = Astro.props.lang === "zh-cn";
+---
+
+<figure class="m-0">
+  <Shot
+    name="showcase/forward-light.png"
+    dark="showcase/forward-dark.png"
+    alt={zh ? "左侧是 WebMux 的端口转发设置，右侧是打开后的书架页面" : "WebMux port forwarding settings beside the Bookshelf page opened through the forwarded port"}
+    sizes="(max-width: 768px) 100vw, 520px"
+    widths={[480, 800, 1040]}
+  />
+  <figcaption class="mt-2 text-sm text-muted-foreground">
+    {zh ? "转发本机端口 5217 后，从同一个 WebMux 地址打开书架预览。" : "Forward local port 5217 and open the Bookshelf preview at the same WebMux address."}
+  </figcaption>
+</figure>
