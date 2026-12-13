@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.21.2",
-  "commit": "f3fa44729331c96c66b2de47698812eb8d47e7d5",
-  "screenshotCommit": "94219b79ac7d48c64d46450e171d7265d98c457f",
+  "ref": "v0.22.0",
+  "commit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
+  "screenshotCommit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
   "files": [
     {
       "source": "docs/images/brand/webmux-logo-light.svg",

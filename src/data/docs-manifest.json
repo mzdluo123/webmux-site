@@ -1,16 +1,16 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.21.2",
-  "commit": "f3fa44729331c96c66b2de47698812eb8d47e7d5",
-  "screenshotCommit": "94219b79ac7d48c64d46450e171d7265d98c457f",
-  "latestRelease": "v0.21.2",
+  "ref": "v0.22.0",
+  "commit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
+  "screenshotCommit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
+  "latestRelease": "v0.22.0",
   "fallbackToMain": false,
   "docs": [
     {
       "source": "CONTRIBUTING.md",
       "url": "/docs/contributing/",
       "titleAnchor": "参与贡献",
-      "sha256": "0b28e3528fced9bc63d5060d2dbd68d21417fcd530a451d3a2cb7d7a13ff104d"
+      "sha256": "c2861e4329582d2b15bee47a4488af8cda9ad80142d0f256547c0d6e03e2a296"
     },
     {
       "source": "SECURITY.md",
@@ -28,7 +28,7 @@
       "source": "docs/architecture.md",
       "url": "/docs/architecture/",
       "titleAnchor": "架构设计",
-      "sha256": "73c6ce03594bc9bb2eaffaf83852640367abae9264e23c8d2d3350192c834914"
+      "sha256": "066c6412623d3abb4c33300354351d0432438bfa8071d5ad078ee06383bed2d0"
     },
     {
       "source": "docs/architecture/layers.md",
@@ -76,7 +76,7 @@
       "source": "docs/deployment/configuration.md",
       "url": "/docs/deployment/configuration/",
       "titleAnchor": "配置",
-      "sha256": "f8a765b57096a6c470deadf74f190ce131256ad29bb5576cdcc9f3fb2d5d2868"
+      "sha256": "9b35b6e5d57e0591db509bd2ad45c18908ce5923419d3d641863f10ce7bbbfb0"
     },
     {
       "source": "docs/deployment/install-and-upgrade.md",
@@ -124,7 +124,7 @@
       "source": "docs/design-system.md",
       "url": "/docs/design-system/",
       "titleAnchor": "webmux-design-system",
-      "sha256": "e7486ea197c6dcc9a1362f9ec5112fa8c7746823f498665ac4f1d18eefcf8431"
+      "sha256": "ddaffcc6108cf861326e923aa23c87c5a954ec95f5471a0f22ef022ba4248c48"
     },
     {
       "source": "docs/faq.md",
@@ -142,13 +142,13 @@
       "source": "docs/frontend-style.md",
       "url": "/docs/frontend-style/",
       "titleAnchor": "前端代码质量基线",
-      "sha256": "1266078d1d499311d29d020d6cc3383891a1e2d5ef6cde0bb528152cccd388d2"
+      "sha256": "b40f36ce98f1b20aeed01aec11d5752ef70d4e7c73e570e61911bab224619e4b"
     },
     {
       "source": "docs/go-style.md",
       "url": "/docs/go-style/",
       "titleAnchor": "go-代码质量基线",
-      "sha256": "fc0b2e12644b880371ded83bb15398792c31ae038a2e21c99f3aa17ebf41a6b6"
+      "sha256": "757d35260f7d83b73cef9f27a2e225f97462bdc0797dad95409dea2bafe95e01"
     },
     {
       "source": "docs/hybrid-sessions.md",
@@ -208,7 +208,7 @@
       "source": "docs/persistence.md",
       "url": "/docs/persistence/",
       "titleAnchor": "配置与持久化清单",
-      "sha256": "b2778848959db5143d8d9f21d19972d68c93251166ede87d79b0a41c1a8ffcbc"
+      "sha256": "177f0a29d6f4be9c8f604983b9c1300268b671ef8ea2b3d21502b2f0df448f81"
     },
     {
       "source": "docs/protocol.md",
@@ -292,7 +292,7 @@
       "source": "docs/protocol/http-sessions.md",
       "url": "/docs/protocol/http-sessions/",
       "titleAnchor": "http-api会话启动配置与其他",
-      "sha256": "35c45157e30d1d2af3060d270d5258c1834c45147bc0bc388cf03c68f65b5590"
+      "sha256": "bf78bd8c8a925b19f170da77ad1d91284055604560760e86180a7df9f7e23752"
     },
     {
       "source": "docs/protocol/http-tailscale.md",
@@ -388,7 +388,7 @@
       "source": "docs/usage/code.md",
       "url": "/docs/usage/code/",
       "titleAnchor": "代码工作区",
-      "sha256": "1861b17404ec5c2ccd99ad7d8b3f7e097ad7f65a8ebfce7950056692e5804d8d"
+      "sha256": "c7d645d9238c7e5d277edbfa3341b119e13e0abc6a869692954d95d91c12029a"
     },
     {
       "source": "docs/usage/command-line.md",
@@ -400,13 +400,13 @@
       "source": "docs/usage/git-workbench.md",
       "url": "/docs/usage/git-workbench/",
       "titleAnchor": "git-工作台",
-      "sha256": "15cebf37255d7246af38b3ac80c22ead67a1251b9dabcd53fe3fbbdeb61a80a2"
+      "sha256": "af57da96102dcdba12846c4f62df71a496c378b8fee70d7f12008af2e0f6b903"
     },
     {
       "source": "docs/usage/mcp.md",
       "url": "/docs/usage/mcp/",
       "titleAnchor": "通过-mcp-控制-webmux",
-      "sha256": "f99fa0b2bdb6d580a3190edbfceedb2a99f12508bcbea0d21083d667e2ce9e59"
+      "sha256": "a7efb659d66cb607e11abc07defb9f59aa674f2e2ebb9bb4e0a33107956cb976"
     },
     {
       "source": "docs/usage/mobile.md",
@@ -424,7 +424,7 @@
       "source": "docs/usage/sessions.md",
       "url": "/docs/usage/sessions/",
       "titleAnchor": "会话与工作台",
-      "sha256": "0ed340318b78eafebc5b4d3dda0c8262d66ce0b05436e840539a3fe1ef3bbc20"
+      "sha256": "92f26990b6c659d8308096fcb3bb25b6a622c4f5eb30416f71055c5d37f6869a"
     },
     {
       "source": "docs/usage/shell-control.md",
@@ -442,7 +442,7 @@
       "source": "docs/usage/terminal.md",
       "url": "/docs/usage/terminal/",
       "titleAnchor": "终端使用",
-      "sha256": "552e3d498bbd717487e79c08a7aaf7712332e521bd4f31078b4abe9288811544"
+      "sha256": "1e6f61bbd0848126d918d2fd4d42804c8d74488f798d8ee90a5732ad093841bd"
     },
     {
       "source": "docs/usage/worktrees.md",
@@ -454,7 +454,7 @@
       "source": "docs/user-stories.md",
       "url": "/docs/user-stories/",
       "titleAnchor": "webmux-user-stories",
-      "sha256": "b91ed3c595ab6e581a6df50335b2f120336b5d71f19f1bf2c4528040170f3549"
+      "sha256": "9c04f22040ebd6da86942f2fe03a116a09adb219ecb3d80982e0366e6981554e"
     },
     {
       "source": "docs/user-stories/access-and-sessions.md",
@@ -466,19 +466,25 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "515f665f7f62069c433868708182709bdaea7b5ce519011778b7168a6a9c4ed9"
+      "sha256": "dc89984b745d3350647440c3d09266aa1f53cdae8d1d763761820ce7f0f6578c"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
       "url": "/docs/user-stories/access-and-sessions/launch/",
       "titleAnchor": "创建会话与选择启动位置",
-      "sha256": "6061dc9f5f8a31c7cbe40a0aac84a96ffe5c5644a5b28d63cf92d8fc6baa647d"
+      "sha256": "7aa447f0f4b09879a5b0f0a78d9fc0c5e738900763d3cf6ebd6cf9a41befe97c"
+    },
+    {
+      "source": "docs/user-stories/access-and-sessions/overview-observability.md",
+      "url": "/docs/user-stories/access-and-sessions/overview-observability/",
+      "titleAnchor": "宿主机资源与-agent-配额二级观测",
+      "sha256": "81b5fd07e82e73bd6af2c33bed758185a11559e9eabcd54a296e086a493a59f7"
     },
     {
       "source": "docs/user-stories/access-and-sessions/workspace.md",
       "url": "/docs/user-stories/access-and-sessions/workspace/",
       "titleAnchor": "会话总览搜索与提醒",
-      "sha256": "4ca8ea5afe00d7460a3aed493af9c8e5c4ae1beef269478afe869522dacd4af6"
+      "sha256": "efd3bde2be52f8b14ad7956b082b7babb435a0f924f22cbb8bac1adce3a4114e"
     },
     {
       "source": "docs/user-stories/clients-network-tray.md",
@@ -508,7 +514,7 @@
       "source": "docs/user-stories/code-and-worktrees.md",
       "url": "/docs/user-stories/code-and-worktrees/",
       "titleAnchor": "代码工作区与工作树",
-      "sha256": "efa9c51aa0fdd9fdf71b300022e348dc941fd191cc087d55bc8d9ee39b4823bd"
+      "sha256": "8d978521f020c31b19fe2b6ca1e4ffa0ca4c529a8508ca7980cf8ad533dbe375"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees.md",
@@ -526,37 +532,37 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced/",
       "titleAnchor": "任务基线协同冲突解决与日常高级操作us-j24us-j28",
-      "sha256": "71b17e195e409fa805a324c305d639d03afce67b6b5c4c27440d7385d8d01174"
+      "sha256": "34fae6eea0a5f60f1ca16e342207f8756b278a5c8264bbc2ba4d01ebc28dc44f"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/core.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/core/",
       "titleAnchor": "git-工作台基础闭环与账本us-j19us-j23",
-      "sha256": "af3106044ff4348b75da3a06be3784499fdc5c3eb87facbe731c803d8f334367"
+      "sha256": "09189e9627b01b23b0d1af7f0c8d85b307e49e7cfffde9f8ab71c4386dff87a6"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/lifecycle.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/lifecycle/",
       "titleAnchor": "仓库登记工作树生命周期与分支维护us-j01us-j18us-j29",
-      "sha256": "e8eac1d89741e6be2583caf7fc59e065cedb6ace3dc92fb6105bd1638d59444b"
+      "sha256": "dc394805616a3eff71e0e1e43ceb00805ce5de19965002f86cc4efc2cfee59b7"
     },
     {
       "source": "docs/user-stories/coverage.md",
       "url": "/docs/user-stories/coverage/",
       "titleAnchor": "功能覆盖核对与后续维护",
-      "sha256": "7034529d8ff8e9d1e030298275492dcc0cc9ec0ccbf14838e70d0278383ebe1a"
+      "sha256": "d497dde5f54975243e0f6ebe52830a3f6bfbe1ca3d159689784350b46efadecf"
     },
     {
       "source": "docs/user-stories/coverage/operations-and-clients.md",
       "url": "/docs/user-stories/coverage/operations-and-clients/",
       "titleAnchor": "功能覆盖索引运维工具与外部客户端kr-组",
-      "sha256": "e9919fcc92c124f68488b809e64cf78f60fb4edcf1f4c6fad2acc39dd0c52a56"
+      "sha256": "574cf46ead674150f3369d0bd810c716124639a9a6d45fd6c14684db8231163a"
     },
     {
       "source": "docs/user-stories/hybrid-sessions.md",
       "url": "/docs/user-stories/hybrid-sessions/",
       "titleAnchor": "混合会话",
-      "sha256": "35f2ca588af53997cc84f832874c3e7cd6debe16e3ea198da66435e5638ce0af"
+      "sha256": "3d1d27c95f089052019fef7499edc039104d838c79d493319db1478f5c3cd8bd"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/composition-and-handoff.md",
@@ -568,13 +574,13 @@
       "source": "docs/user-stories/hybrid-sessions/lifecycle-and-commands.md",
       "url": "/docs/user-stories/hybrid-sessions/lifecycle-and-commands/",
       "titleAnchor": "命令生命周期与附件",
-      "sha256": "6c8ee34a9b7123f5df268805f1cbd41aad284104f40ce502530a1a0b7cfff56b"
+      "sha256": "ec08644299f8171b15a87f0488901357da7c2d5fad6da34a270c8ec6ea002257"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/mode-and-timeline.md",
       "url": "/docs/user-stories/hybrid-sessions/mode-and-timeline/",
       "titleAnchor": "模式与时间线",
-      "sha256": "3add172d2913e16b378941486715bd5f563fa1718f58344ee74157bb621b16b2"
+      "sha256": "d728a4def911560bcb3ad975e607e7f9e1c86e1152ceaa68bbfdf479bc5b028a"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/quick-start.md",
@@ -598,7 +604,7 @@
       "source": "docs/user-stories/operations-and-tooling/tooling.md",
       "url": "/docs/user-stories/operations-and-tooling/tooling/",
       "titleAnchor": "开发验证与发布支持",
-      "sha256": "4e224069c85b43a82d0960f28392855bcf226f636f752f085d130bd686c740e2"
+      "sha256": "72c70f5c2094e585cb8efe6016a162293476b71b43f8e023ca618c19b092c69c"
     },
     {
       "source": "docs/user-stories/port-forwarding.md",
@@ -622,31 +628,31 @@
       "source": "docs/user-stories/terminal-network.md",
       "url": "/docs/user-stories/terminal-network/",
       "titleAnchor": "网络压缩与-p2p-直连用户故事",
-      "sha256": "6f67926473211e0d3be2821570d0e33ee7cf65c48f5024ed2998ff7b412e392e"
+      "sha256": "e2a4a890553502e6d3091602a0011a241ba8d1219d50a42070ce770a537af595"
     },
     {
       "source": "docs/user-stories/terminal-splits.md",
       "url": "/docs/user-stories/terminal-splits/",
       "titleAnchor": "终端分屏用户故事",
-      "sha256": "2e1c3202901a21099410cc53df7836154465a361e77b17f13ca8f7efaccd94cf"
+      "sha256": "d668fba816d3fd4b80b4e1c352078637f314e7bd75bbee346f40d92c8518950d"
     },
     {
       "source": "docs/user-stories/terminal-voice.md",
       "url": "/docs/user-stories/terminal-voice/",
       "titleAnchor": "语音输入用户故事",
-      "sha256": "b59c63e8fbb71210465ba26befab9c051af7b8ea2b3aeef756247703c4e377e7"
+      "sha256": "4c0c547ed772e1d3f14b95640cfc5e48a19ffe7abed3b39856f362d7e247e130"
     },
     {
       "source": "docs/user-stories/terminal.md",
       "url": "/docs/user-stories/terminal/",
       "titleAnchor": "终端输入与移动端",
-      "sha256": "1864414fbb22b90c21fb01fe3476d654885ea0a051db2434bf58af6acc2a7d4c"
+      "sha256": "e614626a106d863ecf0df1a0a8022c0d425666f8b3a3fa6264e2ab65ab2afc1d"
     },
     {
       "source": "docs/user-stories/terminal/drafts.md",
       "url": "/docs/user-stories/terminal/drafts/",
       "titleAnchor": "草稿编写保存与发送确认",
-      "sha256": "b6674cb97d989fe58de6399e329511192d7f273a0c99968e47bf97e7edd14ab9"
+      "sha256": "a728ad7ff56795800f7a080618aeef7f9543f5553e32de48017806b83c8f080e"
     },
     {
       "source": "docs/user-stories/verification-log-2026-11-06/nov06-09.md",
@@ -1109,9 +1115,12 @@
     "internal/acp": "tree",
     "internal/agent/agenttest/agenttest.go": "blob",
     "internal/agent/agy/agy.go": "blob",
+    "internal/agent/agy/quota.go": "blob",
     "internal/agent/claudecode/claudecode.go": "blob",
+    "internal/agent/claudecode/quota.go": "blob",
     "internal/agent/claudecode/registry.go": "blob",
     "internal/agent/codex/codex.go": "blob",
+    "internal/agent/codex/quota.go": "blob",
     "internal/agent/testdata/native-history": "tree",
     "internal/agentcatalog/catalog.go": "blob",
     "internal/agentcheck/service.go": "blob",
@@ -1119,6 +1128,7 @@
     "internal/agentguide/llms/connect.md": "blob",
     "internal/agentprofile": "tree",
     "internal/agentprofile/agents/agents.go": "blob",
+    "internal/agentquota/service.go": "blob",
     "internal/agenttrust/agenttrust.go": "blob",
     "internal/api/auth.go": "blob",
     "internal/api/capabilities.go": "blob",
@@ -1213,6 +1223,7 @@
     "internal/config/hosts.go": "blob",
     "internal/config/view.go": "blob",
     "internal/contract": "tree",
+    "internal/contract/agent_quotas.go": "blob",
     "internal/contract/capabilities.go": "blob",
     "internal/contract/chat.go": "blob",
     "internal/contract/env.go": "blob",
@@ -1230,6 +1241,7 @@
     "internal/contract/views.go": "blob",
     "internal/docguard/doc_test.go": "blob",
     "internal/docguard/links_test.go": "blob",
+    "internal/featureapi/agent_quotas.go": "blob",
     "internal/featureapi/agent_tools.go": "blob",
     "internal/featureapi/chat.go": "blob",
     "internal/featureapi/code.go": "blob",
@@ -1275,8 +1287,12 @@
     "internal/historyimport/scope.go": "blob",
     "internal/historyprojection/service.go": "blob",
     "internal/hostproxy/aggregator.go": "blob",
+    "internal/hostproxy/cache_alert.go": "blob",
     "internal/hostproxy/forward.go": "blob",
     "internal/hostproxy/proxy.go": "blob",
+    "internal/hoststat/hoststat.go": "blob",
+    "internal/hoststat/windows.go": "blob",
+    "internal/hoststat/windows_parse.go": "blob",
     "internal/hub/hub.go": "blob",
     "internal/hub/hub_bench_test.go": "blob",
     "internal/hub/list.go": "blob",
@@ -1286,6 +1302,7 @@
     "internal/hybrid/connector.go": "blob",
     "internal/hybrid/input.go": "blob",
     "internal/hybrid/options.go": "blob",
+    "internal/hybrid/prompt_cache.go": "blob",
     "internal/launch/presets.go": "blob",
     "internal/launch/presets_test.go": "blob",
     "internal/launch/store.go": "blob",
@@ -1465,6 +1482,8 @@
     "internal/workspace/workbench_reviews_scan.go": "blob",
     "internal/worktreefs/write_unix.go": "blob",
     "internal/worktreefs/write_windows.go": "blob",
+    "internal/wsl/distro.go": "blob",
+    "internal/wsl/mounts.go": "blob",
     "internal/wslclient": "tree",
     "openspec/changes/archive/2026-10-29-govern-config-state/proposal.md": "blob",
     "openspec/specs/access-link/spec.md": "blob",
@@ -1620,6 +1639,7 @@
     "web/src/components/chat/ChatSessionOptions.svelte": "blob",
     "web/src/components/chat/ChatTranscript.svelte": "blob",
     "web/src/components/chat/ComposerCard.svelte": "blob",
+    "web/src/components/chat/PromptCacheControl.svelte": "blob",
     "web/src/components/code/CodeDiffReader.svelte": "blob",
     "web/src/components/code/CodeDocumentView.svelte": "blob",
     "web/src/components/code/CodeFileActions.svelte": "blob",
@@ -1640,6 +1660,7 @@
     "web/src/components/sessions/InitInstructionField.svelte": "blob",
     "web/src/components/sessions/LaunchPicker.svelte": "blob",
     "web/src/components/sessions/NewSessionDialog.svelte": "blob",
+    "web/src/components/sessions/PromptCacheBadge.svelte": "blob",
     "web/src/components/sessions/QuickStartComposer.svelte": "blob",
     "web/src/components/sessions/RenameSessionDialog.svelte": "blob",
     "web/src/components/sessions/SessionRow.svelte": "blob",
@@ -1652,9 +1673,11 @@
     "web/src/components/settings/LaunchConfigDialog.svelte": "blob",
     "web/src/components/settings/LaunchConfigIcon.svelte": "blob",
     "web/src/components/settings/LaunchConfigsSettings.svelte": "blob",
+    "web/src/components/settings/LaunchHostPanel.svelte": "blob",
     "web/src/components/settings/LaunchPresetMenu.svelte": "blob",
     "web/src/components/settings/NetworkSettings.svelte": "blob",
     "web/src/components/settings/P2PSettings.svelte": "blob",
+    "web/src/components/settings/PrimaryHostScopeHint.svelte": "blob",
     "web/src/components/settings/PushCheckNotice.svelte": "blob",
     "web/src/components/settings/PushSettings.svelte": "blob",
     "web/src/components/settings/QuickCommandDialog.svelte": "blob",
@@ -1662,22 +1685,28 @@
     "web/src/components/settings/QuickCommandPresetMenu.svelte": "blob",
     "web/src/components/settings/RelayReadiness.svelte": "blob",
     "web/src/components/settings/RelaySettings.svelte": "blob",
+    "web/src/components/settings/RemoteAccessSettings.svelte": "blob",
     "web/src/components/settings/SecuritySettings.svelte": "blob",
     "web/src/components/settings/SettingsNavigation.svelte": "blob",
     "web/src/components/settings/ShortcutsSettings.svelte": "blob",
     "web/src/components/settings/TailscaleConfiguration.svelte": "blob",
     "web/src/components/settings/TailscaleSettings.svelte": "blob",
     "web/src/components/settings/VoiceSettings.svelte": "blob",
+    "web/src/components/shared/AgentQuotaDetails.svelte": "blob",
     "web/src/components/shared/DockWorkspace.svelte": "blob",
+    "web/src/components/shared/HostMetricsList.svelte": "blob",
+    "web/src/components/shared/HostPlatformIcon.svelte": "blob",
+    "web/src/components/shared/HostStatusDetails.svelte": "blob",
+    "web/src/components/shared/HostTargetSelect.svelte": "blob",
     "web/src/components/shared/LazyDialog.svelte": "blob",
     "web/src/components/shared/LocaleChoice.svelte": "blob",
+    "web/src/components/shared/MultiHostStatusPopover.svelte": "blob",
     "web/src/components/shared/PendingUpdateNotice.svelte": "blob",
     "web/src/components/shared/TokenHelp.svelte": "blob",
     "web/src/components/shared/VoiceButton.svelte": "blob",
     "web/src/components/shell/AppShell.svelte": "blob",
     "web/src/components/shell/AppSidebar.svelte": "blob",
     "web/src/components/shell/Brand.svelte": "blob",
-    "web/src/components/shell/HostSwitcher.svelte": "blob",
     "web/src/components/shell/SessionSwitcher.svelte": "blob",
     "web/src/components/shell/SidebarFooter.svelte": "blob",
     "web/src/components/shell/SidebarRepositoryMenu.svelte": "blob",
@@ -1745,6 +1774,7 @@
     "web/src/components/workspace/ReleaseWorktreeDialog.svelte": "blob",
     "web/src/components/workspace/RemoveWorktreeDialog.svelte": "blob",
     "web/src/components/workspace/RepositoryBranches.svelte": "blob",
+    "web/src/components/workspace/RepositoryCloneForm.svelte": "blob",
     "web/src/components/workspace/RepositoryGroup.svelte": "blob",
     "web/src/components/workspace/RepositoryPanel.svelte": "blob",
     "web/src/components/workspace/RepositoryRemotes.svelte": "blob",
@@ -1782,6 +1812,7 @@
     "web/src/domains/sessions/session-reference.ts": "blob",
     "web/src/domains/sessions/session-unread.svelte.ts": "blob",
     "web/src/domains/settings/agent-tools.ts": "blob",
+    "web/src/domains/settings/host-settings-client.svelte.ts": "blob",
     "web/src/domains/settings/launch-configs.ts": "blob",
     "web/src/domains/settings/launch-previews.svelte.ts": "blob",
     "web/src/domains/settings/quick-commands.svelte.ts": "blob",
@@ -1819,13 +1850,18 @@
     "web/src/hooks/sessions/hybrid.svelte.ts": "blob",
     "web/src/hooks/sessions/quick-start.ts": "blob",
     "web/src/hooks/sessions/session-list.ts": "blob",
+    "web/src/hooks/settings/agent-quotas.svelte.ts": "blob",
     "web/src/hooks/settings/agent-tools-inspector.svelte.ts": "blob",
+    "web/src/hooks/settings/host-launch-configs.svelte.ts": "blob",
     "web/src/hooks/settings/p2p-settings.svelte.ts": "blob",
     "web/src/hooks/settings/theme.ts": "blob",
     "web/src/hooks/settings/tunnel-settings.svelte.ts": "blob",
     "web/src/hooks/shared/composer-morph.svelte.ts": "blob",
+    "web/src/hooks/shared/host-health.svelte.ts": "blob",
     "web/src/hooks/shared/hosts.svelte.ts": "blob",
     "web/src/hooks/shared/onboarding-enter-transition.ts": "blob",
+    "web/src/hooks/shared/peer-host-client.svelte.ts": "blob",
+    "web/src/hooks/shared/peer-hosts.svelte.ts": "blob",
     "web/src/hooks/shared/route.ts": "blob",
     "web/src/hooks/shared/shell.svelte.ts": "blob",
     "web/src/hooks/shared/upload.svelte.ts": "blob",
@@ -1858,7 +1894,9 @@
     "web/src/hooks/workspace/git-task-review.svelte.ts": "blob",
     "web/src/hooks/workspace/git-workbench-controller.svelte.ts": "blob",
     "web/src/hooks/workspace/git-workbench-staging.svelte.ts": "blob",
+    "web/src/hooks/workspace/repository-clone.svelte.ts": "blob",
     "web/src/icons/lobehub/README.md": "blob",
+    "web/src/icons/os/README.md": "blob",
     "web/src/lib/components/ui/drawer/drawer-content.svelte": "blob",
     "web/src/lib/locale.ts": "blob",
     "web/src/pages/ForwardAuth.svelte": "blob",
@@ -1895,10 +1933,14 @@
     "web/src/platform/ws-handoff.ts": "blob",
     "web/src/platform/ws.ts": "blob",
     "web/src/styles.css": "blob",
+    "web/stories/AddRepositoryDialog.stories.ts": "blob",
     "web/stories/ProjectPicker.stories.ts": "blob",
     "web/stories/ScratchNotes.stories.ts": "blob",
+    "web/test/agent-quota.test.ts": "blob",
     "web/test/architecture.test.ts": "blob",
     "web/test/attention-sound.test.ts": "blob",
+    "web/test/browser/AddRepositoryDialog.test.ts": "blob",
+    "web/test/browser/AgentQuotaDetails.test.ts": "blob",
     "web/test/browser/AppShell.test.ts": "blob",
     "web/test/browser/AttentionSound.test.ts": "blob",
     "web/test/browser/AttentionSoundSettings.test.ts": "blob",
@@ -1918,6 +1960,7 @@
     "web/test/browser/GitWorkbenchStashBlame.test.ts": "blob",
     "web/test/browser/GitWorkbenchTaskBaseline.test.ts": "blob",
     "web/test/browser/InstallSettings.test.ts": "blob",
+    "web/test/browser/MultiHostStatusPopover.test.ts": "blob",
     "web/test/browser/NewSessionDialog.test.ts": "blob",
     "web/test/browser/ProjectSessionDialog.test.ts": "blob",
     "web/test/browser/PushSettings.test.ts": "blob",
@@ -1941,6 +1984,7 @@
     "web/test/browser/WorktreeDialogs.test.ts": "blob",
     "web/test/browser/WorktreeSyncSummary.test.ts": "blob",
     "web/test/browser/forwards.test.ts": "blob",
+    "web/test/e2e/agent-quota-and-cache.spec.ts": "blob",
     "web/test/e2e/app-shell.spec.ts": "blob",
     "web/test/e2e/branch-operations.spec.ts": "blob",
     "web/test/e2e/browser-chrome.spec.ts": "blob",
@@ -1987,9 +2031,11 @@
     "web/test/git-v3-line-smart.test.ts": "blob",
     "web/test/git-workbench-memory.test.ts": "blob",
     "web/test/home-worktrees.test.ts": "blob",
+    "web/test/host-health.test.ts": "blob",
     "web/test/keyboard-size-hold.test.ts": "blob",
     "web/test/kitty-graphics.test.ts": "blob",
     "web/test/pending-update.test.ts": "blob",
+    "web/test/project-clone-path.test.ts": "blob",
     "web/test/route.test.ts": "blob",
     "web/test/session-reference.test.ts": "blob",
     "web/test/storybook/acp-chat.spec.ts": "blob",
