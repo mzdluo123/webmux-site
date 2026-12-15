@@ -1,9 +1,9 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.22.0",
-  "commit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
-  "screenshotCommit": "a18afa99a788ef676cd9ae6704bf81c8f816574c",
-  "latestRelease": "v0.22.0",
+  "ref": "v0.23.0",
+  "commit": "910b8107272720ac57c735389b6e49cbd19c9242",
+  "screenshotCommit": "910b8107272720ac57c735389b6e49cbd19c9242",
+  "latestRelease": "v0.23.0",
   "fallbackToMain": false,
   "docs": [
     {
@@ -124,7 +124,7 @@
       "source": "docs/design-system.md",
       "url": "/docs/design-system/",
       "titleAnchor": "webmux-design-system",
-      "sha256": "ddaffcc6108cf861326e923aa23c87c5a954ec95f5471a0f22ef022ba4248c48"
+      "sha256": "37c9d8ba24327ad639715dc55508a2784a6111e5f9279246102f638562cbf096"
     },
     {
       "source": "docs/faq.md",
@@ -166,7 +166,7 @@
       "source": "docs/hybrid-sessions/handoff.md",
       "url": "/docs/hybrid-sessions/handoff/",
       "titleAnchor": "原生历史交接",
-      "sha256": "b3e11255665900ccac6e36e7d322ae0b066c1606c27025eceaed7827fc4be2b7"
+      "sha256": "8b6bdc355e23c77af10800694106d1a4aa763a33be4ce4d6e9028ce03d009311"
     },
     {
       "source": "docs/native-history-fixtures.md",
@@ -208,7 +208,7 @@
       "source": "docs/persistence.md",
       "url": "/docs/persistence/",
       "titleAnchor": "配置与持久化清单",
-      "sha256": "177f0a29d6f4be9c8f604983b9c1300268b671ef8ea2b3d21502b2f0df448f81"
+      "sha256": "6e7c8bcb975e794fec458abf106cc5a27acb25839321666049b75be62eb0fee8"
     },
     {
       "source": "docs/protocol.md",
@@ -232,13 +232,13 @@
       "source": "docs/protocol/handoff-native.md",
       "url": "/docs/protocol/handoff-native/",
       "titleAnchor": "交接的原生身份与内容发送",
-      "sha256": "0fed0786fc898af864fa056b14b5f9f653a9df18ddc98445d729d1e23b9b3ba0"
+      "sha256": "1cac6bfb5ff6934367013327443808b4747229d6cd5938d608a481a14e34fa6e"
     },
     {
       "source": "docs/protocol/handoff-validation.md",
       "url": "/docs/protocol/handoff-validation/",
       "titleAnchor": "交接实现与检查",
-      "sha256": "c9bb4db579d7e78ec900ce8535e343c9f8bf825bad233400c8ee4c9246ee1682"
+      "sha256": "ecb94fe4d73c2918f52e43adee17f5efa4d702661e78995a74b10ac55eab2731"
     },
     {
       "source": "docs/protocol/http-conversation.md",
@@ -262,7 +262,7 @@
       "source": "docs/protocol/http-handoff.md",
       "url": "/docs/protocol/http-handoff/",
       "titleAnchor": "http-api原生历史交接",
-      "sha256": "38a3213d7063a680ff7b603f495a51eedf50afc74e6f5c8ac227524ad1d052fd"
+      "sha256": "7f77366287d25f209bcab54fecf7c8fb75dab270dee10b69c6cdb34310761bfd"
     },
     {
       "source": "docs/protocol/http-hybrid.md",
@@ -466,7 +466,7 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "dc89984b745d3350647440c3d09266aa1f53cdae8d1d763761820ce7f0f6578c"
+      "sha256": "08862fbe079f42bc68c67f62e628c764692aa1a6209d5c80b332078299a0d309"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
@@ -508,7 +508,7 @@
       "source": "docs/user-stories/clients-network-tray/windows-tray.md",
       "url": "/docs/user-stories/clients-network-tray/windows-tray/",
       "titleAnchor": "windowswsl-托盘管理",
-      "sha256": "99af328f839044d0df94797bb19960034ed0838324d8fcbe0149e0cf7f47d009"
+      "sha256": "edfd35297a97cfde63360df66bd9c567568ab25b5c8f0787da92fa6006916ebe"
     },
     {
       "source": "docs/user-stories/code-and-worktrees.md",
@@ -538,13 +538,13 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/core.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/core/",
       "titleAnchor": "git-工作台基础闭环与账本us-j19us-j23",
-      "sha256": "09189e9627b01b23b0d1af7f0c8d85b307e49e7cfffde9f8ab71c4386dff87a6"
+      "sha256": "950a9e3e4c1d4f14789f0e1e3bfdd7e5c6df4e6b5df5c8a9446ff1dee3b3232c"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/lifecycle.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/lifecycle/",
       "titleAnchor": "仓库登记工作树生命周期与分支维护us-j01us-j18us-j29",
-      "sha256": "dc394805616a3eff71e0e1e43ceb00805ce5de19965002f86cc4efc2cfee59b7"
+      "sha256": "a941527485a685402c7f3d1d01572297c5f5ed741498545b7c050803058cba3e"
     },
     {
       "source": "docs/user-stories/coverage.md",
@@ -568,7 +568,7 @@
       "source": "docs/user-stories/hybrid-sessions/composition-and-handoff.md",
       "url": "/docs/user-stories/hybrid-sessions/composition-and-handoff/",
       "titleAnchor": "编写历史与交接",
-      "sha256": "2ce002e7c65c5d74ee0199da9a89fe22f17cab779b7778d6d24d5e31f144e7a7"
+      "sha256": "c0f6338c191fa04ba173228a1082ded4d2b3aec47f5d235e0898f270579af58a"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/lifecycle-and-commands.md",
@@ -580,7 +580,7 @@
       "source": "docs/user-stories/hybrid-sessions/mode-and-timeline.md",
       "url": "/docs/user-stories/hybrid-sessions/mode-and-timeline/",
       "titleAnchor": "模式与时间线",
-      "sha256": "d728a4def911560bcb3ad975e607e7f9e1c86e1152ceaa68bbfdf479bc5b028a"
+      "sha256": "8246f136ca1a1a3ccec7247651e7660168a3ab989068b8fa7932a8dc2f46c195"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/quick-start.md",
@@ -1324,6 +1324,7 @@
     "internal/p2p/service_webrtc.go": "blob",
     "internal/p2p/stream_conn.go": "blob",
     "internal/p2psettings/store.go": "blob",
+    "internal/pathutil/publish_windows.go": "blob",
     "internal/procpeek/listen_darwin.go": "blob",
     "internal/procpeek/listen_linux.go": "blob",
     "internal/ptycore": "tree",
@@ -1828,6 +1829,7 @@
     "web/src/domains/terminal/terminal-protocol.ts": "blob",
     "web/src/domains/terminal/terminal-search.ts": "blob",
     "web/src/domains/workspace/branch-actions.ts": "blob",
+    "web/src/domains/workspace/directory-path.ts": "blob",
     "web/src/domains/workspace/forwards.svelte.ts": "blob",
     "web/src/domains/workspace/git-branches-model.ts": "blob",
     "web/src/domains/workspace/git-commit-draft-model.ts": "blob",
