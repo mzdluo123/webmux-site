@@ -179,146 +179,146 @@
         {
           "name": "SHA256SUMS",
           "size": 2381,
-          "sha256": "fc1da916ec1589c764d842f134f7ab51a5a8d9e909432f91cadd9fa909758260",
+          "sha256": "18df6847161ab3dd380ed461fb01c36cbe919e2f4442130170246122989d87d4",
           "url": "https://github.com/mzdluo123/webmux/releases/download/dev/SHA256SUMS"
         },
         {
           "name": "SHA256SUMS.minisig",
           "size": 298,
-          "sha256": "cb17760ec374b6d24ce8ab7c0fbe075f35784796535f11e5ba0e3acb12a7f26f",
+          "sha256": "d09c39467c5900b3311cd6b23de6536a35f19facc93bb7a9d9df9fdf0f9de0dd",
           "url": "https://github.com/mzdluo123/webmux/releases/download/dev/SHA256SUMS.minisig"
         },
         {
-          "name": "webmux-0.23.1-dev.13-1.aarch64.rpm",
-          "size": 38281464,
-          "sha256": "dfca4afaf663a5fa3966e8d3f1c19fc01af7cc7be455159c9df930833ae44b34",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-1.aarch64.rpm"
+          "name": "webmux-0.23.1-dev.14-1.aarch64.rpm",
+          "size": 38281332,
+          "sha256": "e4da1b29c948db03e1eb9fc12e05fbf5d70ab6d57503cc7577ddd7ae7428a3bf",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-1.aarch64.rpm"
         },
         {
-          "name": "webmux-0.23.1-dev.13-1.x86_64.rpm",
-          "size": 40859340,
-          "sha256": "85ffb9dd7a5937cef181fd148066785f1ef3974ca8d602ffff344c36f3e2d331",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-1.x86_64.rpm"
+          "name": "webmux-0.23.1-dev.14-1.x86_64.rpm",
+          "size": 40859612,
+          "sha256": "0ca4d60c34497958c44b2e9e1c94f62d9687876da338461af5361ee004e98c14",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-1.x86_64.rpm"
         },
         {
-          "name": "webmux-0.23.1-dev.13-darwin-amd64",
+          "name": "webmux-0.23.1-dev.14-darwin-amd64",
           "size": 87333680,
-          "sha256": "6b34a1ad8fcdd5c959a40c154687c095760d45f893eb188d7f2c71856892c9f7",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-darwin-amd64"
+          "sha256": "7c1646aa6e16da23130333956f43a3cbeda4216e36b9365ed5023b5496c03e22",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-darwin-amd64"
         },
         {
-          "name": "webmux-0.23.1-dev.13-darwin-amd64.tar.gz",
-          "size": 44578211,
-          "sha256": "469e1f8db6ad3a53d4b5b67aa12f20ae4bb5071f2abc32501de8dff565414fa6",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-darwin-amd64.tar.gz"
+          "name": "webmux-0.23.1-dev.14-darwin-amd64.tar.gz",
+          "size": 44577935,
+          "sha256": "dadf2fae1d03681bc1c26c9e2d939c95d1563fcab90898e78a8289606cbe0ad7",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-darwin-amd64.tar.gz"
         },
         {
-          "name": "webmux-0.23.1-dev.13-darwin-arm64",
+          "name": "webmux-0.23.1-dev.14-darwin-arm64",
           "size": 82909282,
-          "sha256": "3b99ff5a1a6c8056fbb22e3cafeb088b59137e79e3b3c9bb294d3014be97e741",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-darwin-arm64"
+          "sha256": "7ef2631a164c8a2bbe8cba4c14c7d59a5807e7e4e8674f8878bff586becb8b83",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-darwin-arm64"
         },
         {
-          "name": "webmux-0.23.1-dev.13-darwin-arm64.tar.gz",
-          "size": 43313664,
-          "sha256": "eab1e1c9b589ca13ab3e79a646e81b60e2b93be04a1cf3ebe7720ac388ed271a",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-darwin-arm64.tar.gz"
+          "name": "webmux-0.23.1-dev.14-darwin-arm64.tar.gz",
+          "size": 43314999,
+          "sha256": "b256efe08e39f2ab26d11e10faafb6adaa1375a11d443c2674e81f4eceb73256",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-darwin-arm64.tar.gz"
         },
         {
-          "name": "webmux-0.23.1-dev.13-frpc-LICENSE.txt",
+          "name": "webmux-0.23.1-dev.14-frpc-LICENSE.txt",
           "size": 11358,
           "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-frpc-LICENSE.txt"
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-frpc-LICENSE.txt"
         },
         {
-          "name": "webmux-0.23.1-dev.13-frpc-pins.txt",
+          "name": "webmux-0.23.1-dev.14-frpc-pins.txt",
           "size": 846,
           "sha256": "23e2640cc77bee9f20b7271eb96ee80f9029f2f911a8a9f696540180ee7921c0",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-frpc-pins.txt"
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-frpc-pins.txt"
         },
         {
-          "name": "webmux-0.23.1-dev.13-linux-amd64",
-          "size": 86098080,
-          "sha256": "7579fa47e22fbe9b135f715d84df8f09d48e1c609f8cf08a22d26e6589ae7dd6",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-linux-amd64"
+          "name": "webmux-0.23.1-dev.14-linux-amd64",
+          "size": 86102176,
+          "sha256": "23b8d5b92a496a98e1fe0e3f9a62eccee6ec1da3f69a820840d67e62eb5998ba",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-linux-amd64"
         },
         {
-          "name": "webmux-0.23.1-dev.13-linux-amd64.tar.gz",
-          "size": 44343384,
-          "sha256": "c479434b95842abcf5c242c4f814acce1bfb5d0d9988e57ae36662daab28f035",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-linux-amd64.tar.gz"
+          "name": "webmux-0.23.1-dev.14-linux-amd64.tar.gz",
+          "size": 44343897,
+          "sha256": "7de84ed47f2e4f7b9fc20b66f7dd2f1fd43c7ec27b303efa00081ddeb3fdbf06",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-linux-amd64.tar.gz"
         },
         {
-          "name": "webmux-0.23.1-dev.13-linux-arm64",
+          "name": "webmux-0.23.1-dev.14-linux-arm64",
           "size": 81133728,
-          "sha256": "e3c5420a80dfc17220055d5acd75315b124ec7ac9b6ccc1e9bd7beec242c03da",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-linux-arm64"
+          "sha256": "8726d7b249158fe13a872c41fb8127eb76fa500a41576078a301fde74dac444e",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-linux-arm64"
         },
         {
-          "name": "webmux-0.23.1-dev.13-linux-arm64.tar.gz",
-          "size": 42293532,
-          "sha256": "3d63cb6a310c78f1158404fedff793bcefcf3e6aec417b16a854ee83ece323d2",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-linux-arm64.tar.gz"
+          "name": "webmux-0.23.1-dev.14-linux-arm64.tar.gz",
+          "size": 42300731,
+          "sha256": "ec018437dd599fbcff9e3fafcd078f8e6114ad394fc239f34969351faf97674c",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-linux-arm64.tar.gz"
         },
         {
-          "name": "webmux-0.23.1-dev.13-server-windows-amd64.exe",
+          "name": "webmux-0.23.1-dev.14-server-windows-amd64.exe",
           "size": 69168640,
-          "sha256": "f43188a0b1617343c66d91d99d0487a376c096f5631c6028805b46ea1ba8c3af",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-server-windows-amd64.exe"
+          "sha256": "73fd5883275a45e3ffe1735209d37d05f2dad5ad3a143f27ac83abaf6b30ae83",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-server-windows-amd64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-server-windows-arm64.exe",
+          "name": "webmux-0.23.1-dev.14-server-windows-arm64.exe",
           "size": 65653760,
-          "sha256": "0b62c3cda3e6ef2d6eddd574ed38601a8fd2259af3be3868ca32b1644bfb72a7",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-server-windows-arm64.exe"
+          "sha256": "54331d5dbdc93969d81942690b27cece8c850414dda0ad4ff4b261cd531adb06",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-server-windows-arm64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-setup-windows-amd64.exe",
-          "size": 70169885,
-          "sha256": "8aa09a3d2c48b86e3190139c697da5612e5c3ef27576881926cd673c587db6c2",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-setup-windows-amd64.exe"
+          "name": "webmux-0.23.1-dev.14-setup-windows-amd64.exe",
+          "size": 70158218,
+          "sha256": "06dc6faf881fbfcc508e140a6e4cc861a038780dceb525c2d8377843500e647a",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-setup-windows-amd64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-setup-windows-arm64.exe",
-          "size": 65914350,
-          "sha256": "c8b62a31edef790fc05f95621a996518174d5af906f17a994270d6b093f7e621",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-setup-windows-arm64.exe"
+          "name": "webmux-0.23.1-dev.14-setup-windows-arm64.exe",
+          "size": 65921014,
+          "sha256": "bed6e04f021b5e0b14ba96db990254de2ac59bc468ffcef115d5cb672a140483",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-setup-windows-arm64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-tray-windows-amd64.exe",
-          "size": 9772544,
-          "sha256": "8507ae4b24fdab31e723e6000fd8d0d0a98a9d99239db86f0c020a9d27c02ace",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-tray-windows-amd64.exe"
+          "name": "webmux-0.23.1-dev.14-tray-windows-amd64.exe",
+          "size": 9774080,
+          "sha256": "e8ef02fcf04886d12c40ec8e6b7563cbf71fcb9027e8a74a2889501fd3893e3a",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-tray-windows-amd64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-tray-windows-arm64.exe",
-          "size": 8885760,
-          "sha256": "df5a9f01472d6d7a7cb7314073b31c19c32434f9f30a86d146a30741fa0af90a",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-tray-windows-arm64.exe"
+          "name": "webmux-0.23.1-dev.14-tray-windows-arm64.exe",
+          "size": 8886784,
+          "sha256": "ed92d5b3df00b565ec9e871a34fb18a0b1da451ffc83831c5538d66466cf11c5",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-tray-windows-arm64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-windows-amd64.exe",
+          "name": "webmux-0.23.1-dev.14-windows-amd64.exe",
           "size": 9539072,
-          "sha256": "cda86cbccb4f968fde85b58c2c11ca1d7a0268b569c57a8b21d3d0a69993a633",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-windows-amd64.exe"
+          "sha256": "11ac09a18888f90fa71f0d6348a515f88aefd82abb4c7e8385e20fe28bb3633d",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-windows-amd64.exe"
         },
         {
-          "name": "webmux-0.23.1-dev.13-windows-arm64.exe",
+          "name": "webmux-0.23.1-dev.14-windows-arm64.exe",
           "size": 8611840,
-          "sha256": "eb8db32a8c018c1a6a644e247bd666ef035880771cf999accdc2c3c444f8f79a",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.13-windows-arm64.exe"
+          "sha256": "f8223671483a2b8aa4d84bffa00ae93bd39312f195b98f22bff987f38856cb49",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux-0.23.1-dev.14-windows-arm64.exe"
         },
         {
-          "name": "webmux_0.23.1-dev.13-1_amd64.deb",
-          "size": 40856498,
-          "sha256": "c42337fb761d5510594d3196b1c49b6012670fd48bf8ef95742b650b658d7087",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux_0.23.1-dev.13-1_amd64.deb"
+          "name": "webmux_0.23.1-dev.14-1_amd64.deb",
+          "size": 40856714,
+          "sha256": "85d4bc42154e56c6f7d20631674ca5aca06f7f45816abf6715161fa472d06918",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux_0.23.1-dev.14-1_amd64.deb"
         },
         {
-          "name": "webmux_0.23.1-dev.13-1_arm64.deb",
-          "size": 38278606,
-          "sha256": "e5df09b11ce8835455fcd4f8e75731455d966f2c4826772436cf30fcde4f3dab",
-          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux_0.23.1-dev.13-1_arm64.deb"
+          "name": "webmux_0.23.1-dev.14-1_arm64.deb",
+          "size": 38278462,
+          "sha256": "a04e1eb46b9f1275002c34ae6651842b83e30441f5e5358f73555976b9af4580",
+          "url": "https://github.com/mzdluo123/webmux/releases/download/dev/webmux_0.23.1-dev.14-1_arm64.deb"
         }
       ]
     },
