@@ -1,9 +1,9 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.23.0",
-  "commit": "910b8107272720ac57c735389b6e49cbd19c9242",
-  "screenshotCommit": "910b8107272720ac57c735389b6e49cbd19c9242",
-  "latestRelease": "v0.23.0",
+  "ref": "v0.24.0",
+  "commit": "eded771485e7854431f71756437caa55c2b6a147",
+  "screenshotCommit": "eded771485e7854431f71756437caa55c2b6a147",
+  "latestRelease": "v0.24.0",
   "fallbackToMain": false,
   "docs": [
     {
@@ -28,7 +28,7 @@
       "source": "docs/architecture.md",
       "url": "/docs/architecture/",
       "titleAnchor": "架构设计",
-      "sha256": "066c6412623d3abb4c33300354351d0432438bfa8071d5ad078ee06383bed2d0"
+      "sha256": "ed2b8b8c38525915f3c3e0beff7fec5086ad12de1ee2cf5be0dd0f617a9f47ce"
     },
     {
       "source": "docs/architecture/layers.md",
@@ -40,7 +40,7 @@
       "source": "docs/binary-size.md",
       "url": "/docs/binary-size/",
       "titleAnchor": "内嵌二进制体积",
-      "sha256": "cf528a350543e1da705fb47917deebbd29b6cae18bedce12067e5737040f6c9b"
+      "sha256": "bc726ffab5899765eb14d3ef74b47902e9a72251d26e519601e3a44852d8d0f0"
     },
     {
       "source": "docs/ci-performance.md",
@@ -76,7 +76,7 @@
       "source": "docs/deployment/configuration.md",
       "url": "/docs/deployment/configuration/",
       "titleAnchor": "配置",
-      "sha256": "9b35b6e5d57e0591db509bd2ad45c18908ce5923419d3d641863f10ce7bbbfb0"
+      "sha256": "3c84bf307d141ff661353935e289dc2d5ac7c13c93f4369368ac3b36a7813594"
     },
     {
       "source": "docs/deployment/install-and-upgrade.md",
@@ -118,13 +118,13 @@
       "source": "docs/deployment/windows-wsl.md",
       "url": "/docs/deployment/windows-wsl/",
       "titleAnchor": "windowswsl部署",
-      "sha256": "d52275d28a080f372a620dde9f82da3333dad0a8c8a9df357b6ba0060e3f7e11"
+      "sha256": "0ac2b5a5b3340ec5ce94ebd4bbed067c78ae0369d703abe4aafa73b2b27c87ad"
     },
     {
       "source": "docs/design-system.md",
       "url": "/docs/design-system/",
       "titleAnchor": "webmux-design-system",
-      "sha256": "37c9d8ba24327ad639715dc55508a2784a6111e5f9279246102f638562cbf096"
+      "sha256": "bce182bd5b2c4a8c0e12243610837945d57842b86d74eb01ab2ed944249f3d1b"
     },
     {
       "source": "docs/faq.md",
@@ -136,7 +136,7 @@
       "source": "docs/frontend-architecture.md",
       "url": "/docs/frontend-architecture/",
       "titleAnchor": "frontend-architecture-guard",
-      "sha256": "0addd0bf5e838f63ef0e6bb1319485da8e07c8696bf6c44c2cc7280e8a3d43a9"
+      "sha256": "c05c3a502dccce08fc48929b4c66ce8df56a49031381115e3d23449069cf8058"
     },
     {
       "source": "docs/frontend-style.md",
@@ -154,7 +154,7 @@
       "source": "docs/hybrid-sessions.md",
       "url": "/docs/hybrid-sessions/",
       "titleAnchor": "混合会话聊天--终端",
-      "sha256": "d5a7e9cc3239093c87fad7f1f5ed955f2e79a43c69194da1dfbcbb87a23ba9e2"
+      "sha256": "e2ca251a9506cc3b9e55b38d1c5cc87a674dce7bef3a91f0abcc4ec8b8c07686"
     },
     {
       "source": "docs/hybrid-sessions/agents.md",
@@ -208,7 +208,7 @@
       "source": "docs/persistence.md",
       "url": "/docs/persistence/",
       "titleAnchor": "配置与持久化清单",
-      "sha256": "6e7c8bcb975e794fec458abf106cc5a27acb25839321666049b75be62eb0fee8"
+      "sha256": "f3ad3b2b97bb87c5093e228dd15818143ed5a2d834207efccb378554ce983541"
     },
     {
       "source": "docs/protocol.md",
@@ -268,7 +268,7 @@
       "source": "docs/protocol/http-hybrid.md",
       "url": "/docs/protocol/http-hybrid/",
       "titleAnchor": "http-与-websocket聊天视图与混合会话",
-      "sha256": "bf7878e605ac1ceb1fbe1ddd233027987d3c59c4e79ef8a54bf02c926dad0535"
+      "sha256": "3eed8e7283454283203379142bd963312d0b9beea7d9d0d835ffde7537582aca"
     },
     {
       "source": "docs/protocol/http-projects.md",
@@ -286,7 +286,7 @@
       "source": "docs/protocol/http-session-create.md",
       "url": "/docs/protocol/http-session-create/",
       "titleAnchor": "http-api创建会话",
-      "sha256": "1e03a080315347e8a01cd0541700e901f1b044175b37ca4333bc484682c986b4"
+      "sha256": "f4095a64fa29566217278890f4b988dbe9f9a7e1ab8b1b11513f30f2d7101de5"
     },
     {
       "source": "docs/protocol/http-sessions.md",
@@ -316,7 +316,7 @@
       "source": "docs/protocol/http-workspace.md",
       "url": "/docs/protocol/http-workspace/",
       "titleAnchor": "http-api仓库与代码工作区",
-      "sha256": "c892559e33fe548831a22cfd61242cc6f7b75a4cd374528353725b09bd06666d"
+      "sha256": "6a6c52f6d0343366ba3e74e7a528d71af0171c0152abf89782ffa52208a10768"
     },
     {
       "source": "docs/protocol/local-api.md",
@@ -334,7 +334,7 @@
       "source": "docs/protocol/websocket.md",
       "url": "/docs/protocol/websocket/",
       "titleAnchor": "websocket-接口",
-      "sha256": "fced86d1ca07aa5d3c00db73deee77f1011d4c20417d07affdb335029637d8c8"
+      "sha256": "4eaeba717a5783303bb341b201d6197c2f4742e9ebec97a89515a0ff398c7287"
     },
     {
       "source": "docs/relay-terminal-validation-604.md",
@@ -364,13 +364,13 @@
       "source": "docs/tailscale.md",
       "url": "/docs/tailscale/",
       "titleAnchor": "tailscale-serve--funnel-入口",
-      "sha256": "dbe7361b9aa21ef5d5bfebe3ca9799194968d922e5932956c901b958685d3c1a"
+      "sha256": "16e0468d5451b3bf12bb62afb01e218c96bed151269b01d6a7d4f89f64964504"
     },
     {
       "source": "docs/usage.md",
       "url": "/docs/usage/",
       "titleAnchor": "使用指南",
-      "sha256": "f2fb6cbc43d21c3082bc56f2eaad913d7fce0912e9e3ddd3570e8043cbf9f341"
+      "sha256": "43f251ea513c8f73d576bd2ad1d0b391adb48fb9eb5b9fc3268a6f7c72b35780"
     },
     {
       "source": "docs/usage/attention.md",
@@ -466,25 +466,25 @@
       "source": "docs/user-stories/access-and-sessions/connection-and-launch.md",
       "url": "/docs/user-stories/access-and-sessions/connection-and-launch/",
       "titleAnchor": "连接认证与访问边界",
-      "sha256": "08862fbe079f42bc68c67f62e628c764692aa1a6209d5c80b332078299a0d309"
+      "sha256": "45edc92de6528882d29244bc8fba3bb5e00ecb3121d19c4121bfcefc91f3a898"
     },
     {
       "source": "docs/user-stories/access-and-sessions/launch.md",
       "url": "/docs/user-stories/access-and-sessions/launch/",
       "titleAnchor": "创建会话与选择启动位置",
-      "sha256": "7aa447f0f4b09879a5b0f0a78d9fc0c5e738900763d3cf6ebd6cf9a41befe97c"
+      "sha256": "abb5b7465c6e5935b964994aa879727e37994dfb92ba3ca265d296fbf2c3fb38"
     },
     {
       "source": "docs/user-stories/access-and-sessions/overview-observability.md",
       "url": "/docs/user-stories/access-and-sessions/overview-observability/",
       "titleAnchor": "宿主机资源与-agent-配额二级观测",
-      "sha256": "81b5fd07e82e73bd6af2c33bed758185a11559e9eabcd54a296e086a493a59f7"
+      "sha256": "0e51702c8a081ee4b68eea06d9c5cb66991801189e4da70fc6304cee3e8241c4"
     },
     {
       "source": "docs/user-stories/access-and-sessions/workspace.md",
       "url": "/docs/user-stories/access-and-sessions/workspace/",
       "titleAnchor": "会话总览搜索与提醒",
-      "sha256": "efd3bde2be52f8b14ad7956b082b7babb435a0f924f22cbb8bac1adce3a4114e"
+      "sha256": "26d5e0ebe7373134da189d9e7741e14f6e9e25e02621868bdad0e497f76ff356"
     },
     {
       "source": "docs/user-stories/clients-network-tray.md",
@@ -502,19 +502,19 @@
       "source": "docs/user-stories/clients-network-tray/public-access.md",
       "url": "/docs/user-stories/clients-network-tray/public-access/",
       "titleAnchor": "公网隧道与-tailscale-访问",
-      "sha256": "dbee44ed20536b60d72180ec2470c82c95c23defc28a2ccdb59ac290458cbebf"
+      "sha256": "2d88233575471155e9fb14f6cb2324bf36175fe9090dde1187d4a60c403a48bc"
     },
     {
       "source": "docs/user-stories/clients-network-tray/windows-tray.md",
       "url": "/docs/user-stories/clients-network-tray/windows-tray/",
       "titleAnchor": "windowswsl-托盘管理",
-      "sha256": "edfd35297a97cfde63360df66bd9c567568ab25b5c8f0787da92fa6006916ebe"
+      "sha256": "65bce72573d8c0e72f114d2b36948bab28a4459c0059421064dba2dd7993217f"
     },
     {
       "source": "docs/user-stories/code-and-worktrees.md",
       "url": "/docs/user-stories/code-and-worktrees/",
       "titleAnchor": "代码工作区与工作树",
-      "sha256": "8d978521f020c31b19fe2b6ca1e4ffa0ca4c529a8508ca7980cf8ad533dbe375"
+      "sha256": "4aa51785d39373ae80b0d244a508672ca814e24fd8837ae44a26c695c662e7d8"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees.md",
@@ -532,7 +532,7 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/git-workbench/collab-and-advanced/",
       "titleAnchor": "任务基线协同冲突解决与日常高级操作us-j24us-j28",
-      "sha256": "34fae6eea0a5f60f1ca16e342207f8756b278a5c8264bbc2ba4d01ebc28dc44f"
+      "sha256": "b99673d5d46ec59747b95ca03a9fdafcb9f7f04490894257bbbee3f1df24d886"
     },
     {
       "source": "docs/user-stories/code-and-worktrees/worktrees/git-workbench/core.md",
@@ -544,7 +544,7 @@
       "source": "docs/user-stories/code-and-worktrees/worktrees/lifecycle.md",
       "url": "/docs/user-stories/code-and-worktrees/worktrees/lifecycle/",
       "titleAnchor": "仓库登记工作树生命周期与分支维护us-j01us-j18us-j29",
-      "sha256": "a941527485a685402c7f3d1d01572297c5f5ed741498545b7c050803058cba3e"
+      "sha256": "1e559efecf5d3e860bf90782d60a92a0b72cbc904e12e179deb4417c884b42c1"
     },
     {
       "source": "docs/user-stories/coverage.md",
@@ -562,31 +562,31 @@
       "source": "docs/user-stories/hybrid-sessions.md",
       "url": "/docs/user-stories/hybrid-sessions/",
       "titleAnchor": "混合会话",
-      "sha256": "3d1d27c95f089052019fef7499edc039104d838c79d493319db1478f5c3cd8bd"
+      "sha256": "03cf0c99b92312fd8b89c60f31fa4c516e7ab22d953816e7c6492381b9e8b0d5"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/composition-and-handoff.md",
       "url": "/docs/user-stories/hybrid-sessions/composition-and-handoff/",
       "titleAnchor": "编写历史与交接",
-      "sha256": "c0f6338c191fa04ba173228a1082ded4d2b3aec47f5d235e0898f270579af58a"
+      "sha256": "46001faeebe4053e79579b55b8adf4168686f12e4c18ea62c2243ca8d171410c"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/lifecycle-and-commands.md",
       "url": "/docs/user-stories/hybrid-sessions/lifecycle-and-commands/",
       "titleAnchor": "命令生命周期与附件",
-      "sha256": "ec08644299f8171b15a87f0488901357da7c2d5fad6da34a270c8ec6ea002257"
+      "sha256": "3fab0ca5c4bf974111d8814b29690ee6404fdde58af1d24ddfe2a7570225bdfa"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/mode-and-timeline.md",
       "url": "/docs/user-stories/hybrid-sessions/mode-and-timeline/",
       "titleAnchor": "模式与时间线",
-      "sha256": "8246f136ca1a1a3ccec7247651e7660168a3ab989068b8fa7932a8dc2f46c195"
+      "sha256": "394313caf74e13a10652e32afc560e109ddde8925398a6d1b175aa7a1166b15f"
     },
     {
       "source": "docs/user-stories/hybrid-sessions/quick-start.md",
       "url": "/docs/user-stories/hybrid-sessions/quick-start/",
       "titleAnchor": "快速开始聊天",
-      "sha256": "3ae933434eb4fe1b547d2ac1c791b9fcdf3cc8b9983dcb69537118d9fd692540"
+      "sha256": "95d03e8d3a60528ec815fa1d9cd3435a23f6ef7055721c22407047b7066d042c"
     },
     {
       "source": "docs/user-stories/operations-and-tooling.md",
@@ -598,13 +598,13 @@
       "source": "docs/user-stories/operations-and-tooling/operations.md",
       "url": "/docs/user-stories/operations-and-tooling/operations/",
       "titleAnchor": "配置运行与服务管理",
-      "sha256": "5a9dd08e6bf310147a5075b7fb698d55d54b6029ce5b08265e91b73a8de24633"
+      "sha256": "b6944c3d0bd1e001bca1cc166ffcf0db1fc2bb6bbecd9792cc8de7815fd0345f"
     },
     {
       "source": "docs/user-stories/operations-and-tooling/tooling.md",
       "url": "/docs/user-stories/operations-and-tooling/tooling/",
       "titleAnchor": "开发验证与发布支持",
-      "sha256": "72c70f5c2094e585cb8efe6016a162293476b71b43f8e023ca618c19b092c69c"
+      "sha256": "9692a4944219e6517646a989a9feb1c0bfec5c89ea15d872354162ce8f991629"
     },
     {
       "source": "docs/user-stories/port-forwarding.md",
@@ -616,7 +616,7 @@
       "source": "docs/user-stories/shell-control.md",
       "url": "/docs/user-stories/shell-control/",
       "titleAnchor": "脚本与-agent-控制",
-      "sha256": "dc3b7c63b7ded5b7d90796b439f56818849e8bf248eaab7e687d5f193921b737"
+      "sha256": "8f5d0f0718bdd42f7be9d407fa1d4561ab264d7d6bbfebfaf5da04eb13c88ff3"
     },
     {
       "source": "docs/user-stories/terminal-headset-tv.md",
@@ -634,7 +634,7 @@
       "source": "docs/user-stories/terminal-splits.md",
       "url": "/docs/user-stories/terminal-splits/",
       "titleAnchor": "终端分屏用户故事",
-      "sha256": "d668fba816d3fd4b80b4e1c352078637f314e7bd75bbee346f40d92c8518950d"
+      "sha256": "2109c5ad37912d1041d33e2b2659961afcde2b2b328acb78d50e7b38828531f7"
     },
     {
       "source": "docs/user-stories/terminal-voice.md",
@@ -646,7 +646,7 @@
       "source": "docs/user-stories/terminal.md",
       "url": "/docs/user-stories/terminal/",
       "titleAnchor": "终端输入与移动端",
-      "sha256": "e614626a106d863ecf0df1a0a8022c0d425666f8b3a3fa6264e2ab65ab2afc1d"
+      "sha256": "7488064f29dc09daecaa1b3cae37fdc69064a88994e8c3055ee9ecc783dc43ea"
     },
     {
       "source": "docs/user-stories/terminal/drafts.md",
@@ -1121,6 +1121,9 @@
     "internal/agent/claudecode/registry.go": "blob",
     "internal/agent/codex/codex.go": "blob",
     "internal/agent/codex/quota.go": "blob",
+    "internal/agent/omp/quota.go": "blob",
+    "internal/agent/omp/quota_test.go": "blob",
+    "internal/agent/omp/usage.go": "blob",
     "internal/agent/testdata/native-history": "tree",
     "internal/agentcatalog/catalog.go": "blob",
     "internal/agentcheck/service.go": "blob",
@@ -1235,6 +1238,7 @@
     "internal/contract/git_stash.go": "blob",
     "internal/contract/git_v2_ops.go": "blob",
     "internal/contract/git_v3_ops.go": "blob",
+    "internal/contract/session_runtime.go": "blob",
     "internal/contract/sessions.go": "blob",
     "internal/contract/tailscale.go": "blob",
     "internal/contract/tunnel.go": "blob",
@@ -1350,6 +1354,7 @@
     "internal/session/run_command.go": "blob",
     "internal/session/session.go": "blob",
     "internal/session/status.go": "blob",
+    "internal/session/surface_protocol_event.go": "blob",
     "internal/session/unread_test.go": "blob",
     "internal/sessioncreate/service.go": "blob",
     "internal/sessioncreate/types.go": "blob",
@@ -1623,7 +1628,6 @@
     "protocol/relay/stream.go": "blob",
     "web/.dependency-cruiser.cjs": "blob",
     "web/eslint.config.mjs": "blob",
-    "web/index.html": "blob",
     "web/messages/en.json": "blob",
     "web/package.json": "blob",
     "web/public/apple-touch-icon.png": "blob",
@@ -1635,6 +1639,7 @@
     "web/scripts/embed-assets.ts": "blob",
     "web/scripts/merge-coverage.mjs": "blob",
     "web/src/App.svelte": "blob",
+    "web/src/app.html": "blob",
     "web/src/components/chat": "tree",
     "web/src/components/chat/ChatChoiceCommandList.svelte": "blob",
     "web/src/components/chat/ChatSessionOptions.svelte": "blob",
@@ -1981,6 +1986,7 @@
     "web/test/browser/TerminalNotices.test.ts": "blob",
     "web/test/browser/TerminalRenderer.test.ts": "blob",
     "web/test/browser/TerminalReplay.test.ts": "blob",
+    "web/test/browser/TernPicker.test.ts": "blob",
     "web/test/browser/VoiceButton.test.ts": "blob",
     "web/test/browser/WorkbenchTree.test.ts": "blob",
     "web/test/browser/WorktreeDialogs.test.ts": "blob",

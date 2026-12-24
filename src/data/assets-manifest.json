@@ -1,8 +1,8 @@
 {
   "repo": "mzdluo123/webmux",
-  "ref": "v0.23.0",
-  "commit": "910b8107272720ac57c735389b6e49cbd19c9242",
-  "screenshotCommit": "910b8107272720ac57c735389b6e49cbd19c9242",
+  "ref": "v0.24.0",
+  "commit": "eded771485e7854431f71756437caa55c2b6a147",
+  "screenshotCommit": "eded771485e7854431f71756437caa55c2b6a147",
   "files": [
     {
       "source": "docs/images/brand/webmux-logo-light.svg",
@@ -22,7 +22,7 @@
     {
       "source": "web/src/design-tokens.css",
       "dest": "src/styles/design-tokens.css",
-      "sha256": "c9e6f490d1ba4ca962d23fb0fd2a0d8fad4dfc0b408d906e3d69d6674513d954"
+      "sha256": "0ef2de2fca4a1024ac9dbbe78e3dca4d11cb17edc1981dbcaae57aa399a01673"
     },
     {
       "source": "web/public/fonts/inter-latin-3100e775.woff2",
@@ -57,7 +57,7 @@
     {
       "source": "web/public/fonts/licenses/NOTICE.txt",
       "dest": "public/licenses/fonts-NOTICE.txt",
-      "sha256": "57d7e78ec0cdc61aeb4d76ac565ef7bdc98d2169c2f006b519200c44ecbb5007"
+      "sha256": "bf08e470917cb5d743d2f788d0ade4c380be98472e4fcd8dfa75f7bb68e203e8"
     },
     {
       "source": "web/src/icons/lobehub/LICENSE",
